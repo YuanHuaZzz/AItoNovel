@@ -97,6 +97,7 @@ def upsert_history(payload: dict) -> dict:
             "text": payload.get("text") or "",
             "reviews": payload.get("reviews") or [],
             "editorChat": payload.get("editorChat") or None,
+            "editorDocs": payload.get("editorDocs") or None,
         }
         (HISTORY_DIR / f"{rec_id}.json").write_text(
             json.dumps(detail, ensure_ascii=False), encoding="utf-8"

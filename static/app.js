@@ -38,6 +38,12 @@
     editorPrecheck: null,
     editorMessages: [], // [{ role: "user"|"assistant", content, status?, error?, ts }]
     editorLoading: false,
+    editorDocs: {
+      outlineText: "",
+      outlineName: "",
+      settingText: "",
+      settingName: ""
+    },
     highlightFilters: {
       cliche_word: true,
       body_scene: true,
@@ -152,6 +158,16 @@
     state.editorPrecheck = null;
     state.editorMessages = [];
     state.editorLoading = false;
+    state.editorDocs = { outlineText: "", outlineName: "", settingText: "", settingName: "" };
+    if ($("outlineTextarea")) {
+      $("outlineTextarea").value = "";
+      $("outlineTextarea").classList.add("hidden");
+    }
+    if ($("settingTextarea")) {
+      $("settingTextarea").value = "";
+      $("settingTextarea").classList.add("hidden");
+    }
+    renderEditorDocsUI();
     if ($("pasteTextarea")) $("pasteTextarea").value = "";
     if ($("pasteBox")) $("pasteBox").classList.add("hidden");
     renderChapterList();
@@ -211,6 +227,17 @@
     } else if (!opts.historyId || opts.historyId !== state.currentHistoryId) {
       state.editorMessages = [];
     }
+    if (opts.editorDocs && typeof opts.editorDocs === "object") {
+      state.editorDocs = {
+        outlineText: opts.editorDocs.outlineText || "",
+        outlineName: opts.editorDocs.outlineName || "",
+        settingText: opts.editorDocs.settingText || "",
+        settingName: opts.editorDocs.settingName || ""
+      };
+      if ($("outlineTextarea")) $("outlineTextarea").value = state.editorDocs.outlineText;
+      if ($("settingTextarea")) $("settingTextarea").value = state.editorDocs.settingText;
+      renderEditorDocsUI();
+    }
     refreshEditorView();
 
     if (!opts.skipSaveHistory && state.hasRunCheckup) {
@@ -262,7 +289,11 @@
                 editorId: state.selectedEditorId,
                 messages: state.editorMessages.filter((m) => m.status !== "loading")
               }
-            : null
+            : null,
+          editorDocs:
+            state.editorDocs.outlineText || state.editorDocs.settingText
+              ? { ...state.editorDocs }
+              : null
         })
       });
       const data = await resp.json();
@@ -285,6 +316,7 @@
         historyId: item.id,
         reviews: item.reviews || [],
         editorChat: item.editorChat || null,
+        editorDocs: item.editorDocs || null,
         skipSaveHistory: true,
         autoRunCheckup: true
       });
@@ -1151,7 +1183,7 @@ ${novelText}
     }
     const cfg = saveApiConfig();
     if (!cfg.apiKey) {
-      showToast("请先填写你的 API Key（仅保存在本地浏览器）");
+      showToast("请先填写你的 API Key（仅保存于本机）");
       $("apiKey").focus();
       return;
     }
@@ -1691,6 +1723,114 @@ ${novelText}
       showToast("已恢复默认词库");
     });
 
+    // Tab 3: 大纲与设定导入（拖拽 / 选择文件 / 粘贴编辑 / 清空）
+    const bindEditorDocSlot = (kind) => {
+      const isOutline = kind === "outline";
+      const label = isOutline ? "大纲" : "设定";
+      const zone = $(isOutline ? "outlineDropZone" : "settingDropZone");
+      const fileInput = $(isOutline ? "outlineFileInput" : "settingFileInput");
+      const btnUp = $(isOutline ? "btnUploadOutline" : "btnUploadSetting");
+      const btnPaste = $(isOutline ? "btnToggleOutlinePaste" : "btnToggleSettingPaste");
+      const btnClear = $(isOutline ? "btnClearOutline" : "btnClearSetting");
+      const ta = $(isOutline ? "outlineTextarea" : "settingTextarea");
+
+      const applyFiles = async (fileList) => {
+        const files = Array.from(fileList || []).filter(Boolean);
+        if (!files.length) return;
+        files.sort((a, b) => a.name.localeCompare(b.name, "zh-CN", { numeric: true }));
+        try {
+          const parsed = [];
+          for (const f of files) {
+            const res = await parseSingleFile(f);
+            if (res.text) parsed.push(res);
+          }
+          if (!parsed.length) throw new Error("未能读取到有效文本");
+          const mergedText = parsed
+            .map((p) => (parsed.length > 1 ? `【${p.filename}】\n${p.text}` : p.text))
+            .join("\n\n");
+          const mergedName =
+            parsed.length === 1 ? parsed[0].filename : `${parsed[0].filename} 等 ${parsed.length} 个文件`;
+
+          const textKey = isOutline ? "outlineText" : "settingText";
+          const nameKey = isOutline ? "outlineName" : "settingName";
+          if (state.editorDocs[textKey]) {
+            state.editorDocs[textKey] = `${state.editorDocs[textKey].trim()}\n\n${mergedText}`;
+            state.editorDocs[nameKey] = `${state.editorDocs[nameKey]} + ${mergedName}`;
+          } else {
+            state.editorDocs[textKey] = mergedText;
+            state.editorDocs[nameKey] = mergedName;
+          }
+          if (ta) ta.value = state.editorDocs[textKey];
+          renderEditorDocsUI();
+          saveCurrentToHistory();
+          showToast(`已导入${label}（${Analyzer.countEffectiveChars(state.editorDocs[textKey]).toLocaleString()} 字）`);
+        } catch (err) {
+          showToast(`导入${label}失败：` + err.message);
+        }
+      };
+
+      if (btnUp && fileInput) btnUp.addEventListener("click", () => fileInput.click());
+      if (fileInput) {
+        fileInput.addEventListener("change", (e) => {
+          applyFiles(e.target.files);
+          fileInput.value = "";
+        });
+      }
+      if (zone) {
+        ["dragenter", "dragover"].forEach((ev) => {
+          zone.addEventListener(ev, (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            zone.classList.add("dragover");
+          });
+        });
+        ["dragleave", "drop"].forEach((ev) => {
+          zone.addEventListener(ev, (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            zone.classList.remove("dragover");
+          });
+        });
+        zone.addEventListener("drop", (e) => applyFiles(e.dataTransfer.files));
+      }
+      if (btnPaste && ta) {
+        btnPaste.addEventListener("click", () => {
+          ta.classList.toggle("hidden");
+          if (!ta.classList.contains("hidden")) {
+            ta.value = state.editorDocs[isOutline ? "outlineText" : "settingText"] || "";
+            ta.focus();
+          }
+        });
+      }
+      if (ta) {
+        ta.addEventListener("input", () => {
+          const textKey = isOutline ? "outlineText" : "settingText";
+          const nameKey = isOutline ? "outlineName" : "settingName";
+          state.editorDocs[textKey] = ta.value;
+          if (!state.editorDocs[nameKey] && ta.value.trim()) {
+            state.editorDocs[nameKey] = `手动粘贴${label}`;
+          }
+          renderEditorDocsUI();
+        });
+        ta.addEventListener("blur", () => saveCurrentToHistory());
+      }
+      if (btnClear) {
+        btnClear.addEventListener("click", () => {
+          state.editorDocs[isOutline ? "outlineText" : "settingText"] = "";
+          state.editorDocs[isOutline ? "outlineName" : "settingName"] = "";
+          if (ta) {
+            ta.value = "";
+            ta.classList.add("hidden");
+          }
+          renderEditorDocsUI();
+          saveCurrentToHistory();
+          showToast(`已清空${label}`);
+        });
+      }
+    };
+    bindEditorDocSlot("outline");
+    bindEditorDocSlot("setting");
+
     // Tab 3: AI 责编事件绑定
     on("btnRunEditorEval", "click", () => {
       const scoped = getScopedData();
@@ -1698,7 +1838,7 @@ ${novelText}
         showToast("请先在左侧导入或粘贴小说稿件");
         return;
       }
-      const prompt = EditorKB.buildInitialEvalUserPrompt(state.selectedEditorId);
+      const prompt = EditorKB.buildInitialEvalUserPrompt(state.selectedEditorId, state.editorDocs);
       const chatCard = $("editorChatBox");
       if (chatCard) chatCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
       sendEditorMessage(prompt);
@@ -1715,11 +1855,12 @@ ${novelText}
         state.filename,
         scoped.title,
         state.editorPrecheck,
-        scoped.text
+        scoped.text,
+        state.editorDocs
       );
-      const userP = EditorKB.buildInitialEvalUserPrompt(state.selectedEditorId);
+      const userP = EditorKB.buildInitialEvalUserPrompt(state.selectedEditorId, state.editorDocs);
       await copyToClipboard(`${sys}\n\n---\n\n${userP}`);
-      showToast("已复制完整责编审稿提示词（可直接粘贴给网页版 AI）");
+      showToast("已复制完整责编审稿提示词（含大纲/设定与正文）");
     });
     on("btnSendEditorChat", "click", () => {
       const input = $("editorChatInput");
@@ -1803,6 +1944,36 @@ ${novelText}
   }
 
   // ==================== Tab 3: AI 责编（签约预审 & 多轮对话） ====================
+  function renderEditorDocsUI() {
+    const updateOne = (kind) => {
+      const isOutline = kind === "outline";
+      const text = (state.editorDocs[isOutline ? "outlineText" : "settingText"] || "").trim();
+      const name = state.editorDocs[isOutline ? "outlineName" : "settingName"] || "";
+      const zone = $(isOutline ? "outlineDropZone" : "settingDropZone");
+      const pill = $(isOutline ? "outlineStatusPill" : "settingStatusPill");
+      const preview = $(isOutline ? "outlinePreview" : "settingPreview");
+      const btnClear = $(isOutline ? "btnClearOutline" : "btnClearSetting");
+      const chars = Analyzer.countEffectiveChars(text);
+      if (zone) zone.classList.toggle("loaded", chars > 0);
+      if (btnClear) btnClear.classList.toggle("hidden", chars === 0);
+      if (pill) {
+        pill.textContent = chars > 0 ? `已载入 · ${chars.toLocaleString()} 字` : "未导入";
+      }
+      if (preview) {
+        if (chars > 0) {
+          const snippet = text.replace(/\s+/g, " ").slice(0, 60);
+          preview.textContent = `${name ? `[${name}] ` : ""}${snippet}${text.length > 60 ? "…" : ""}`;
+        } else {
+          preview.textContent = isOutline
+            ? "可拖拽 .txt / .md / .docx 到此，或点右侧粘贴（责编会先读大纲再审正文）"
+            : "支持同时拖入世界观/人物小传等多文件自动合并（总上下文支持 8 万字）";
+        }
+      }
+    };
+    updateOne("outline");
+    updateOne("setting");
+  }
+
   function renderEditorPersonaGrid() {
     const grid = $("editorPersonaGrid");
     if (!grid || !EditorKB) return;
@@ -2016,7 +2187,8 @@ ${novelText}
       state.filename,
       scoped.title,
       state.editorPrecheck,
-      scoped.text
+      scoped.text,
+      state.editorDocs
     );
 
     state.editorMessages.push({ role: "user", content: userText, status: "done", ts: Date.now() });

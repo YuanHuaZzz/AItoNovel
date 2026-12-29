@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AItoNovel — AI 味体检 · 读者审稿 · AI 责编</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231f242d'/><text x='16' y='22' text-anchor='middle' fill='%23f8f5ee' font-size='18' font-weight='bold'>文</text></svg>" />
-  <link rel="stylesheet" href="/style.css?v=20261229ae" />
+  <link rel="stylesheet" href="/style.css?v=20261229ag" />
 </head>
 <body>
   <header class="topbar">
@@ -122,7 +122,7 @@
               </div>
             </div>
             <div class="sidebar-api-footer">
-              <span class="muted-small">仅存于浏览器 localStorage</span>
+              <span class="muted-small">仅保存于本机</span>
               <button id="btnClearApiKey" class="btn btn-ghost btn-xs">清除 Key</button>
             </div>
           </div>
@@ -352,6 +352,43 @@
 
           <div id="editorPersonaGrid" class="editor-persona-grid"></div>
 
+          <!-- 责编专属：导入大纲与设定（先看大纲设定，再看正文，总上下文 8 万字） -->
+          <div class="editor-docs-grid">
+            <div class="editor-doc-slot" id="outlineDropZone">
+              <div class="editor-doc-head">
+                <div class="editor-doc-title">
+                  <span>📄 作品大纲</span>
+                  <span id="outlineStatusPill" class="pill-neutral">未导入</span>
+                </div>
+                <div class="btn-group">
+                  <button type="button" id="btnUploadOutline" class="btn btn-outline btn-xs">导入文件</button>
+                  <button type="button" id="btnToggleOutlinePaste" class="btn btn-ghost btn-xs">粘贴/编辑</button>
+                  <button type="button" id="btnClearOutline" class="btn btn-ghost btn-xs hidden">清空</button>
+                </div>
+              </div>
+              <input type="file" id="outlineFileInput" accept=".txt,.md,.docx" multiple hidden />
+              <div id="outlinePreview" class="editor-doc-hint">可拖拽 .txt / .md / .docx 到此，或点右侧粘贴（责编会先读大纲再审正文）</div>
+              <textarea id="outlineTextarea" class="editor-doc-textarea hidden" rows="5" placeholder="粘贴或编辑作品大纲（核心梗概、金手指、主线走向、分卷规划等）..."></textarea>
+            </div>
+
+            <div class="editor-doc-slot" id="settingDropZone">
+              <div class="editor-doc-head">
+                <div class="editor-doc-title">
+                  <span>📚 设定集 / 人设</span>
+                  <span id="settingStatusPill" class="pill-neutral">未导入</span>
+                </div>
+                <div class="btn-group">
+                  <button type="button" id="btnUploadSetting" class="btn btn-outline btn-xs">导入文件</button>
+                  <button type="button" id="btnToggleSettingPaste" class="btn btn-ghost btn-xs">粘贴/编辑</button>
+                  <button type="button" id="btnClearSetting" class="btn btn-ghost btn-xs hidden">清空</button>
+                </div>
+              </div>
+              <input type="file" id="settingFileInput" accept=".txt,.md,.docx" multiple hidden />
+              <div id="settingPreview" class="editor-doc-hint">支持同时拖入世界观/人物小传等多文件自动合并（总上下文支持 8 万字）</div>
+              <textarea id="settingTextarea" class="editor-doc-textarea hidden" rows="5" placeholder="粘贴或编辑世界观体系、力量等级、人物小传、核心规则等设定..."></textarea>
+            </div>
+          </div>
+
           <!-- 离线签约预审面板 -->
           <div id="editorPrecheckBox" class="editor-precheck-box hidden">
             <div class="editor-precheck-top">
@@ -477,11 +514,11 @@
   <!-- 轻提示 Toast -->
   <div id="toast" class="toast hidden"></div>
 
-  <script src="/lexicon.js?v=20261229ae"></script>
-  <script src="/trained_model.js?v=20261229ae"></script>
-  <script src="/analyzer.js?v=20261229ae"></script>
-  <script src="/personas.js?v=20261229ae"></script>
-  <script src="/editor_kb.js?v=20261229ae"></script>
-  <script src="/app.js?v=20261229ae"></script>
+  <script src="/lexicon.js?v=20261229ag"></script>
+  <script src="/trained_model.js?v=20261229ag"></script>
+  <script src="/analyzer.js?v=20261229ag"></script>
+  <script src="/personas.js?v=20261229ag"></script>
+  <script src="/editor_kb.js?v=20261229ag"></script>
+  <script src="/app.js?v=20261229ag"></script>
 </body>
 </html>

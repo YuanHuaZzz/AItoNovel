@@ -269,23 +269,45 @@
   }
 
   /**
-   * 构造 AI 责编多轮对话的系统提示词（注入真实拒签标准 + 227 本离线预审数据 + 稿件上下文）
+   * 构造 AI 责编多轮对话的系统提示词（先看大纲与设定，再看正文；总上下文预算 80,000 字）
    */
-  function buildEditorSystemPrompt(editorId, manuscriptTitle, scopeLabel, preCheck, scopeText) {
+  function buildEditorSystemPrompt(editorId, manuscriptTitle, scopeLabel, preCheck, scopeText, extraDocs) {
     const editor = EDITOR_PERSONAS.find((e) => e.id === editorId) || EDITOR_PERSONAS[0];
-    const maxChars = 35000;
-    const excerpt =
-      scopeText.length > maxChars
-        ? scopeText.slice(0, maxChars) + `\n\n[注：稿件较长，已截取前 ${maxChars} 字供责编审阅，全文共 ${scopeText.length} 字]`
-        : scopeText;
+    const MAX_TOTAL_CHARS = 80000;
+    const docs = extraDocs || {};
+    const rawOutline = (docs.outlineText || "").trim();
+    const rawSetting = (docs.settingText || "").trim();
+    const rawBody = (scopeText || "").trim();
+
+    // 优先保证大纲与设定完整送入（单份上限 22,000 字），剩余预算全部分配给正文（总计 80,000 字）
+    const outlineMax = 22000;
+    const settingMax = 22000;
+    const outlineExcerpt =
+      rawOutline.length > outlineMax
+        ? rawOutline.slice(0, outlineMax) + `\n[大纲较长，已截取前 ${outlineMax} 字，原长 ${rawOutline.length} 字]`
+        : rawOutline;
+    const settingExcerpt =
+      rawSetting.length > settingMax
+        ? rawSetting.slice(0, settingMax) + `\n[设定集较长，已截取前 ${settingMax} 字，原长 ${rawSetting.length} 字]`
+        : rawSetting;
+
+    const usedByDocs = outlineExcerpt.length + settingExcerpt.length;
+    const bodyBudget = Math.max(12000, MAX_TOTAL_CHARS - usedByDocs);
+    const bodyExcerpt =
+      rawBody.length > bodyBudget
+        ? rawBody.slice(0, bodyBudget) + `\n\n[注：正文超出剩余上下文预算，已截取前 ${bodyBudget} 字，原正文共 ${rawBody.length} 字]`
+        : rawBody;
+
+    const hasOutline = Boolean(outlineExcerpt);
+    const hasSetting = Boolean(settingExcerpt);
 
     const rejSummary = preCheck.triggeredRejections.length
       ? preCheck.triggeredRejections.map((r) => `- ${r.title}：${r.evidence}`).join("\n")
-      : "- 离线结构预审暂未触发明显硬伤，请重点深挖剧情卖点、逻辑、人设与商业竞争力。";
+      : "- 离线格式初筛暂未触发明显硬伤，请重点深挖大纲卖点、剧情节奏、人设与商业竞争力。";
 
     const dimSummary = preCheck.dimensions.map((d) => `${d.label} ${d.score}/100`).join(" | ");
 
-    return [
+    const parts = [
       `你现在是【${editor.name}】（所属平台：${editor.platform}，审稿标签：${editor.badge}）。`,
       `你的性格与沟通风格：${editor.style}`,
       "",
@@ -296,42 +318,96 @@
       "- 期待感：读者读完这章有没有迫切想点下一章的钩子；",
       "- 代入感：主角动机是否合情合理、是否憋屈窝囊、情绪能否共鸣；",
       "- 切入点：开篇第一屏是否直接切入矛盾/卖点，还是在写无关日常/设定说明书；",
-      "- 商业红线：严查 AI 机械味、车轱辘水话、同质化老套路。",
+      "- 商业红线：严查 AI 机械味、车轱辘水话、同质化老套路。"
+    ];
+
+    if (hasOutline || hasSetting) {
+      parts.push(
+        "",
+        "【审阅顺序与大纲/设定核查要求】",
+        "1. 请严格按照「先通读下方大纲与设定集 → 再对照审阅正文」的顺序进行评估；",
+        "2. 重点检查：大纲里承诺的核心卖点/金手指，在正文前几章是否真正演出来并落地？大纲主线能否撑起长线连载？",
+        "3. 严格排查：正文与设定集之间是否存在吃书/逻辑打架，或者把后台设定生硬灌水成开篇说明书？",
+        "4. 后续给出任何改稿示范或重写开头时，必须严格遵守作者的大纲方向与核心设定，不要擅自推翻或违背设定。"
+      );
+    }
+
+    parts.push(
       "",
-      `【当前稿件信息】`,
-      `- 稿件名：《${manuscriptTitle || "未命名稿件"}》（审阅范围：${scopeLabel}，约 ${preCheck.totalChars} 字）`,
+      "【当前稿件信息】",
+      `- 稿件名：《${manuscriptTitle || "未命名稿件"}》（审阅范围：${scopeLabel}，正文约 ${preCheck.totalChars} 字${hasOutline ? ` | 已附大纲 ${rawOutline.length} 字` : ""}${hasSetting ? ` | 已附设定 ${rawSetting.length} 字` : ""}）`,
       `- 热门网文基准离线初筛：基础格式分 ${preCheck.signingScore}/100（${preCheck.verdict}）`,
-      `- 五维预审分：${dimSummary}`,
-      `- 离线捕捉到的潜在拒签雷区：\n${rejSummary}`,
+      `- 格式初筛分项：${dimSummary}`,
+      `- 离线捕捉到的潜在格式/机审雷区：\n${rejSummary}`
+    );
+
+    if (hasOutline) {
+      parts.push(
+        "",
+        `【一、作品大纲（请先阅读）${docs.outlineName ? ` · ${docs.outlineName}` : ""}】`,
+        "```",
+        outlineExcerpt,
+        "```"
+      );
+    }
+
+    if (hasSetting) {
+      parts.push(
+        "",
+        `【${hasOutline ? "二" : "一"}、世界观与人物设定集（请先阅读）${docs.settingName ? ` · ${docs.settingName}` : ""}】`,
+        "```",
+        settingExcerpt,
+        "```"
+      );
+    }
+
+    const bodySecNum = hasOutline && hasSetting ? "三" : hasOutline || hasSetting ? "二" : "";
+    parts.push(
       "",
-      "【待审稿件正文】",
+      `【${bodySecNum ? bodySecNum + "、" : ""}待审稿件正文${hasOutline || hasSetting ? "（请结合上方大纲与设定对照审阅）" : ""}】`,
       "```",
-      excerpt,
+      bodyExcerpt,
       "```",
       "",
       "【对话改稿要求】",
       "1. 你是在和作者一对一沟通改稿的真实责编：先讲实话不客套，指出问题时必须引用原文具体句段或情节；",
       "2. 每次作者追问（如要求重写开头300字、删减拖沓段落、升级金手指/卖点、立住人设、出修改大纲），都必须给出**可直接复制替换或落地执行的改稿示例**，不要只给空泛大道理；",
       "3. 禁止使用 AI 腔套话（如「总而言之」「不可否认」「值得注意的是」「稳稳」「骤然」），说话要像真正天天看内投的网文责编。"
-    ].join("\n");
+    );
+
+    return parts.join("\n");
   }
 
   /**
    * 构造首次正式内投评估指令（同样用于免 API 复制提示词）
    */
-  function buildInitialEvalUserPrompt(editorId) {
+  function buildInitialEvalUserPrompt(editorId, extraDocs) {
     const editor = EDITOR_PERSONAS.find((e) => e.id === editorId) || EDITOR_PERSONAS[0];
-    return [
-      `责编你好，这是我的内投稿件，请按【${editor.platform}】真实签约审稿标准，给我一份正式的《内投签约评估与改稿意见》：`,
-      "1. **模拟签约结论盖章**：明确给出【直接签约 / 修改重投 / 建议切书】三选一，并用一句真实责编退稿/过稿原话说明核心理由；",
-      "2. **三大生死线深挖**（引用原文具体桥段）：",
+    const hasOutline = Boolean(extraDocs && extraDocs.outlineText && extraDocs.outlineText.trim());
+    const hasSetting = Boolean(extraDocs && extraDocs.settingText && extraDocs.settingText.trim());
+    const docNote =
+      hasOutline || hasSetting
+        ? `我已附带了${[hasOutline ? "【作品大纲】" : "", hasSetting ? "【设定集】" : ""].filter(Boolean).join("和")}，请你**先看完大纲/设定，再对照审阅正文**，`
+        : "";
+    const lines = [
+      `责编你好，这是我的内投稿件。${docNote}请按【${editor.platform}】真实签约审稿标准，给我一份正式的《内投签约评估与改稿意见》：`,
+      "1. **模拟签约结论盖章**：明确给出【直接签约 / 修改重投 / 建议切书】三选一，并用一句真实责编退稿/过稿原话说明核心理由；"
+    ];
+    if (hasOutline || hasSetting) {
+      lines.push(
+        "2. **大纲/设定与正文契合度评估**：大纲卖点和金手指在正文前几章是否真正落地？长线连载空间够不够？正文有没有吃书或硬灌设定的问题？"
+      );
+    }
+    lines.push(
+      `${hasOutline || hasSetting ? "3" : "2"}. **三大生死线深挖**（引用原文具体桥段）：`,
       "   - 开篇前 300~1500 字切入点与核心卖点是否够亮；",
       "   - 黄金三章的期待感、爽点闭环与章末钩子是否成立；",
       "   - 主角人设代入感、节奏密度与 AI 机械味风险；",
-      "3. **为什么会拒签（Top 3 致命硬伤）**：逐条点出最容易让责编点叉退稿的硬伤及所在位置；",
-      "4. **外科手术级修改方案**：给出 3 条今天就能动手改的具体步骤，并顺手帮我把最需要改的一处开头/关键段给出【改写示范】。",
+      `${hasOutline || hasSetting ? "4" : "3"}. **为什么会拒签（Top 3 致命硬伤）**：逐条点出最容易让责编点叉退稿的硬伤及所在位置；`,
+      `${hasOutline || hasSetting ? "5" : "4"}. **外科手术级修改方案**：给出 3 条今天就能动手改的具体步骤，并顺手帮我把最需要改的一处开头/关键段给出【改写示范】。`,
       "（后面我还会继续就具体段落和剧情走向跟你多轮讨论修改。）"
-    ].join("\n");
+    );
+    return lines.join("\n");
   }
 
   global.AItoNovelEditorKB = {
