@@ -1832,35 +1832,50 @@ ${novelText}
     bindEditorDocSlot("setting");
 
     // Tab 3: AI 责编事件绑定
+    const hasAnyEditorMaterial = () =>
+      Boolean(
+        getScopedData().text ||
+          (state.editorDocs.outlineText || "").trim() ||
+          (state.editorDocs.settingText || "").trim()
+      );
+
     on("btnRunEditorEval", "click", () => {
       const scoped = getScopedData();
-      if (!scoped.text) {
-        showToast("请先在左侧导入或粘贴小说稿件");
+      if (!hasAnyEditorMaterial()) {
+        showToast("请先导入大纲/设定，或在左侧导入小说正文");
         return;
       }
-      const prompt = EditorKB.buildInitialEvalUserPrompt(state.selectedEditorId, state.editorDocs);
+      const prompt = EditorKB.buildInitialEvalUserPrompt(
+        state.selectedEditorId,
+        state.editorDocs,
+        Boolean(scoped.text)
+      );
       const chatCard = $("editorChatBox");
       if (chatCard) chatCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
       sendEditorMessage(prompt);
     });
     on("btnCopyEditorPrompt", "click", async () => {
       const scoped = getScopedData();
-      if (!scoped.text) {
-        showToast("请先在左侧导入或粘贴小说稿件");
+      if (!hasAnyEditorMaterial()) {
+        showToast("请先导入大纲/设定，或在左侧导入小说正文");
         return;
       }
-      if (!state.editorPrecheck) refreshEditorView();
+      if (scoped.text && !state.editorPrecheck) refreshEditorView();
       const sys = EditorKB.buildEditorSystemPrompt(
         state.selectedEditorId,
         state.filename,
         scoped.title,
-        state.editorPrecheck,
+        scoped.text ? state.editorPrecheck : null,
         scoped.text,
         state.editorDocs
       );
-      const userP = EditorKB.buildInitialEvalUserPrompt(state.selectedEditorId, state.editorDocs);
+      const userP = EditorKB.buildInitialEvalUserPrompt(
+        state.selectedEditorId,
+        state.editorDocs,
+        Boolean(scoped.text)
+      );
       await copyToClipboard(`${sys}\n\n---\n\n${userP}`);
-      showToast("已复制完整责编审稿提示词（含大纲/设定与正文）");
+      showToast("已复制完整责编审稿提示词");
     });
     on("btnSendEditorChat", "click", () => {
       const input = $("editorChatInput");
@@ -2169,8 +2184,11 @@ ${novelText}
       return;
     }
     const scoped = getScopedData();
-    if (!scoped.text) {
-      showToast("请先在左侧导入或粘贴小说稿件");
+    const hasDocs = Boolean(
+      (state.editorDocs.outlineText || "").trim() || (state.editorDocs.settingText || "").trim()
+    );
+    if (!scoped.text && !hasDocs) {
+      showToast("请先导入大纲/设定，或在左侧导入小说正文");
       return;
     }
     const cfg = saveApiConfig();
@@ -2180,13 +2198,13 @@ ${novelText}
       if (acc) acc.open = true;
       return;
     }
-    if (!state.editorPrecheck) refreshEditorView();
+    if (scoped.text && !state.editorPrecheck) refreshEditorView();
 
     const sysPrompt = EditorKB.buildEditorSystemPrompt(
       state.selectedEditorId,
       state.filename,
       scoped.title,
-      state.editorPrecheck,
+      scoped.text ? state.editorPrecheck : null,
       scoped.text,
       state.editorDocs
     );

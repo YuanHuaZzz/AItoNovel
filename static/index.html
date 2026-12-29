@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AItoNovel — AI 味体检 · 读者审稿 · AI 责编</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231f242d'/><text x='16' y='22' text-anchor='middle' fill='%23f8f5ee' font-size='18' font-weight='bold'>文</text></svg>" />
-  <link rel="stylesheet" href="/style.css?v=20261229ag" />
+  <link rel="stylesheet" href="/style.css?v=20261229ah" />
 </head>
 <body>
   <header class="topbar">
@@ -389,7 +389,15 @@
             </div>
           </div>
 
-          <!-- 离线签约预审面板 -->
+          <div class="editor-action-bar">
+            <span id="editorReadyHint" class="muted-small">支持「仅大纲/设定开书过稿」或「大纲+设定+正文」完整内投审稿</span>
+            <div class="btn-group">
+              <button id="btnRunEditorEval" class="btn btn-primary">📋 发起责编正式内投评估</button>
+              <button id="btnCopyEditorPrompt" class="btn btn-outline btn-sm" title="免 API：一键复制完整责编审稿提示词给网页版 AI">📋 复制审稿提示词</button>
+            </div>
+          </div>
+
+          <!-- 离线格式初筛面板（载入正文后显示） -->
           <div id="editorPrecheckBox" class="editor-precheck-box hidden">
             <div class="editor-precheck-top">
               <div class="editor-score-cluster">
@@ -400,14 +408,10 @@
                 <div>
                   <div class="editor-verdict-row">
                     <span id="editorVerdictStamp" class="editor-stamp">待初筛</span>
-                    <span id="editorPrecheckMeta" class="muted-small">离线仅查排版与 AI 红线；剧情卖点与签约结论以右侧 AI 责编精读为准</span>
+                    <span id="editorPrecheckMeta" class="muted-small">离线仅查排版与 AI 红线；剧情卖点与签约结论以 AI 责编精读为准</span>
                   </div>
                   <p id="editorPrecheckDesc" class="muted-small" style="margin-top:4px;"></p>
                 </div>
-              </div>
-              <div class="btn-group">
-                <button id="btnRunEditorEval" class="btn btn-primary">📋 发起责编正式内投评估</button>
-                <button id="btnCopyEditorPrompt" class="btn btn-outline btn-sm" title="免 API：一键复制完整责编审稿提示词给网页版 AI">📋 复制审稿提示词</button>
               </div>
             </div>
 
@@ -420,7 +424,7 @@
           </div>
 
           <div id="editorEmptyHint" class="empty-hint" style="margin-top:12px;">
-            请先在左侧导入或粘贴小说稿件，即可自动生成「离线签约预审报告」，并与 AI 责编一对一对话改稿。
+            导入上方「作品大纲 / 设定」即可直接做开书前大纲过稿对话；或在左侧导入正文同步生成格式初筛。
           </div>
         </div>
 
@@ -514,11 +518,11 @@
   <!-- 轻提示 Toast -->
   <div id="toast" class="toast hidden"></div>
 
-  <script src="/lexicon.js?v=20261229ag"></script>
-  <script src="/trained_model.js?v=20261229ag"></script>
-  <script src="/analyzer.js?v=20261229ag"></script>
-  <script src="/personas.js?v=20261229ag"></script>
-  <script src="/editor_kb.js?v=20261229ag"></script>
-  <script src="/app.js?v=20261229ag"></script>
+  <script src="/lexicon.js?v=20261229ah"></script>
+  <script src="/trained_model.js?v=20261229ah"></script>
+  <script src="/analyzer.js?v=20261229ah"></script>
+  <script src="/personas.js?v=20261229ah"></script>
+  <script src="/editor_kb.js?v=20261229ah"></script>
+  <script src="/app.js?v=20261229ah"></script>
 </body>
 </html>

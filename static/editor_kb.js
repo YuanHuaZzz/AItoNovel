@@ -300,12 +300,17 @@
 
     const hasOutline = Boolean(outlineExcerpt);
     const hasSetting = Boolean(settingExcerpt);
+    const hasBody = Boolean(bodyExcerpt);
 
-    const rejSummary = preCheck.triggeredRejections.length
-      ? preCheck.triggeredRejections.map((r) => `- ${r.title}：${r.evidence}`).join("\n")
-      : "- 离线格式初筛暂未触发明显硬伤，请重点深挖大纲卖点、剧情节奏、人设与商业竞争力。";
+    const rejSummary =
+      preCheck && preCheck.triggeredRejections && preCheck.triggeredRejections.length
+        ? preCheck.triggeredRejections.map((r) => `- ${r.title}：${r.evidence}`).join("\n")
+        : "- 暂无离线格式硬伤预警。";
 
-    const dimSummary = preCheck.dimensions.map((d) => `${d.label} ${d.score}/100`).join(" | ");
+    const dimSummary =
+      preCheck && preCheck.dimensions
+        ? preCheck.dimensions.map((d) => `${d.label} ${d.score}/100`).join(" | ")
+        : "";
 
     const parts = [
       `你现在是【${editor.name}】（所属平台：${editor.platform}，审稿标签：${editor.badge}）。`,
@@ -321,7 +326,15 @@
       "- 商业红线：严查 AI 机械味、车轱辘水话、同质化老套路。"
     ];
 
-    if (hasOutline || hasSetting) {
+    if (!hasBody && (hasOutline || hasSetting)) {
+      parts.push(
+        "",
+        "【当前审稿模式：开书前大纲/设定过稿评估（尚未动笔写正文）】",
+        "1. 作者目前只提交了大纲/设定，尚未写正文，请你以签约责编身份专门评估这套大纲与设定是否具备开书签约潜力；",
+        "2. 重点评估：核心卖点/脑洞辨识度、市场同质化风险、金手指玩法上限、主角人设记忆点，以及能否支撑长线连载；",
+        "3. 给出可直接落地的「黄金前三章开篇切入建议」：明确告诉作者第一章前 300 字从哪个冲突瞬间切入最容易留住读者。"
+      );
+    } else if (hasOutline || hasSetting) {
       parts.push(
         "",
         "【审阅顺序与大纲/设定核查要求】",
@@ -335,11 +348,16 @@
     parts.push(
       "",
       "【当前稿件信息】",
-      `- 稿件名：《${manuscriptTitle || "未命名稿件"}》（审阅范围：${scopeLabel}，正文约 ${preCheck.totalChars} 字${hasOutline ? ` | 已附大纲 ${rawOutline.length} 字` : ""}${hasSetting ? ` | 已附设定 ${rawSetting.length} 字` : ""}）`,
-      `- 热门网文基准离线初筛：基础格式分 ${preCheck.signingScore}/100（${preCheck.verdict}）`,
-      `- 格式初筛分项：${dimSummary}`,
-      `- 离线捕捉到的潜在格式/机审雷区：\n${rejSummary}`
+      `- 稿件名：《${manuscriptTitle || (docs.outlineName || docs.settingName || "未命名项目")}》（${hasBody ? `正文范围：${scopeLabel}，约 ${preCheck ? preCheck.totalChars : rawBody.length} 字` : "仅提交大纲/设定，暂无正文"}${hasOutline ? ` | 已附大纲 ${rawOutline.length} 字` : ""}${hasSetting ? ` | 已附设定 ${rawSetting.length} 字` : ""}）`
     );
+
+    if (hasBody && preCheck) {
+      parts.push(
+        `- 热门网文基准离线初筛：基础格式分 ${preCheck.signingScore}/100（${preCheck.verdict}）`,
+        `- 格式初筛分项：${dimSummary}`,
+        `- 离线捕捉到的潜在格式/机审雷区：\n${rejSummary}`
+      );
+    }
 
     if (hasOutline) {
       parts.push(
@@ -361,17 +379,22 @@
       );
     }
 
-    const bodySecNum = hasOutline && hasSetting ? "三" : hasOutline || hasSetting ? "二" : "";
+    if (hasBody) {
+      const bodySecNum = hasOutline && hasSetting ? "三" : hasOutline || hasSetting ? "二" : "";
+      parts.push(
+        "",
+        `【${bodySecNum ? bodySecNum + "、" : ""}待审稿件正文${hasOutline || hasSetting ? "（请结合上方大纲与设定对照审阅）" : ""}】`,
+        "```",
+        bodyExcerpt,
+        "```"
+      );
+    }
+
     parts.push(
       "",
-      `【${bodySecNum ? bodySecNum + "、" : ""}待审稿件正文${hasOutline || hasSetting ? "（请结合上方大纲与设定对照审阅）" : ""}】`,
-      "```",
-      bodyExcerpt,
-      "```",
-      "",
       "【对话改稿要求】",
-      "1. 你是在和作者一对一沟通改稿的真实责编：先讲实话不客套，指出问题时必须引用原文具体句段或情节；",
-      "2. 每次作者追问（如要求重写开头300字、删减拖沓段落、升级金手指/卖点、立住人设、出修改大纲），都必须给出**可直接复制替换或落地执行的改稿示例**，不要只给空泛大道理；",
+      "1. 你是在和作者一对一沟通改稿的真实责编：先讲实话不客套，指出问题时必须引用大纲/设定或正文中的具体内容；",
+      "2. 每次作者追问（如要求优化大纲、升级金手指/卖点、立住人设、设计黄金前三章或试写开头 300 字），都必须给出**可直接落地执行的方案或示范**，不要只给空泛大道理；",
       "3. 禁止使用 AI 腔套话（如「总而言之」「不可否认」「值得注意的是」「稳稳」「骤然」），说话要像真正天天看内投的网文责编。"
     );
 
@@ -379,12 +402,25 @@
   }
 
   /**
-   * 构造首次正式内投评估指令（同样用于免 API 复制提示词）
+   * 构造首次正式内投评估指令（支持「仅大纲/设定开书过稿」与「含正文完整内投」两种模式）
    */
-  function buildInitialEvalUserPrompt(editorId, extraDocs) {
+  function buildInitialEvalUserPrompt(editorId, extraDocs, hasBodyText) {
     const editor = EDITOR_PERSONAS.find((e) => e.id === editorId) || EDITOR_PERSONAS[0];
     const hasOutline = Boolean(extraDocs && extraDocs.outlineText && extraDocs.outlineText.trim());
     const hasSetting = Boolean(extraDocs && extraDocs.settingText && extraDocs.settingText.trim());
+    const hasBody = hasBodyText !== false;
+
+    if (!hasBody && (hasOutline || hasSetting)) {
+      return [
+        `责编你好，我还没开始写正文，先发我的${[hasOutline ? "【作品大纲】" : "", hasSetting ? "【设定集】" : ""].filter(Boolean).join("和")}给你过目，请按【${editor.platform}】真实签约标准做一次《开书前大纲过稿评估》：`,
+        "1. **模拟大纲过稿结论**：明确给出【大纲过稿可直接动笔 / 调整卖点与结构后开书 / 建议换题材方向】三选一，并用真实责编口径一句话说明核心理由；",
+        "2. **核心卖点与市场风口评估**：这个脑洞/金手指在当下市场够不够亮眼？有没有同质化或写到中期就疲软的风险？",
+        "3. **设定与人设排查**：主角动机、人设记忆点、世界观复杂度是否合适？有没有“设定自嗨”或后期容易崩盘的隐患？",
+        "4. **黄金前三章落地建议**：请直接帮我规划这套大纲最抓人的**黄金前三章切入方案**（第一章前 300 字怎么开局、第二章怎么给首个爽点正反馈、第三章留什么钩子）。",
+        "（后面我还会继续就大纲细节和开篇写法跟你多轮讨论修改。）"
+      ].join("\n");
+    }
+
     const docNote =
       hasOutline || hasSetting
         ? `我已附带了${[hasOutline ? "【作品大纲】" : "", hasSetting ? "【设定集】" : ""].filter(Boolean).join("和")}，请你**先看完大纲/设定，再对照审阅正文**，`
