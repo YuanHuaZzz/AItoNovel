@@ -11,3 +11,11 @@ __pycache__/
 Thumbs.db
 .vscode/
 .idea/
+
+# 桌面版打包产物与运行数据
+build/
+dist/
+*.spec
+app_data/
+.app_data/
+AItoNovel_error.log

@@ -6,10 +6,12 @@
 
 ## 快速启动
 
-1. 确保本机已安装 **Python 3.10+**。
-2. 直接双击目录中的 **`启动工具.bat`**（或在终端运行 `python server.py`）。
-3. 浏览器将自动打开 `http://127.0.0.1:8765`。
-4. 关闭终端窗口（或按 `Ctrl + C`）即可退出服务。
+### 方式一：独立桌面软件版（推荐，免装 Python）
+- 直接双击根目录的 **`AItoNovel.exe`**（或将其拷贝到任意 Windows 10/11 电脑双击运行），即可弹出独立原生桌面窗口（无黑框、无浏览器地址栏、关闭窗口自动退出，历史记录与 API 配置自动保存在同级 `history/` 与 `app_data/` 目录）。
+
+### 方式二：从源码运行（需 Python 3.10+）
+- 网页版：`python server.py`（自动打开 `http://127.0.0.1:8765`）
+- 桌面窗口版：`python desktop_app.py`（需 `pip install pywebview`）
 
 ---
 
@@ -53,9 +55,11 @@
 
 ```text
 AItoNovel/
-├── 启动工具.bat               # Windows 一键启动脚本（自动启动服务并打开浏览器）
+├── AItoNovel.exe              # Windows 独立桌面软件（免装 Python，双击即用）
+├── desktop_app.py             # 原生桌面窗口入口（pywebview + WebView2）
 ├── server.py                  # 纯 Python 标准库后端（静态服务 / 文档解析 / 历史记录 / LLM 代理）
 ├── train_corpus_pipeline.py   # 跨平台热门网文数值特征统计与零泄漏基准模型重训脚本
+├── assets/                    # 软件图标资源
 ├── corpus/                    # 纯数值统计特征缓存（不含任何第三方小说正文）
 ├── history/                   # 本地历史记录存储目录（运行后自动生成）
 └── static/

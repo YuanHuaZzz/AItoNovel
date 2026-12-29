@@ -25,8 +25,15 @@ import xml.etree.ElementTree as ET
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-BASE_DIR = Path(__file__).resolve().parent
-STATIC_DIR = BASE_DIR / "static"
+if getattr(sys, "frozen", False):
+    # PyInstaller 打包运行：static 在解包目录，history 持久化保存在 .exe 同级目录
+    RESOURCE_DIR = Path(getattr(sys, "_MEIPASS", Path(sys.executable).resolve().parent))
+    BASE_DIR = Path(sys.executable).resolve().parent
+else:
+    BASE_DIR = Path(__file__).resolve().parent
+    RESOURCE_DIR = BASE_DIR
+
+STATIC_DIR = RESOURCE_DIR / "static"
 HISTORY_DIR = BASE_DIR / "history"
 HISTORY_INDEX = HISTORY_DIR / "index.json"
 DEFAULT_PORT = 8765
@@ -488,6 +495,15 @@ def find_available_port(start_port: int = DEFAULT_PORT) -> int:
             except OSError:
                 continue
     raise RuntimeError("未找到可用本地端口")
+
+
+def start_server_in_background(start_port: int = DEFAULT_PORT):
+    """在后台守护线程启动本地 HTTP 服务，供桌面客户端窗口调用"""
+    port = find_available_port(start_port)
+    server = ThreadingHTTPServer(("127.0.0.1", port), AppHandler)
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    return server, port
 
 
 def main():
