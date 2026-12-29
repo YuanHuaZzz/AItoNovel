@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AItoNovel — AI 味体检 · 读者审稿 · AI 责编</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231f242d'/><text x='16' y='22' text-anchor='middle' fill='%23f8f5ee' font-size='18' font-weight='bold'>文</text></svg>" />
+  <link rel="stylesheet" href="/style.css?v=20261229ae" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">文</div>
+        <div>
+          <h1 class="brand-title">AItoNovel 审稿工作台</h1>
+          <p class="brand-sub">小说 AI 味离线体检 · 读者视角审稿 · AI 责编改稿</p>
+        </div>
+      </div>
+
+      <nav class="main-tabs" role="tablist" aria-label="功能切换">
+        <button class="main-tab active" data-tab="checkup" role="tab" aria-selected="true">
+          <span class="tab-dot dot-amber"></span>
+          AI 味体检
+          <span class="tab-badge">离线免费</span>
+        </button>
+        <button class="main-tab" data-tab="review" role="tab" aria-selected="false">
+          <span class="tab-dot dot-indigo"></span>
+          读者审稿
+          <span class="tab-badge">API / 免API</span>
+        </button>
+        <button class="main-tab" data-tab="editor" role="tab" aria-selected="false">
+          <span class="tab-dot dot-emerald"></span>
+          AI 责编
+          <span class="tab-badge">签约 &amp; 对话</span>
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button id="btnNewCheckup" class="btn btn-primary btn-sm" title="清空当前稿件，开始新一轮检测">+ 新建检测</button>
+        <button id="btnOpenHistory" class="btn btn-ghost" title="查看并恢复历史体检与审稿记录">历史记录 <span id="historyCountBadge" class="pill-neutral">0</span></button>
+        <button id="btnOpenLexicon" class="btn btn-outline">自定义词库</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- 左侧：稿件导入与章节目录 -->
+    <aside class="sidebar">
+      <section class="card upload-card">
+        <div class="card-header">
+          <h2>稿件导入</h2>
+          <span class="muted-small">.txt / .docx / .md</span>
+        </div>
+
+        <div id="dropZone" class="drop-zone" tabindex="0">
+          <input type="file" id="fileInput" accept=".txt,.docx,.md,.markdown" multiple hidden />
+          <div class="drop-icon">📄</div>
+          <div class="drop-text">拖拽单个或多个文件到此处，或 <strong>点击批量上传</strong></div>
+          <div class="drop-hint">继续拖入会自动追加到当前稿件；点右上角「+ 新建检测」可开启新本</div>
+        </div>
+
+        <div class="paste-actions">
+          <button id="btnTogglePaste" class="btn btn-secondary btn-sm full-width">直接粘贴小说正文</button>
+        </div>
+
+        <div id="pasteBox" class="paste-box hidden">
+          <textarea id="pasteTextarea" rows="7" placeholder="在此粘贴单章或整本小说文本（支持 第X章 标题自动切分）..."></textarea>
+          <div class="paste-footer">
+            <button id="btnApplyPaste" class="btn btn-primary btn-sm">载入并切分章节</button>
+            <button id="btnClearPaste" class="btn btn-ghost btn-sm">清空</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card chapter-card">
+        <div class="card-header">
+          <h2>章节导航</h2>
+          <span id="manuscriptMeta" class="muted-small">未载入稿件</span>
+        </div>
+
+        <div id="scopeQuickBar" class="scope-quick-bar hidden">
+          <button class="scope-pill active" data-scope="all">全本合并</button>
+          <button class="scope-pill" data-scope="first3">黄金前三章</button>
+          <button class="scope-pill" data-scope="toggleMulti" id="btnToggleMultiSelect" title="切换单选 / 多选章节模式">多选章节</button>
+        </div>
+
+        <div id="chapterList" class="chapter-list">
+          <div class="empty-hint">上传或粘贴稿件后，将在此自动显示切分后的章节目录。</div>
+        </div>
+      </section>
+
+      <!-- 共享 API 配置（Tab1 深度语序精查 & Tab2 读者审稿共用） -->
+      <section class="card sidebar-api-card">
+        <details id="sidebarApiDetails" open>
+          <summary class="sidebar-api-summary">
+            <span class="sidebar-api-title">⚡ API 配置（本地保存）</span>
+            <span id="apiStatusPill" class="pill-neutral">未填 Key</span>
+          </summary>
+          <div class="sidebar-api-form">
+            <div class="form-field">
+              <label for="apiProvider">接口类型</label>
+              <select id="apiProvider">
+                <option value="deepseek">DeepSeek（深度求索）</option>
+                <option value="openai">OpenAI / 兼容中转接口</option>
+                <option value="gemini">Google Gemini</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="apiModel">模型名称</label>
+              <input type="text" id="apiModel" placeholder="deepseek-chat" />
+            </div>
+            <div class="form-field">
+              <label for="apiBaseUrl">Base URL（可留空默认）</label>
+              <input type="text" id="apiBaseUrl" placeholder="https://api.deepseek.com/v1" />
+            </div>
+            <div class="form-field">
+              <label for="apiKey">API Key</label>
+              <div class="key-input-wrap">
+                <input type="password" id="apiKey" placeholder="sk-..." autocomplete="off" />
+                <button type="button" id="btnToggleKey" class="btn btn-ghost btn-xs">显示</button>
+              </div>
+            </div>
+            <div class="sidebar-api-footer">
+              <span class="muted-small">仅存于浏览器 localStorage</span>
+              <button id="btnClearApiKey" class="btn btn-ghost btn-xs">清除 Key</button>
+            </div>
+          </div>
+        </details>
+      </section>
+    </aside>
+
+    <!-- 右侧：主工作区（Tab1 / Tab2） -->
+    <section class="main-content">
+      <!-- ==================== TAB 1: AI 味体检 ==================== -->
+      <div id="tab-checkup" class="tab-panel active">
+        <div id="checkupEmpty" class="card empty-stage">
+          <div class="empty-stage-icon">🩺</div>
+          <h3>纯本地离线「AI 味体检」，零费用秒出结果</h3>
+          <p>在左侧拖拽上传 `.txt` / `.docx` / `.md` 文件或直接粘贴正文，将自动按章节切分，并结合 140 本番茄/起点/七猫热门人写基准检测高频 AI 口癖、句段节奏与“摄像头感”风险段落。</p>
+          <div id="emptyRecentHistory" class="empty-recent-history hidden"></div>
+        </div>
+
+        <div id="checkupReady" class="card empty-stage hidden">
+          <div class="empty-stage-icon">📑</div>
+          <h3 id="readyTitle">稿件已就绪</h3>
+          <p id="readyMeta">已载入章节，可继续拖入更多文件追加合并，或在左侧选择单章 / 黄金前三章 / 全本范围后开始体检。</p>
+          <div class="empty-stage-actions">
+            <button id="btnStartCheckup" class="btn btn-primary">🔍 开始 AI 味体检</button>
+          </div>
+        </div>
+
+        <div id="checkupDashboard" class="hidden">
+          <!-- 顶部总览与导出 -->
+          <div class="card summary-banner">
+            <div class="score-hero">
+              <div id="scoreRing" class="score-ring">
+                <span id="overallScoreValue" class="score-number">0</span>
+                <span class="score-unit">AI味指数</span>
+              </div>
+              <div class="score-info">
+                <div class="score-title-row">
+                  <h2 id="currentScopeTitle">全本分析</h2>
+                  <span id="verdictBadge" class="verdict-badge">待分析</span>
+                </div>
+                <p id="verdictSummary" class="verdict-summary"></p>
+                <div id="basicStatsRow" class="basic-stats-row"></div>
+              </div>
+            </div>
+            <div class="summary-actions">
+              <button id="btnRerunCheckup" class="btn btn-secondary btn-sm">🔄 重新检测</button>
+              <button id="btnDeepAiCheck" class="btn btn-accent btn-sm" title="复用左侧 API 配置，逐句揪出语序别扭与伪人感">⚡ AI 深度语序精查</button>
+              <button id="btnCopyDeepPrompt" class="btn btn-ghost btn-sm" title="免 API：一键复制逐句语序精查提示词给网页版 AI">📋 复制精查提示词</button>
+              <button id="btnCopyReport" class="btn btn-outline btn-sm">复制体检报告</button>
+              <button id="btnExportReport" class="btn btn-outline btn-sm">导出体检报告 (.md)</button>
+              <button id="btnExportRevisionReport" class="btn btn-primary btn-sm">导出修改建议报告 (.md)</button>
+            </div>
+          </div>
+
+          <!-- AI 深度语义/语序精查结果卡片（调用 API 时显示） -->
+          <div id="deepAiCheckCard" class="card deep-ai-card hidden">
+            <div class="card-header">
+              <div>
+                <h3>⚡ AI 深度语义 / 语序与伪人感精查报告</h3>
+                <span id="deepAiStatusMeta" class="muted-small">逐句揪出离线规则难抓的倒装语序、生硬隐喻、伪人对话与翻译腔</span>
+              </div>
+              <div class="btn-group">
+                <span id="deepAiStatusBadge" class="review-status status-loading">分析中...</span>
+                <button id="btnCopyDeepResult" class="btn btn-ghost btn-xs hidden">复制</button>
+                <button id="btnExportDeepResult" class="btn btn-outline btn-xs hidden">导出精查报告 (.md)</button>
+              </div>
+            </div>
+            <div id="deepAiResultBody" class="review-body"></div>
+          </div>
+
+          <!-- 雷达图 + 五维进度条 -->
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <h3>五维 AI 味雷达图</h3>
+                <span class="muted-small">数值越高表示 AI 痕迹越重</span>
+              </div>
+              <div id="radarChartContainer" class="radar-container"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>维度明细与结构指标</h3>
+                <span class="muted-small">纯本地算法实时计算</span>
+              </div>
+              <div id="dimensionBars" class="dimension-bars"></div>
+              <div id="structureMetrics" class="structure-metrics"></div>
+            </div>
+          </div>
+
+          <!-- 跨平台 130 本人类热门网文基准对照（零测试集泄漏） -->
+          <div class="card benchmark-card">
+            <div class="card-header">
+              <div>
+                <h3>跨平台人类热门网文基准对照（起点 / 番茄 / 七猫 / 17K / 纵横）</h3>
+                <span id="modelMetaSummary" class="muted-small">基于百本真实人类热门网文统计分布构建，零用户测试集泄漏</span>
+              </div>
+              <span id="modelProbBadge" class="verdict-badge">模型判别：--</span>
+            </div>
+            <div id="benchmarkTableWrap" class="benchmark-grid"></div>
+          </div>
+
+          <!-- 高频命中词 + 诊断建议 -->
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <h3>高频命中 AI 词句 Top</h3>
+                <span id="totalHitsBadge" class="muted-small">0 处命中</span>
+              </div>
+              <div id="topTermsList" class="top-terms-list"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>去 AI 味优先改稿建议</h3>
+                <button id="btnExportRevisionInline" class="btn btn-ghost btn-xs">导出逐句改稿清单 (.md)</button>
+              </div>
+              <ul id="suggestionsList" class="suggestions-list"></ul>
+            </div>
+          </div>
+
+          <!-- 原文高亮审阅区 -->
+          <div class="card reader-card">
+            <div class="card-header reader-header">
+              <div>
+                <h3>原文逐段高亮审阅</h3>
+                <span class="muted-small">悬停高亮词句可查看 AI 味原因；橙红左侧边栏代表“摄像头感”风险段落</span>
+              </div>
+              <div class="filter-bar" id="highlightFilterBar">
+                <label class="filter-chip"><input type="checkbox" data-cat="cliche_word" checked /><span class="swatch swatch-cliche"></span>口癖/副词</label>
+                <label class="filter-chip"><input type="checkbox" data-cat="body_scene" checked /><span class="swatch swatch-body"></span>生理/氛围套话</label>
+                <label class="filter-chip"><input type="checkbox" data-cat="ai_pattern" checked /><span class="swatch swatch-pattern"></span>辩证/翻译腔</label>
+                <label class="filter-chip"><input type="checkbox" data-cat="emotion_template" checked /><span class="swatch swatch-emotion"></span>情绪动作模板</label>
+                <label class="filter-chip"><input type="checkbox" id="chkOnlyRiskPara" /><span>仅看风险段落</span></label>
+              </div>
+            </div>
+            <div id="highlightedReader" class="highlighted-reader"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== TAB 2: 读者视角审稿 ==================== -->
+      <div id="tab-review" class="tab-panel">
+        <!-- 模式切换条 -->
+        <div class="card review-mode-bar">
+          <div class="mode-switch" role="tablist">
+            <button class="mode-btn active" data-mode="api">⚡ API 模式（多读者并行直出）</button>
+            <button class="mode-btn" data-mode="noapi">📋 免 API 模式（一键复制提示词）</button>
+          </div>
+          <div class="review-scope-info">
+            <span>当前审稿范围：</span>
+            <strong id="reviewScopeLabel">未载入稿件</strong>
+            <span id="reviewCharBadge" class="pill-neutral">0 字</span>
+          </div>
+        </div>
+
+        <!-- 读者人设多选区（两模式共享） -->
+        <div class="card">
+          <div class="card-header">
+            <h3>选择读者审稿人设（支持多选）</h3>
+            <span class="muted-small">基于起点 / 番茄 / 晋江 / 龙空真实读者口味建模</span>
+          </div>
+          <div id="personaGrid" class="persona-grid"></div>
+
+          <div class="trap-section">
+            <div class="trap-header">
+              <strong>全网真实一二星差评·重点扫雷项（可选多选，将注入审稿指令）</strong>
+              <span class="muted-small">提炼自起点 / 番茄 / 七猫 / 豆瓣 / 龙空 / 优书网高频弃书差评</span>
+            </div>
+            <div id="trapPills" class="trap-pills"></div>
+          </div>
+
+          <div class="extra-focus-row">
+            <label for="extraFocusInput">作者补充提问（可选）：</label>
+            <input
+              type="text"
+              id="extraFocusInput"
+              placeholder="例如：帮我重点看看第一章金手指节奏慢不慢、反派有没有降智感……"
+            />
+          </div>
+        </div>
+
+        <!-- API 模式专属区 -->
+        <div id="panelApiMode">
+          <div class="card api-action-banner">
+            <div class="muted-small">已共享左侧栏 API 配置；勾选多位读者后将并行发起审稿，建议单次控制在 1.5 万字以内以获得最精细定位。</div>
+            <button id="btnRunApiReview" class="btn btn-primary">开始多读者并行审稿</button>
+          </div>
+
+          <div id="apiResultsHeader" class="results-header hidden">
+            <h3>读者审稿意见</h3>
+            <button id="btnExportReviews" class="btn btn-outline btn-sm">导出全部审稿意见 (.md)</button>
+          </div>
+          <div id="apiResultsContainer" class="review-results-grid"></div>
+        </div>
+
+        <!-- 免 API 模式专属区 -->
+        <div id="panelNoApiMode" class="hidden">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>结构化审稿提示词（零费用，直接粘贴给任意网页版 AI）</h3>
+                <span class="muted-small">支持切换左侧任意章节或点击下方快捷章节按钮，自动拼装完整提示词</span>
+              </div>
+              <div class="btn-group">
+                <button id="btnCopyPrompt" class="btn btn-primary">一键复制提示词</button>
+              </div>
+            </div>
+
+            <div id="noApiChapterPills" class="noapi-chapter-pills"></div>
+            <textarea id="noApiPromptOutput" class="prompt-output" rows="18" readonly placeholder="请先在左侧导入或粘贴小说稿件..."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== TAB 3: AI 责编（签约评估 & 多轮对话改稿） ==================== -->
+      <div id="tab-editor" class="tab-panel" role="tabpanel">
+        <!-- 责编选择与离线签约预审 -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>选择模拟签约责编（起点 / 番茄两大代表流派）</h3>
+              <span class="muted-small">融合真实内投拒签标准与热门网文基准初筛，支持多轮一对一对话改稿</span>
+            </div>
+            <span id="editorScopePill" class="pill-neutral">当前范围：未载入</span>
+          </div>
+
+          <div id="editorPersonaGrid" class="editor-persona-grid"></div>
+
+          <!-- 离线签约预审面板 -->
+          <div id="editorPrecheckBox" class="editor-precheck-box hidden">
+            <div class="editor-precheck-top">
+              <div class="editor-score-cluster">
+                <div class="editor-score-circle">
+                  <span id="editorSigningScore">--</span>
+                  <small>格式初筛</small>
+                </div>
+                <div>
+                  <div class="editor-verdict-row">
+                    <span id="editorVerdictStamp" class="editor-stamp">待初筛</span>
+                    <span id="editorPrecheckMeta" class="muted-small">离线仅查排版与 AI 红线；剧情卖点与签约结论以右侧 AI 责编精读为准</span>
+                  </div>
+                  <p id="editorPrecheckDesc" class="muted-small" style="margin-top:4px;"></p>
+                </div>
+              </div>
+              <div class="btn-group">
+                <button id="btnRunEditorEval" class="btn btn-primary">📋 发起责编正式内投评估</button>
+                <button id="btnCopyEditorPrompt" class="btn btn-outline btn-sm" title="免 API：一键复制完整责编审稿提示词给网页版 AI">📋 复制审稿提示词</button>
+              </div>
+            </div>
+
+            <div id="editorDimBars" class="editor-dim-bars"></div>
+
+            <div id="editorRejectionsBox" class="editor-rejections-box">
+              <div class="editor-rej-header">⚠️ 离线捕捉到的潜在拒签雷区（真实内投退稿对照）</div>
+              <div id="editorRejectionsList" class="editor-rej-list"></div>
+            </div>
+          </div>
+
+          <div id="editorEmptyHint" class="empty-hint" style="margin-top:12px;">
+            请先在左侧导入或粘贴小说稿件，即可自动生成「离线签约预审报告」，并与 AI 责编一对一对话改稿。
+          </div>
+        </div>
+
+        <!-- 责编一对一对话改稿室 -->
+        <div class="card editor-chat-card">
+          <div class="card-header">
+            <div>
+              <h3>💬 责编一对一对话改稿室</h3>
+              <span class="muted-small">复用左侧「API 接口配置」；支持追问剧情、重写开头300字、删水段、改人设与出修改大纲</span>
+            </div>
+            <div class="btn-group">
+              <button id="btnExportEditorChat" class="btn btn-outline btn-sm">导出审稿与对话 (.md)</button>
+              <button id="btnClearEditorChat" class="btn btn-ghost btn-sm">清空对话</button>
+            </div>
+          </div>
+
+          <div id="editorChatBox" class="editor-chat-box">
+            <div class="editor-chat-welcome">
+              点击上方 <strong>「📋 发起责编正式内投评估」</strong> 获取模拟签约结论与拒签硬伤分析，或直接点击下方快捷问题 / 输入你想修改的卡点，与责编多轮对话改稿。
+            </div>
+          </div>
+
+          <div class="editor-quick-chips" id="editorQuickChips">
+            <button type="button" class="chip-btn" data-q="请直接帮我重写第一章开头前 300 字，按你刚才指出的切入点问题改成一上来就能抓人留存的版本，并说明改了哪三处。">🎯 重写第一章开头 300 字</button>
+            <button type="button" class="chip-btn" data-q="请帮我逐段揪出当前稿件里节奏拖沓、信息密度低或自嗨水字数的段落，直接告诉我哪些该大刀阔斧删掉或合并。">✂️ 哪些段落节奏慢该直接删？</button>
+            <button type="button" class="chip-btn" data-q="我担心核心卖点和脑洞不够亮眼、同质化严重，请结合当前市场风口，给我 3 个能直接嫁接到现有开局里的「卖点升级/微创新」方案。">💡 核心卖点怎么升级脑洞？</button>
+            <button type="button" class="chip-btn" data-q="主角人设现在有没有憋屈、扁平或工具人感？请指出最劝退的一处人物行为，并教我怎么改成更有记忆点和代入感的写法。">🔥 主角人设怎么改更立体？</button>
+            <button type="button" class="chip-btn" data-q="请综合你刚才的审稿意见，给我一份可直接照着改的《黄金前三章逐章修改大纲》（每章列明：切入点、核心冲突、爽点/反馈、章末钩子）。">📝 生成黄金三章修改大纲</button>
+          </div>
+
+          <div class="editor-chat-input-wrap">
+            <textarea id="editorChatInput" class="editor-chat-input" rows="2" placeholder="向责编提问或讨论改稿思路（Enter 发送，Shift+Enter 换行）..."></textarea>
+            <button id="btnSendEditorChat" class="btn btn-primary">发送给责编</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 自定义词库弹窗 -->
+  <div id="lexiconModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="lexiconModalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="lexiconModalTitle">自定义 AI 味词库管理</h3>
+        <button id="btnCloseLexicon" class="btn btn-ghost btn-sm">✕ 关闭</button>
+      </div>
+      <div class="modal-body">
+        <form id="addTermForm" class="add-term-form">
+          <input type="text" id="newTermInput" placeholder="输入新增词条或正则表达式，如：嘴角抽了抽" required />
+          <select id="newTermCategory">
+            <option value="cliche_word">高频 AI 口癖/副词</option>
+            <option value="body_scene">生理/氛围套话</option>
+            <option value="ai_pattern">辩证/翻译腔句式</option>
+            <option value="emotion_template">情绪/动作模板</option>
+          </select>
+          <label class="inline-check">
+            <input type="checkbox" id="newTermRegex" />
+            正则
+          </label>
+          <button type="submit" class="btn btn-primary btn-sm">添加词条</button>
+        </form>
+
+        <div class="lexicon-toolbar">
+          <input type="text" id="lexiconSearch" placeholder="搜索内置或自定义词条..." />
+          <button id="btnResetLexicon" class="btn btn-ghost btn-sm">恢复默认词库</button>
+        </div>
+
+        <div id="lexiconTable" class="lexicon-table"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 历史记录弹窗 -->
+  <div id="historyModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="historyModalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="historyModalTitle">本地历史记录（最多保留最近 30 条）</h3>
+        <div class="btn-group">
+          <button id="btnClearAllHistory" class="btn btn-ghost btn-sm">清空全部</button>
+          <button id="btnCloseHistory" class="btn btn-ghost btn-sm">✕ 关闭</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div id="historyList" class="history-list">
+          <div class="empty-hint">暂无历史记录，导入或粘贴稿件分析后会自动保存在本地。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 轻提示 Toast -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/lexicon.js?v=20261229ae"></script>
+  <script src="/trained_model.js?v=20261229ae"></script>
+  <script src="/analyzer.js?v=20261229ae"></script>
+  <script src="/personas.js?v=20261229ae"></script>
+  <script src="/editor_kb.js?v=20261229ae"></script>
+  <script src="/app.js?v=20261229ae"></script>
+</body>
+</html>

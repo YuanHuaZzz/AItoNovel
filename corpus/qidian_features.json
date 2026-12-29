@@ -1,0 +1,1389 @@
+[
+  {
+    "id": "qidian_1035420986",
+    "platform": "起点中文网",
+    "title": "玄鉴仙族",
+    "genre": "仙侠",
+    "charCount": 1708,
+    "features": {
+      "para_mean": 37.9556,
+      "short_para_ratio": 37.7778,
+      "sent_mean": 33.14,
+      "emdash_per1k": 0,
+      "exclam_quest_per1k": 4.6838,
+      "colloquial_per1k": 2.9274,
+      "dialogue_ratio": 17.5059,
+      "ai_connective_per1k": 0,
+      "ai_cliche_per1k": 2.3419,
+      "emotion_tpl_per1k": 0
+    }
+  },
+  {
+    "id": "qidian_1050032171",
+    "platform": "起点中文网",
+    "title": "原来我是仙道天骄",
+    "genre": "仙侠",
+    "charCount": 2252,
+    "features": {
+      "para_mean": 31.7183,
+      "short_para_ratio": 66.1972,
+      "sent_mean": 26.7654,
+      "emdash_per1k": 0,
+      "exclam_quest_per1k": 8.881,
+      "colloquial_per1k": 1.7762,
+      "dialogue_ratio": 9.6359,
+      "ai_connective_per1k": 1.3321,
+      "ai_cliche_per1k": 0,
+      "emotion_tpl_per1k": 0
+    }
+  },
+  {
+    "id": "qidian_1036370336",
+    "platform": "起点中文网",
+    "title": "宿命之环",
+    "genre": "玄幻",
+    "charCount": 3497,
+    "features": {
+      "para_mean": 33.9515,
+      "short_para_ratio": 61.165,
+      "sent_mean": 32.9126,
+      "emdash_per1k": 0,
+      "exclam_quest_per1k": 5.7192,
+      "colloquial_per1k": 5.4332,
+      "dialogue_ratio": 27.3377,
+      "ai_connective_per1k": 0,
+      "ai_cliche_per1k": 0,
+      "emotion_tpl_per1k": 0.286
+    }
+  },
+  {
+    "id": "qidian_1049107474",
+    "platform": "起点中文网",
+    "title": "让仙门再次伟大",
+    "genre": "玄幻",
+    "charCount": 3489,
+    "features": {
+      "para_mean": 31.1518,
+      "short_para_ratio": 56.25,
+      "sent_mean": 31.6075,
+      "emdash_per1k": 0.5732,
+      "exclam_quest_per1k": 8.8851,
+      "colloquial_per1k": 10.3181,
+      "dialogue_ratio": 33.0181,
+      "ai_connective_per1k": 0,
+      "ai_cliche_per1k": 1.7197,
+      "emotion_tpl_per1k": 0
+    }
+  },
+  {
+    "id": "qidian_1042256511",
+    "platform": "起点中文网",
+    "title": "没钱修什么仙？",
+    "genre": "仙侠",
+    "charCount": 3503,
+    "features": {
+      "para_mean": 35.7449,
+      "short_para_ratio": 56.1224,
+      "sent_mean": 31.9623,
+      "emdash_per1k": 0,
+      "exclam_quest_per1k": 3.1402,
+      "colloquial_per1k": 4.282,
+      "dialogue_ratio": 37.6249,
+      "ai_connective_per1k": 0,
+      "ai_cliche_per1k": 0.5709,
+      "emotion_tpl_per1k": 0
+    }
+  },
+  {
+    "id": "qidian_1044818845",
+    "platform": "起点中文网",
+    "title": "1984：从川菜馆开始",
+    "genre": "都市",
+    "charCount": 3201,
+    "features": {
+      "para_mean": 32.01,
+      "short_para_ratio": 63,
+      "sent_mean": 34.1209,
+      "emdash_per1k": 0.3124,
+      "exclam_quest_per1k": 5.9356,
+      "colloquial_per1k": 4.3736,
+      "dialogue_ratio": 7.8413,
+      "ai_connective_per1k": 0.3124,
+      "ai_cliche_per1k": 0,
+      "emotion_tpl_per1k": 0
+    }
+  },
+  {
+    "id": "qidian_1050460263",
+    "platform": "起点中文网",
+    "title": "神宠供应商",
+    "genre": "轻小说",
+    "charCount": 3484,
+    "features": {
+      "para_mean": 30.0345,
+      "short_para_ratio": 68.1034,
+      "sent_mean": 25.1429,
+      "emdash_per1k": 0,
+      "exclam_quest_per1k": 8.3238,
+      "colloquial_per1k": 5.4535,
+      "dialogue_ratio": 16.5901,
+      "ai_connective_per1k": 0.8611,
+      "ai_cliche_per1k": 0.5741,
+      "emotion_tpl_per1k": 0
+    }
+  },
+  {
+    "id": "qidian_1049534879",
+    "platform": "起点中文网",
+    "title": "武道！",
+    "genre": "玄幻",
+    "charCount": 2153,
+    "features": {
+      "para_mean": 23.6593,
+      "short_para_ratio": 82.4176,
+      "sent_mean": 23.5977,
+      "emdash_per1k": 0,
+      "exclam_quest_per1k": 5.1092,
+      "colloquial_per1k": 5.5736,
+      "dialogue_ratio": 41.059,
+      "ai_connective_per1k": 0,
+      "ai_cliche_per1k": 0.9289,
+      "emotion_tpl_per1k": 0
+    }
+  },
+  {
+    "id": "qidian_1049836819",
+    "platform": "起点中文网",
+    "title": "还不起学贷的我只好兼职猎魔",
+    "genre": "轻小说",
+    "charCount": 3460,
+    "features": {
+      "para_mean": 24.539,
+      "short_para_ratio": 82.9787,
+      "sent_mean": 18.8786,
+      "emdash_per1k": 0,
+      "exclam_quest_per1k": 3.4682,
+      "colloquial_per1k": 4.0462,
+      "dialogue_ratio": 19.5087,
+      "ai_connective_per1k": 0,
+      "ai_cliche_per1k": 0.578,
+      "emotion_tpl_per1k": 0
+    }
+  },
+  {
+    "id": "qidian_1042108416",
+    "platform": "起点中文网",
+    "title": "元始法则",
+    "genre": "玄幻",
+    "charCount": 3501,
+    "features": {
+      "para_mean": 35.01,
+      "short_para_ratio": 56,
+      "sent_mean": 25.2256,
+      "emdash_per1k": 0,
+      "exclam_quest_per1k": 7.4264,
+      "colloquial_per1k": 3.9989,
+      "dialogue_ratio": 32.0194,
+      "ai_connective_per1k": 0,
+      "ai_cliche_per1k": 0,
+      "emotion_tpl_per1k": 0
+    }
+  },
+  {
+    "id": "qidian_1047881102",
+    "platform": "起点中文网",
+    "title": "廓晋",
+    "genre": "历史",
+    "charCount": 3548,
+    "features": {
+      "para_mean": 66.9434,
+      "short_para_ratio": 35.8491,
+      "sent_mean": 48.1944,
+      "emdash_per1k": 0.8455,
+      "exclam_quest_per1k": 6.7644,
+      "colloquial_per1k": 5.0733,
+      "dialogue_ratio": 3.9459,
+      "ai_connective_per1k": 0.2818,
+      "ai_cliche_per1k": 0,
+      "emotion_tpl_per1k": 0
+    }
+  },
+  {
+    "id": "qidian_1040840487",
+    "platform": "起点中文网",
+    "title": "我的魔法没有上限！",
+    "genre": "奇幻",
+    "charCount": 2688,
+    "features": {
+      "para_mean": 25.6,
+      "short_para_ratio": 79.0476,
+      "sent_mean": 25.5347,
+      "emdash_per1k": 0.744,
+      "exclam_quest_per1k": 3.3482,
+      "colloquial_per1k": 7.0685,
+      "dialogue_ratio": 9.8586,
+      "ai_connective_per1k": 0.372,
+      "ai_cliche_per1k": 0.744,
+      "emotion_tpl_per1k": 0
+    }
+  },
+  {
+    "id": "qidian_1048862481",
+    "platform": "起点中文网",
+    "title": "剑烛大荒",
+    "genre": "玄幻",
+    "charCount": 3282,
+    "features": {
+      "para_mean": 30.6729,
+      "short_para_ratio": 72.8972,
+      "sent_mean": 24.8333,
+      "emdash_per1k": 0,
+      "exclam_quest_per1k": 13.1018,
+      "colloquial_per1k": 5.4845,
+      "dialogue_ratio": 17.794,
+      "ai_connective_per1k": 0.3047,
+      "ai_cliche_per1k": 1.5235,
+      "emotion_tpl_per1k": 0.6094
+    }
+  },
+  {
+    "id": "qidian_1010868264",
+    "platform": "起点中文网",
+    "title": "诡秘之主",
+    "genre": "玄幻",
+    "charCount": 2612,
+    "features": {
+      "para_mean": 37.8551,
+      "short_para_ratio": 46.3768,
+      "sent_mean": 29.9167,
+      "emdash_per1k": 0,
+      "exclam_quest_per1k": 12.2511,
+      "colloquial_per1k": 7.2741,
+      "dialogue_ratio": 2.4502,
+      "ai_connective_per1k": 0.3828,
+      "ai_cliche_per1k": 1.5314,
+      "emotion_tpl_per1k": 0.3828
+    }
+  },
+  {
+    "id": "qidian_1041604040",
+    "platform": "起点中文网",
+    "title": "异度旅社",
+    "genre": "科幻",
+    "charCount": 3330,
+    "features": {
+      "para_mean": 52.8571,
+      "short_para_ratio": 39.6825,
+      "sent_mean": 49.2879,
+      "emdash_per1k": 3.3033,
+      "exclam_quest_per1k": 0.3003,
+      "colloquial_per1k": 5.4054,
+      "dialogue_ratio": 4.4444,
+      "ai_connective_per1k": 0,
+      "ai_cliche_per1k": 2.1021,
+      "emotion_tpl_per1k": 0
+    }
+  },
+  {
+    "id": "qidian_1012584111",
+    "platform": "起点中文网",
+    "title": "神秘复苏",
+    "genre": "悬疑灵异",
+    "charCount": 3358,
+    "features": {
+      "para_mean": 40.9512,
+      "short_para_ratio": 58.5366,
+      "sent_mean": 38.9881,
+      "emdash_per1k": 0,
+      "exclam_quest_per1k": 4.7647,
+      "colloquial_per1k": 7.4449,
+      "dialogue_ratio": 17.0637,
+      "ai_connective_per1k": 1.489,
+      "ai_cliche_per1k": 0.5956,
+      "emotion_tpl_per1k": 0
+    }
+  },
+  {
+    "id": "qidian_1048640442",
+    "platform": "起点中文网",
+    "title": "临圣",
+    "genre": "仙侠",
+    "charCount": 3018,
+    "features": {
+      "para_mean": 27.1892,
+      "short_para_ratio": 74.7748,
+      "sent_mean": 24.9138,
+      "emdash_per1k": 0.6627,
+      "exclam_quest_per1k": 10.2717,
+      "colloquial_per1k": 2.9821,
+      "dialogue_ratio": 17.3294,
+      "ai_connective_per1k": 0,
+      "ai_cliche_per1k": 1.6567,
+      "emotion_tpl_per1k": 0.3313
+    }
+  },
+  {
+    "id": "qidian_1041637443",
+    "platform": "起点中文网",
+    "title": "捞尸人",
+    "genre": "悬疑灵异",
+    "charCount": 3514,
+    "features": {
+      "para_mean": 40.3908,
+      "short_para_ratio": 42.5287,
+      "sent_mean": 35.9895,
+      "emdash_per1k": 0.2846,
+      "exclam_quest_per1k": 6.2607,
+      "colloquial_per1k": 17.9283,
+      "dialogue_ratio": 25.2703,
+      "ai_connective_per1k": 0,
+      "ai_cliche_per1k": 0,
+      "emotion_tpl_per1k": 0
+    }
+  },
+  {
+    "id": "qidian_1044896207",
+    "platform": "起点中文网",
+    "title": "以神通之名",
+    "genre": "都市",
+    "charCount": 1928,
+    "features": {
+      "para_mean": 28.7761,
+      "short_para_ratio": 73.1343,
+      "sent_mean": 25.4247,
+      "emdash_per1k": 0,
+      "exclam_quest_per1k": 2.5934,
+      "colloquial_per1k": 2.0747,
+      "dialogue_ratio": 13.9004,
+      "ai_connective_per1k": 0.5187,
+      "ai_cliche_per1k": 0,
+      "emotion_tpl_per1k": 0
+    }
+  },
+  {
+    "id": "qidian_1050216371",
+    "platform": "起点中文网",
+    "title": "武圣：功不负我",
+    "genre": "玄幻",
+    "charCount": 2345,
+    "features": {
+      "para_mean": 22.767,
+      "short_para_ratio": 84.466,
+      "sent_mean": 21.3846,
+      "emdash_per1k": 0.4264,
+      "exclam_quest_per1k": 5.1173,
+      "colloquial_per1k": 7.6759,
+      "dialogue_ratio": 16.1194,
+      "ai_connective_per1k": 0,
+      "ai_cliche_per1k": 0.4264,
+      "emotion_tpl_per1k": 0
+    }
+  },
+  {
+    "id": "qidian_1050282911",
+    "platform": "起点中文网",
+    "title": "天父",
+    "genre": "玄幻",
+    "charCount": 2280,
+    "features": {
+      "para_mean": 35.0769,
+      "short_para_ratio": 70.7692,
+      "sent_mean": 31.5143,
+      "emdash_per1k": 0,
+      "exclam_quest_per1k": 1.3158,
+      "colloquial_per1k": 3.0702,
+      "dialogue_ratio": 0.7895,
+      "ai_connective_per1k": 0,
+      "ai_cliche_per1k": 2.193,
+      "emotion_tpl_per1k": 0
+    }
+  },
+  {
+    "id": "qidian_1047654482",
+    "platform": "起点中文网",
+    "title": "星河之主",
+    "genre": "玄幻",
+    "charCount": 3493,
+    "features": {
+      "para_mean": 32.3426,
+      "short_para_ratio": 58.3333,
+      "sent_mean": 25.1128,
+      "emdash_per1k": 0,
+      "exclam_quest_per1k": 5.1532,
+      "colloquial_per1k": 2.004,
+      "dialogue_ratio": 32.3218,
+      "ai_connective_per1k": 0.2863,
+      "ai_cliche_per1k": 0,
+      "emotion_tpl_per1k": 0
+    }
+  },
+  {
+    "id": "qidian_1038504669",
+    "platform": "起点中文网",
+    "title": "重生高考前99天",
+    "genre": "都市",
+    "charCount": 2638,
+    "features": {
+      "para_mean": 32.5679,
+      "short_para_ratio": 59.2593,
+      "sent_mean": 34.6622,
+      "emdash_per1k": 0.3791,
+      "exclam_quest_per1k": 8.7187,
+      "colloquial_per1k": 7.9606,
+      "dialogue_ratio": 29.1888,
+      "ai_connective_per1k": 0.7582,
+      "ai_cliche_per1k": 1.1372,
+      "emotion_tpl_per1k": 0
+    }
+  },
+  {
+    "id": "qidian_1049003034",
+    "platform": "起点中文网",
+    "title": "有仙则名",
+    "genre": "轻小说",
+    "charCount": 3486,
+    "features": {
+      "para_mean": 30.313,
+      "short_para_ratio": 65.2174,
+      "sent_mean": 29.5351,
+      "emdash_per1k": 0.5737,
+      "exclam_quest_per1k": 2.8686,
+      "colloquial_per1k": 5.7372,
+      "dialogue_ratio": 4.3603,
+      "ai_connective_per1k": 0.2869,
+      "ai_cliche_per1k": 0,
+      "emotion_tpl_per1k": 0
+    }
+  },
+  {
+    "id": "qidian_1051580915",
+    "platform": "起点中文网",
+    "title": "美漫：喽啰公会，不收杂鱼",
+    "genre": "游戏",
+    "charCount": 3519,
+    "features": {
+      "para_mean": 42.9146,
+      "short_para_ratio": 46.3415,
+      "sent_mean": 45.9333,
+      "emdash_per1k": 0,
+      "exclam_quest_per1k": 3.9784,
+      "colloquial_per1k": 5.3993,
+      "dialogue_ratio": 16.965,
+      "ai_connective_per1k": 0.2842,
+      "ai_cliche_per1k": 0.5683,
+      "emotion_tpl_per1k": 0
+    }
+  },
+  {
+    "id": "qidian_1040765595",
+    "platform": "起点中文网",
+    "title": "夜无疆",
+    "genre": "玄幻",
+    "charCount": 2686,
+    "features": {
+      "para_mean": 37.3056,
+      "short_para_ratio": 44.4444,
+      "sent_mean": 29.1685,
+      "emdash_per1k": 0.3723,
+      "exclam_quest_per1k": 3.723,
+      "colloquial_per1k": 2.6061,
+      "dialogue_ratio": 12.4348,
+      "ai_connective_per1k": 0,
+      "ai_cliche_per1k": 0.3723,
+      "emotion_tpl_per1k": 0
+    }
+  },
+  {
+    "id": "qidian_1051384277",
+    "platform": "起点中文网",
+    "title": "没人相信我曾拯救世界",
+    "genre": "都市",
+    "charCount": 3509,
+    "features": {
+      "para_mean": 38.1413,
+      "short_para_ratio": 50,
+      "sent_mean": 37.3846,
+      "emdash_per1k": 0.57,
+      "exclam_quest_per1k": 3.1348,
+      "colloquial_per1k": 5.4146,
+      "dialogue_ratio": 7.4665,
+      "ai_connective_per1k": 0.8549,
+      "ai_cliche_per1k": 0.8549,
+      "emotion_tpl_per1k": 0
+    }
+  },
+  {
+    "id": "qidian_1044988737",
+    "platform": "起点中文网",
+    "title": "说好体验人生，仙子你怎么成真了",
+    "genre": "轻小说",
+    "charCount": 2158,
+    "features": {
+      "para_mean": 23.9778,
+      "short_para_ratio": 82.2222,
+      "sent_mean": 22.9889,
+      "emdash_per1k": 1.8536,
+      "exclam_quest_per1k": 4.1705,
+      "colloquial_per1k": 5.5607,
+      "dialogue_ratio": 20.9453,
+      "ai_connective_per1k": 0,
+      "ai_cliche_per1k": 0,
+      "emotion_tpl_per1k": 0
+    }
+  },
+  {
+    "id": "qidian_1017281778",
+    "platform": "起点中文网",
+    "title": "绍宋",
+    "genre": "历史",
+    "charCount": 3550,
+    "features": {
+      "para_mean": 69.6078,
+      "short_para_ratio": 27.451,
+      "sent_mean": 43.8354,
+      "emdash_per1k": 0.2817,
+      "exclam_quest_per1k": 9.2958,
+      "colloquial_per1k": 3.3803,
+      "dialogue_ratio": 10.3944,
+      "ai_connective_per1k": 0.5634,
+      "ai_cliche_per1k": 0.2817,
+      "emotion_tpl_per1k": 0
+    }
+  },
+  {
+    "id": "qidian_1031794030",
+    "platform": "起点中文网",
+    "title": "道诡异仙",
+    "genre": "玄幻",
+    "charCount": 2635,
+    "features": {
+      "para_mean": 43.1967,
+      "short_para_ratio": 34.4262,
+      "sent_mean": 32.7179,
+      "emdash_per1k": 0,
+      "exclam_quest_per1k": 7.5901,
+      "colloquial_per1k": 4.5541,
+      "dialogue_ratio": 12.8273,
+      "ai_connective_per1k": 0.759,
+      "ai_cliche_per1k": 1.518,
+      "emotion_tpl_per1k": 0.3795
+    }
+  },
+  {
+    "id": "qidian_1039141715",
+    "platform": "起点中文网",
+    "title": "高武纪元",
+    "genre": "玄幻",
+    "charCount": 3479,
+    "features": {
+      "para_mean": 28.5164,
+      "short_para_ratio": 72.1311,
+      "sent_mean": 22.1533,
+      "emdash_per1k": 0.5749,
+      "exclam_quest_per1k": 6.0362,
+      "colloquial_per1k": 4.0241,
+      "dialogue_ratio": 26.2432,
+      "ai_connective_per1k": 0,
+      "ai_cliche_per1k": 0.2874,
+      "emotion_tpl_per1k": 0.2874
+    }
+  },
+  {
+    "id": "qidian_1046194994",
+    "platform": "起点中文网",
+    "title": "同时穿越：继承万界遗产",
+    "genre": "轻小说",
+    "charCount": 2319,
+    "features": {
+      "para_mean": 29.3544,
+      "short_para_ratio": 64.557,
+      "sent_mean": 27.2805,
+      "emdash_per1k": 0,
+      "exclam_quest_per1k": 7.3307,
+      "colloquial_per1k": 3.0185,
+      "dialogue_ratio": 6.7702,
+      "ai_connective_per1k": 0,
+      "ai_cliche_per1k": 0,
+      "emotion_tpl_per1k": 0
+    }
+  },
+  {
+    "id": "qidian_1009817672",
+    "platform": "起点中文网",
+    "title": "轮回乐园",
+    "genre": "轻小说",
+    "charCount": 2476,
+    "features": {
+      "para_mean": 30.95,
+      "short_para_ratio": 66.25,
+      "sent_mean": 29.4938,
+      "emdash_per1k": 0,
+      "exclam_quest_per1k": 1.6155,
+      "colloquial_per1k": 3.231,
+      "dialogue_ratio": 3.1502,
+      "ai_connective_per1k": 0.4039,
+      "ai_cliche_per1k": 0,
+      "emotion_tpl_per1k": 0
+    }
+  },
+  {
+    "id": "qidian_1048675924",
+    "platform": "起点中文网",
+    "title": "尸祸一六四四",
+    "genre": "历史",
+    "charCount": 2966,
+    "features": {
+      "para_mean": 27.9811,
+      "short_para_ratio": 70.7547,
+      "sent_mean": 24.9298,
+      "emdash_per1k": 0,
+      "exclam_quest_per1k": 11.4633,
+      "colloquial_per1k": 7.4174,
+      "dialogue_ratio": 8.9009,
+      "ai_connective_per1k": 0.3372,
+      "ai_cliche_per1k": 0.6743,
+      "emotion_tpl_per1k": 0.3372
+    }
+  },
+  {
+    "id": "qidian_1039931006",
+    "platform": "起点中文网",
+    "title": "夺嫡在嘉靖朝",
+    "genre": "历史",
+    "charCount": 2347,
+    "features": {
+      "para_mean": 39.1167,
+      "short_para_ratio": 38.3333,
+      "sent_mean": 37.4262,
+      "emdash_per1k": 0,
+      "exclam_quest_per1k": 1.7043,
+      "colloquial_per1k": 5.539,
+      "dialogue_ratio": 19.1734,
+      "ai_connective_per1k": 0.8522,
+      "ai_cliche_per1k": 0.4261,
+      "emotion_tpl_per1k": 0.8522
+    }
+  },
+  {
+    "id": "qidian_1049898328",
+    "platform": "起点中文网",
+    "title": "请勿高考时渡劫",
+    "genre": "都市",
+    "charCount": 2808,
+    "features": {
+      "para_mean": 36.47,
+      "short_para_ratio": 50.65,
+      "sent_mean": 31.25,
+      "emdash_per1k": 0,
+      "exclam_quest_per1k": 7.12,
+      "colloquial_per1k": 9.62,
+      "dialogue_ratio": 48.11,
+      "ai_connective_per1k": 0.71,
+      "ai_cliche_per1k": 0.71,
+      "emotion_tpl_per1k": 0.36
+    }
+  },
+  {
+    "id": "qidian_1046692521",
+    "platform": "起点中文网",
+    "title": "我在永夜打造庇护所",
+    "genre": "玄幻",
+    "charCount": 2249,
+    "features": {
+      "para_mean": 26.15,
+      "short_para_ratio": 68.6,
+      "sent_mean": 28.59,
+      "emdash_per1k": 1.33,
+      "exclam_quest_per1k": 4.89,
+      "colloquial_per1k": 3.11,
+      "dialogue_ratio": 16.27,
+      "ai_connective_per1k": 0.44,
+      "ai_cliche_per1k": 2.22,
+      "emotion_tpl_per1k": 0.44
+    }
+  },
+  {
+    "id": "qidian_1049745989",
+    "platform": "起点中文网",
+    "title": "急急如律令",
+    "genre": "科幻",
+    "charCount": 2807,
+    "features": {
+      "para_mean": 31.54,
+      "short_para_ratio": 65.17,
+      "sent_mean": 31.01,
+      "emdash_per1k": 0,
+      "exclam_quest_per1k": 4.28,
+      "colloquial_per1k": 5.7,
+      "dialogue_ratio": 17.49,
+      "ai_connective_per1k": 1.07,
+      "ai_cliche_per1k": 1.07,
+      "emotion_tpl_per1k": 0
+    }
+  },
+  {
+    "id": "qidian_1037570737",
+    "platform": "起点中文网",
+    "title": "从水猴子开始成神",
+    "genre": "玄幻",
+    "charCount": 2611,
+    "features": {
+      "para_mean": 24.87,
+      "short_para_ratio": 75.24,
+      "sent_mean": 24.78,
+      "emdash_per1k": 0.77,
+      "exclam_quest_per1k": 11.49,
+      "colloquial_per1k": 12.64,
+      "dialogue_ratio": 15.78,
+      "ai_connective_per1k": 0,
+      "ai_cliche_per1k": 1.53,
+      "emotion_tpl_per1k": 0
+    }
+  },
+  {
+    "id": "qidian_1050046338",
+    "platform": "起点中文网",
+    "title": "千秋契",
+    "genre": "仙侠",
+    "charCount": 2841,
+    "features": {
+      "para_mean": 37.88,
+      "short_para_ratio": 61.33,
+      "sent_mean": 24.91,
+      "emdash_per1k": 0,
+      "exclam_quest_per1k": 10.56,
+      "colloquial_per1k": 5.28,
+      "dialogue_ratio": 26.43,
+      "ai_connective_per1k": 0,
+      "ai_cliche_per1k": 0.35,
+      "emotion_tpl_per1k": 0
+    }
+  },
+  {
+    "id": "qidian_1050342614",
+    "platform": "起点中文网",
+    "title": "浊世游戏",
+    "genre": "游戏",
+    "charCount": 2278,
+    "features": {
+      "para_mean": 28.84,
+      "short_para_ratio": 68.35,
+      "sent_mean": 28.17,
+      "emdash_per1k": 0,
+      "exclam_quest_per1k": 2.19,
+      "colloquial_per1k": 3.95,
+      "dialogue_ratio": 10.1,
+      "ai_connective_per1k": 0.44,
+      "ai_cliche_per1k": 1.76,
+      "emotion_tpl_per1k": 0
+    }
+  },
+  {
+    "id": "qidian_1051494950",
+    "platform": "起点中文网",
+    "title": "无人死寂",
+    "genre": "仙侠",
+    "charCount": 2803,
+    "features": {
+      "para_mean": 34.18,
+      "short_para_ratio": 62.2,
+      "sent_mean": 27.3,
+      "emdash_per1k": 0.71,
+      "exclam_quest_per1k": 2.5,
+      "colloquial_per1k": 3.92,
+      "dialogue_ratio": 10.77,
+      "ai_connective_per1k": 0.36,
+      "ai_cliche_per1k": 2.85,
+      "emotion_tpl_per1k": 1.43
+    }
+  },
+  {
+    "id": "qidian_1047259146",
+    "platform": "起点中文网",
+    "title": "人在美利坚：我的叔叔堂吉诃德",
+    "genre": "都市",
+    "charCount": 2810,
+    "features": {
+      "para_mean": 55.1,
+      "short_para_ratio": 29.41,
+      "sent_mean": 39.11,
+      "emdash_per1k": 0.71,
+      "exclam_quest_per1k": 7.12,
+      "colloquial_per1k": 6.05,
+      "dialogue_ratio": 41.17,
+      "ai_connective_per1k": 0,
+      "ai_cliche_per1k": 0,
+      "emotion_tpl_per1k": 0
+    }
+  },
+  {
+    "id": "qidian_1045463939",
+    "platform": "起点中文网",
+    "title": "姐姐，我也要一起当女仆吗？",
+    "genre": "轻小说",
+    "charCount": 2806,
+    "features": {
+      "para_mean": 27.51,
+      "short_para_ratio": 70.59,
+      "sent_mean": 30.88,
+      "emdash_per1k": 1.78,
+      "exclam_quest_per1k": 10.33,
+      "colloquial_per1k": 12.47,
+      "dialogue_ratio": 25.02,
+      "ai_connective_per1k": 1.07,
+      "ai_cliche_per1k": 3.21,
+      "emotion_tpl_per1k": 0.71
+    }
+  },
+  {
+    "id": "qidian_1049461865",
+    "platform": "起点中文网",
+    "title": "东京：从假冒男友开始",
+    "genre": "轻小说",
+    "charCount": 2544,
+    "features": {
+      "para_mean": 33.04,
+      "short_para_ratio": 51.95,
+      "sent_mean": 30.75,
+      "emdash_per1k": 0.39,
+      "exclam_quest_per1k": 5.5,
+      "colloquial_per1k": 4.72,
+      "dialogue_ratio": 9.67,
+      "ai_connective_per1k": 0.39,
+      "ai_cliche_per1k": 0,
+      "emotion_tpl_per1k": 0
+    }
+  },
+  {
+    "id": "qidian_1044750637",
+    "platform": "起点中文网",
+    "title": "北望江山",
+    "genre": "历史",
+    "charCount": 2636,
+    "features": {
+      "para_mean": 41.19,
+      "short_para_ratio": 46.88,
+      "sent_mean": 33.22,
+      "emdash_per1k": 2.28,
+      "exclam_quest_per1k": 3.03,
+      "colloquial_per1k": 1.9,
+      "dialogue_ratio": 11.08,
+      "ai_connective_per1k": 0,
+      "ai_cliche_per1k": 0.38,
+      "emotion_tpl_per1k": 0
+    }
+  },
+  {
+    "id": "qidian_1047634306",
+    "platform": "起点中文网",
+    "title": "白衣卿相",
+    "genre": "历史",
+    "charCount": 838,
+    "features": {
+      "para_mean": 26.19,
+      "short_para_ratio": 75,
+      "sent_mean": 21,
+      "emdash_per1k": 0,
+      "exclam_quest_per1k": 5.97,
+      "colloquial_per1k": 7.16,
+      "dialogue_ratio": 13.25,
+      "ai_connective_per1k": 0,
+      "ai_cliche_per1k": 2.39,
+      "emotion_tpl_per1k": 0
+    }
+  },
+  {
+    "id": "qidian_1045929618",
+    "platform": "起点中文网",
+    "title": "从魔法少女开始独断万古",
+    "genre": "轻小说",
+    "charCount": 2368,
+    "features": {
+      "para_mean": 26.91,
+      "short_para_ratio": 68.18,
+      "sent_mean": 25.88,
+      "emdash_per1k": 0,
+      "exclam_quest_per1k": 8.02,
+      "colloquial_per1k": 4.65,
+      "dialogue_ratio": 16.01,
+      "ai_connective_per1k": 1.27,
+      "ai_cliche_per1k": 0,
+      "emotion_tpl_per1k": 0
+    }
+  },
+  {
+    "id": "qidian_1050945617",
+    "platform": "起点中文网",
+    "title": "异界法师也要参加进化游戏",
+    "genre": "玄幻",
+    "charCount": 2603,
+    "features": {
+      "para_mean": 27.11,
+      "short_para_ratio": 75,
+      "sent_mean": 28.57,
+      "emdash_per1k": 0.77,
+      "exclam_quest_per1k": 1.92,
+      "colloquial_per1k": 4.99,
+      "dialogue_ratio": 4.92,
+      "ai_connective_per1k": 0,
+      "ai_cliche_per1k": 0,
+      "emotion_tpl_per1k": 0
+    }
+  },
+  {
+    "id": "qidian_1033014772",
+    "platform": "起点中文网",
+    "title": "青山",
+    "genre": "玄幻",
+    "charCount": 2811,
+    "features": {
+      "para_mean": 26.77,
+      "short_para_ratio": 73.33,
+      "sent_mean": 20.63,
+      "emdash_per1k": 0,
+      "exclam_quest_per1k": 11.74,
+      "colloquial_per1k": 7.83,
+      "dialogue_ratio": 47.17,
+      "ai_connective_per1k": 0.36,
+      "ai_cliche_per1k": 0.36,
+      "emotion_tpl_per1k": 0
+    }
+  },
+  {
+    "id": "qidian_1036504904",
+    "platform": "起点中文网",
+    "title": "谁让他修仙的！",
+    "genre": "仙侠",
+    "charCount": 2819,
+    "features": {
+      "para_mean": 36.14,
+      "short_para_ratio": 52.56,
+      "sent_mean": 31.38,
+      "emdash_per1k": 0.35,
+      "exclam_quest_per1k": 4.26,
+      "colloquial_per1k": 4.26,
+      "dialogue_ratio": 41.04,
+      "ai_connective_per1k": 0.35,
+      "ai_cliche_per1k": 1.06,
+      "emotion_tpl_per1k": 0
+    }
+  },
+  {
+    "id": "qidian_1051060938",
+    "platform": "起点中文网",
+    "title": "从港城学警到阎浮道主",
+    "genre": "玄幻",
+    "charCount": 2809,
+    "features": {
+      "para_mean": 28.09,
+      "short_para_ratio": 67,
+      "sent_mean": 22.06,
+      "emdash_per1k": 0.71,
+      "exclam_quest_per1k": 9.26,
+      "colloquial_per1k": 7.12,
+      "dialogue_ratio": 29.19,
+      "ai_connective_per1k": 0,
+      "ai_cliche_per1k": 0.71,
+      "emotion_tpl_per1k": 0
+    }
+  },
+  {
+    "id": "qidian_1038356866",
+    "platform": "起点中文网",
+    "title": "噩梦使徒",
+    "genre": "悬疑灵异",
+    "charCount": 2219,
+    "features": {
+      "para_mean": 56.9,
+      "short_para_ratio": 25.64,
+      "sent_mean": 53.12,
+      "emdash_per1k": 0.45,
+      "exclam_quest_per1k": 1.35,
+      "colloquial_per1k": 2.7,
+      "dialogue_ratio": 10,
+      "ai_connective_per1k": 0,
+      "ai_cliche_per1k": 0.9,
+      "emotion_tpl_per1k": 0
+    }
+  },
+  {
+    "id": "qidian_1049112947",
+    "platform": "起点中文网",
+    "title": "日本战国：功名十字路",
+    "genre": "历史",
+    "charCount": 2812,
+    "features": {
+      "para_mean": 30.24,
+      "short_para_ratio": 64.52,
+      "sent_mean": 26.22,
+      "emdash_per1k": 0,
+      "exclam_quest_per1k": 14.22,
+      "colloquial_per1k": 7.11,
+      "dialogue_ratio": 19.52,
+      "ai_connective_per1k": 0.71,
+      "ai_cliche_per1k": 0.71,
+      "emotion_tpl_per1k": 0.36
+    }
+  },
+  {
+    "id": "qidian_1887208",
+    "platform": "起点中文网",
+    "title": "全职高手",
+    "genre": "游戏",
+    "charCount": 2806,
+    "features": {
+      "para_mean": 61,
+      "short_para_ratio": 36.96,
+      "sent_mean": 26.2,
+      "emdash_per1k": 0.36,
+      "exclam_quest_per1k": 8.2,
+      "colloquial_per1k": 5.7,
+      "dialogue_ratio": 22.38,
+      "ai_connective_per1k": 1.07,
+      "ai_cliche_per1k": 1.07,
+      "emotion_tpl_per1k": 0.36
+    }
+  },
+  {
+    "id": "qidian_1039831421",
+    "platform": "起点中文网",
+    "title": "天命之上",
+    "genre": "轻小说",
+    "charCount": 2816,
+    "features": {
+      "para_mean": 34.34,
+      "short_para_ratio": 57.32,
+      "sent_mean": 24.94,
+      "emdash_per1k": 0,
+      "exclam_quest_per1k": 14.2,
+      "colloquial_per1k": 13.49,
+      "dialogue_ratio": 24.29,
+      "ai_connective_per1k": 0,
+      "ai_cliche_per1k": 0.36,
+      "emotion_tpl_per1k": 0
+    }
+  },
+  {
+    "id": "qidian_1047882236",
+    "platform": "起点中文网",
+    "title": "谁说我不是正经冒险者",
+    "genre": "轻小说",
+    "charCount": 2796,
+    "features": {
+      "para_mean": 24.53,
+      "short_para_ratio": 80.7,
+      "sent_mean": 26.38,
+      "emdash_per1k": 0,
+      "exclam_quest_per1k": 2.15,
+      "colloquial_per1k": 4.65,
+      "dialogue_ratio": 2.93,
+      "ai_connective_per1k": 0,
+      "ai_cliche_per1k": 0.72,
+      "emotion_tpl_per1k": 0
+    }
+  },
+  {
+    "id": "qidian_1050208156",
+    "platform": "起点中文网",
+    "title": "1980潮起潮落",
+    "genre": "都市",
+    "charCount": 2652,
+    "features": {
+      "para_mean": 32.34,
+      "short_para_ratio": 65.85,
+      "sent_mean": 26.11,
+      "emdash_per1k": 0,
+      "exclam_quest_per1k": 9.43,
+      "colloquial_per1k": 6.41,
+      "dialogue_ratio": 29.56,
+      "ai_connective_per1k": 0,
+      "ai_cliche_per1k": 0.38,
+      "emotion_tpl_per1k": 0
+    }
+  },
+  {
+    "id": "qidian_1046738077",
+    "platform": "起点中文网",
+    "title": "万生痴魔",
+    "genre": "玄幻",
+    "charCount": 2814,
+    "features": {
+      "para_mean": 30.59,
+      "short_para_ratio": 69.57,
+      "sent_mean": 23.63,
+      "emdash_per1k": 0,
+      "exclam_quest_per1k": 20.26,
+      "colloquial_per1k": 4.26,
+      "dialogue_ratio": 44.92,
+      "ai_connective_per1k": 0,
+      "ai_cliche_per1k": 0,
+      "emotion_tpl_per1k": 0
+    }
+  },
+  {
+    "id": "qidian_1048859382",
+    "platform": "起点中文网",
+    "title": "夜夜行歌",
+    "genre": "玄幻",
+    "charCount": 2803,
+    "features": {
+      "para_mean": 23.55,
+      "short_para_ratio": 77.31,
+      "sent_mean": 26.88,
+      "emdash_per1k": 2.14,
+      "exclam_quest_per1k": 12.13,
+      "colloquial_per1k": 6.78,
+      "dialogue_ratio": 23.83,
+      "ai_connective_per1k": 0,
+      "ai_cliche_per1k": 0,
+      "emotion_tpl_per1k": 0
+    }
+  },
+  {
+    "id": "qidian_1046770618",
+    "platform": "起点中文网",
+    "title": "万朝之劫",
+    "genre": "游戏",
+    "charCount": 2811,
+    "features": {
+      "para_mean": 28.39,
+      "short_para_ratio": 74.75,
+      "sent_mean": 40.25,
+      "emdash_per1k": 0,
+      "exclam_quest_per1k": 7.83,
+      "colloquial_per1k": 11.74,
+      "dialogue_ratio": 23.19,
+      "ai_connective_per1k": 0.71,
+      "ai_cliche_per1k": 0.36,
+      "emotion_tpl_per1k": 0
+    }
+  },
+  {
+    "id": "qidian_1051527654",
+    "platform": "起点中文网",
+    "title": "那就让她们臣服吧！",
+    "genre": "轻小说",
+    "charCount": 2814,
+    "features": {
+      "para_mean": 32.34,
+      "short_para_ratio": 60.92,
+      "sent_mean": 32.48,
+      "emdash_per1k": 0,
+      "exclam_quest_per1k": 10.66,
+      "colloquial_per1k": 7.46,
+      "dialogue_ratio": 16.24,
+      "ai_connective_per1k": 0.36,
+      "ai_cliche_per1k": 1.07,
+      "emotion_tpl_per1k": 0
+    }
+  },
+  {
+    "id": "qidian_1043128588",
+    "platform": "起点中文网",
+    "title": "以一龙之力打倒整个世界！",
+    "genre": "轻小说",
+    "charCount": 2038,
+    "features": {
+      "para_mean": 33.97,
+      "short_para_ratio": 61.67,
+      "sent_mean": 32.88,
+      "emdash_per1k": 0.49,
+      "exclam_quest_per1k": 0.49,
+      "colloquial_per1k": 2.94,
+      "dialogue_ratio": 4.91,
+      "ai_connective_per1k": 0,
+      "ai_cliche_per1k": 1.47,
+      "emotion_tpl_per1k": 0.49
+    }
+  },
+  {
+    "id": "qidian_1050582851",
+    "platform": "起点中文网",
+    "title": "报告祖国，我穿越了！",
+    "genre": "科幻",
+    "charCount": 2465,
+    "features": {
+      "para_mean": 24.17,
+      "short_para_ratio": 75.49,
+      "sent_mean": 25.77,
+      "emdash_per1k": 1.62,
+      "exclam_quest_per1k": 4.06,
+      "colloquial_per1k": 4.06,
+      "dialogue_ratio": 23.2,
+      "ai_connective_per1k": 0.41,
+      "ai_cliche_per1k": 2.03,
+      "emotion_tpl_per1k": 0.41
+    }
+  },
+  {
+    "id": "qidian_1047166699",
+    "platform": "起点中文网",
+    "title": "我，枪神！",
+    "genre": "都市",
+    "charCount": 2805,
+    "features": {
+      "para_mean": 41.25,
+      "short_para_ratio": 48.53,
+      "sent_mean": 34.44,
+      "emdash_per1k": 0,
+      "exclam_quest_per1k": 8.2,
+      "colloquial_per1k": 11.41,
+      "dialogue_ratio": 43.35,
+      "ai_connective_per1k": 0,
+      "ai_cliche_per1k": 0.36,
+      "emotion_tpl_per1k": 0
+    }
+  },
+  {
+    "id": "qidian_1033999771",
+    "platform": "起点中文网",
+    "title": "九君齐天",
+    "genre": "玄幻",
+    "charCount": 2823,
+    "features": {
+      "para_mean": 28.52,
+      "short_para_ratio": 70.71,
+      "sent_mean": 25.81,
+      "emdash_per1k": 0.35,
+      "exclam_quest_per1k": 6.02,
+      "colloquial_per1k": 14.88,
+      "dialogue_ratio": 11.62,
+      "ai_connective_per1k": 0,
+      "ai_cliche_per1k": 0.35,
+      "emotion_tpl_per1k": 0
+    }
+  },
+  {
+    "id": "qidian_1048777322",
+    "platform": "起点中文网",
+    "title": "东京：崇华的我竟成了日娱之王",
+    "genre": "轻小说",
+    "charCount": 2848,
+    "features": {
+      "para_mean": 40.69,
+      "short_para_ratio": 31.43,
+      "sent_mean": 34.41,
+      "emdash_per1k": 0.7,
+      "exclam_quest_per1k": 4.56,
+      "colloquial_per1k": 6.32,
+      "dialogue_ratio": 36.55,
+      "ai_connective_per1k": 0,
+      "ai_cliche_per1k": 0.7,
+      "emotion_tpl_per1k": 0
+    }
+  },
+  {
+    "id": "qidian_1047321972",
+    "platform": "起点中文网",
+    "title": "国民律师",
+    "genre": "都市",
+    "charCount": 2816,
+    "features": {
+      "para_mean": 18.53,
+      "short_para_ratio": 92.11,
+      "sent_mean": 22.44,
+      "emdash_per1k": 0,
+      "exclam_quest_per1k": 11.36,
+      "colloquial_per1k": 6.04,
+      "dialogue_ratio": 34.94,
+      "ai_connective_per1k": 0.71,
+      "ai_cliche_per1k": 1.42,
+      "emotion_tpl_per1k": 0
+    }
+  },
+  {
+    "id": "qidian_1047956575",
+    "platform": "起点中文网",
+    "title": "我的学习群里全是真大佬",
+    "genre": "都市",
+    "charCount": 2801,
+    "features": {
+      "para_mean": 26.42,
+      "short_para_ratio": 77.36,
+      "sent_mean": 23.51,
+      "emdash_per1k": 0.36,
+      "exclam_quest_per1k": 10,
+      "colloquial_per1k": 7.85,
+      "dialogue_ratio": 8.07,
+      "ai_connective_per1k": 1.07,
+      "ai_cliche_per1k": 0.71,
+      "emotion_tpl_per1k": 0
+    }
+  },
+  {
+    "id": "qidian_1051206874",
+    "platform": "起点中文网",
+    "title": "老实进化很枯燥吧？",
+    "genre": "轻小说",
+    "charCount": 2461,
+    "features": {
+      "para_mean": 36.19,
+      "short_para_ratio": 60.29,
+      "sent_mean": 29.26,
+      "emdash_per1k": 4.06,
+      "exclam_quest_per1k": 8.13,
+      "colloquial_per1k": 7.72,
+      "dialogue_ratio": 10.24,
+      "ai_connective_per1k": 0.81,
+      "ai_cliche_per1k": 0.41,
+      "emotion_tpl_per1k": 0
+    }
+  },
+  {
+    "id": "qidian_1027630529",
+    "platform": "起点中文网",
+    "title": "呢喃诗章",
+    "genre": "轻小说",
+    "charCount": 2747,
+    "features": {
+      "para_mean": 49.05,
+      "short_para_ratio": 42.86,
+      "sent_mean": 33.33,
+      "emdash_per1k": 0.73,
+      "exclam_quest_per1k": 4.37,
+      "colloquial_per1k": 5.46,
+      "dialogue_ratio": 20.24,
+      "ai_connective_per1k": 0.36,
+      "ai_cliche_per1k": 1.82,
+      "emotion_tpl_per1k": 0
+    }
+  },
+  {
+    "id": "qidian_1050317496",
+    "platform": "起点中文网",
+    "title": "异常病理科",
+    "genre": "都市",
+    "charCount": 2809,
+    "features": {
+      "para_mean": 29.26,
+      "short_para_ratio": 70.83,
+      "sent_mean": 21.21,
+      "emdash_per1k": 1.42,
+      "exclam_quest_per1k": 17.8,
+      "colloquial_per1k": 8.19,
+      "dialogue_ratio": 27.02,
+      "ai_connective_per1k": 0,
+      "ai_cliche_per1k": 0.36,
+      "emotion_tpl_per1k": 0
+    }
+  },
+  {
+    "id": "qidian_1051326047",
+    "platform": "起点中文网",
+    "title": "道临寰宇",
+    "genre": "玄幻",
+    "charCount": 2812,
+    "features": {
+      "para_mean": 33.08,
+      "short_para_ratio": 71.76,
+      "sent_mean": 31.28,
+      "emdash_per1k": 0.71,
+      "exclam_quest_per1k": 11.74,
+      "colloquial_per1k": 3.91,
+      "dialogue_ratio": 24.61,
+      "ai_connective_per1k": 0,
+      "ai_cliche_per1k": 0.71,
+      "emotion_tpl_per1k": 0
+    }
+  }
+]

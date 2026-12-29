@@ -1,0 +1,344 @@
+/**
+ * 网文责编签约评估知识库 + 离线签约预审引擎（基于 227 本热门网文基准校准）
+ * 融合番茄小说、起点中文网、七猫中文网与龙空/知乎真实责编内投审稿与拒签标准
+ */
+(function (global) {
+  const EDITOR_PERSONAS = [
+    {
+      id: "fanqie_ed",
+      name: "番茄爆款责编",
+      badge: "强完读 / 300字切入 / 脑洞风口",
+      platform: "番茄小说",
+      summary: "紧盯前300字抓人度、黄金三章完读率、爽点密度与 AI 文本指纹红线，最反感慢热铺垫和自嗨说明文。",
+      style: "说话干脆直接、数据导向，习惯按「300字切入 → 黄金三章爽点闭环 → 完读率留存 → AI味红线」逐项挑刺。",
+      focusWeights: { openingCut: 0.25, hookExpectation: 0.25, mobilePace: 0.20, characterVivid: 0.12, commercialPurity: 0.18 },
+      targetParaMax: 34,
+      systemRules: [
+        "以番茄小说免费爆款责编的视角审稿：最核心指标是【首章留存】与【黄金三章完读率】。",
+        "前 300 字必须直接亮出核心冲突、异常事件或金手指钩子，严拒大段世界观背景介绍与慢热日常。",
+        "严格排查平台 AI 文本指纹红线（机械排比、高频破折号、车轱辘水话、空洞情绪模板），发现即一票预警。",
+        "给出明确的模拟内投结论：【建议直接签约】/【精修黄金三章后重投】/【建议切书换切入点】，并指出具体段落怎么改才能拉高完读率。"
+      ]
+    },
+    {
+      id: "qidian_ed",
+      name: "起点资深责编",
+      badge: "强设定 / 追读转化 / 长线架构",
+      platform: "起点中文网",
+      summary: "看重黄金三章立住人设与动机逻辑、世界观自然渗透、期待感钩子与 20 万字以上的长线商业空间。",
+      style: "专业老道、注重商业逻辑与结构拆解，擅长用起点内投黑话（期待感、代入感、切入点、主线驱动力）直击硬伤。",
+      focusWeights: { openingCut: 0.22, hookExpectation: 0.28, mobilePace: 0.10, characterVivid: 0.22, commercialPurity: 0.18 },
+      targetParaMax: 52,
+      systemRules: [
+        "以起点中文网资深签约责编视角审稿：重点考察【核心卖点辨识度】【黄金三章留存】【主角动机与代入感】【长线20万字+架构空间】。",
+        "包容适度的长段落与沉稳文风，但严禁开篇大段设定说明书、主角无脑憋屈/工具人化、以及毫无新意的陈旧换皮套路。",
+        "必须拆解：第一章是否讲清「我是谁、我在哪、当前危机/目标是什么」，第二章是否给出有效正反馈，第三章是否抛出更大的主线期待感。",
+        "给出明确模拟内投结论：【可发站短签约】/【大纲与前三章大修重投】/【底子偏弱建议切书】，并给出可直接落地的改稿方案。"
+      ]
+    }
+  ];
+
+  // 真实网文责编高频拒签原因库（调研自起点/番茄/七猫真实内投退稿与龙空/知乎编辑复盘）
+  const REJECTION_RULES = [
+    {
+      id: "rej_slow_opening",
+      title: "开篇切入太慢 / 铺垫冗长",
+      platforms: ["番茄", "起点", "七猫"],
+      editorQuote: "「切入点太早，前两千字还在写日常铺垫，未见核心冲突与卖点，节奏偏慢。」",
+      plainTranslation: "前 300~1000 字没把主角推入冲突或亮出看点，读者和编辑三屏之内直接点叉。",
+      fixDirection: "直接删掉起床/赶路/日常寒暄，从「危机爆发那一秒」或「金手指/异常事件触发瞬间」切入正文。"
+    },
+    {
+      id: "rej_infodump",
+      title: "设定说明文堆砌 / 阅读门槛过高",
+      platforms: ["起点", "番茄", "七猫"],
+      editorQuote: "「开篇设定堆砌过重，像世界观说明书，缺乏故事代入感，劝退普通读者。」",
+      plainTranslation: "一上来就灌输境界划分、历史沿革或专有名词，没有通过人物动作和冲突自然带出。",
+      fixDirection: "前 3 章世界观设定砍掉 70%，只留当下冲突必需的 1~2 个概念，其余全部揉进对话和危机里。"
+    },
+    {
+      id: "rej_no_hook",
+      title: "缺乏期待感与章末钩子",
+      platforms: ["起点", "番茄", "七猫"],
+      editorQuote: "「通篇平铺直叙，缺乏期待感，看不出主角接下来要干什么，追读动力不足。」",
+      plainTranslation: "读完一章没有“下一章主角怎么反杀/怎么揭秘”的抓心感，完读率和追读率必崩。",
+      fixDirection: "每章必须有明确的短期目标，章末最后 2~3 句停在「反转、危机逼近、意外收获或悬念揭露」瞬间。"
+    },
+    {
+      id: "rej_ai_fingerprint",
+      title: "AI 味过重 / 文本指纹触发平台红线",
+      platforms: ["番茄", "七猫", "起点"],
+      editorQuote: "「文本机械感与模板化较明显，缺乏活人叙事张力，触发低质/AI 风险预警。」",
+      plainTranslation: "高频破折号、辩证连接词、工整排比或碎句干打过多，番茄/七猫机审+复审极易直接拒签。",
+      fixDirection: "删掉解释型破折号与总结警句，用具体生活化动词和自然口语对话替代抽象形容与情绪模板。"
+    },
+    {
+      id: "rej_weak_dialogue",
+      title: "叙述过满 / 人物交互与烟火气不足",
+      platforms: ["番茄", "七猫", "起点"],
+      editorQuote: "「作者上帝视角解说过多，人物对话偏少且缺乏交锋感，代入感弱。」",
+      plainTranslation: "全篇像旁白在念剧本，人物没活起来，读者感受不到活人气息和情绪拉扯。",
+      fixDirection: "将大段心理独白与旁白改为「人物带潜台词的对话 + 微动作博弈」，适当加入自然口语词。"
+    },
+    {
+      id: "rej_tofu_blocks",
+      title: "段落过长 / 手机端阅读压迫感强",
+      platforms: ["番茄", "七猫"],
+      editorQuote: "「段落偏长偏密，手机端阅读体验偏沉重，建议拆短段落提升呼吸感。」",
+      plainTranslation: "大段“豆腐块”在手机屏幕上极易引发视觉疲劳，免费阅读平台前几章跳出率会飙升。",
+      fixDirection: "将超过 80 字的叙述段按动作或视角切分，对话独立成段，关键转折/情绪句单独成行。"
+    },
+    {
+      id: "rej_flat_emotion",
+      title: "情绪扁平 / 爽感与压迫感不足",
+      platforms: ["番茄", "七猫", "起点"],
+      editorQuote: "「整体情绪过于冷静扁平，冲突张力不够，爽点释放不够痛快。」",
+      plainTranslation: "写得太克制像报告文学，既没有让人紧绷的危机压迫，也没有让人爽到的情绪宣泄。",
+      fixDirection: "放大冲突双方的利益赌注与即时后果，拉大“压抑→反转释放”的情绪落差。"
+    },
+    {
+      id: "rej_cliche_opening",
+      title: "题材同质化 / 卖点缺乏辨识度",
+      platforms: ["起点", "番茄", "七猫"],
+      editorQuote: "「核心梗偏常规，市场同质化较严重，缺乏能让人一眼记住的差异化卖点。」",
+      plainTranslation: "编辑每天看几百本同题材，如果前三章看不出你和爆款的差异化爽点，直接默拒。",
+      fixDirection: "在经典套路上做「反差微创新」：强化金手指的独特代价/玩法，或给主角一个极鲜明的反常识人设。"
+    }
+  ];
+
+  function countChars(s) {
+    return (s || "").replace(/\s+/g, "").length;
+  }
+
+  /**
+   * 离线责编签约预审引擎（基于 227 本热门网文基准 + 真实拒签规则校准）
+   */
+  function evaluateSigningReadiness(text, chapters, analysisResult, editorId) {
+    const editor = EDITOR_PERSONAS.find((e) => e.id === editorId) || EDITOR_PERSONAS[0];
+    const cleanText = (text || "").trim();
+    const totalChars = countChars(cleanText);
+    const tm = global.AItoNovelTrainedModel || null;
+    const stats = tm && tm.humanStats ? tm.humanStats : null;
+
+    // 取开篇样本（前 300 字、前 1200 字、前三章）
+    const first300 = cleanText.replace(/\s+/g, "").slice(0, 300);
+    const first1200Raw = cleanText.slice(0, 1500);
+    const dlgRe = /(?:[“「『][^”」』\n]{1,220}[”」』]|"[^"\n]{2,220}")/g;
+    const conflictRe =
+      /死|杀|血|滚|跪|退婚|断绝|背叛|危机|警告|系统|叮|提示|觉醒|任务|面板|绑定|倒计时|规则|怪物|诡异|中毒|陷害|冷笑|怒|吼|拍案|巴掌|刀|剑|枪|爆炸|救命|疯了|不可能|凭什么|谁|敢/g;
+    const infodumpRe =
+      /这个世界|在这个世界上|千年前|百年前|自古以来|大陆分为|修为分为|境界分为|共分为|众所周知|据史书记载|王朝建立|灵气复苏已经|这是一个/g;
+    const hookEndRe = /[？！?!…]|突然|忽然|就在这时|下一秒|竟然|居然|声音|叮|面板|系统|尸体|血|门外|身后|笑了|睁开/;
+
+    const chList = Array.isArray(chapters) && chapters.length ? chapters : [{ title: "正文", content: cleanText }];
+    const infodumpHits = (first1200Raw.match(infodumpRe) || []).length;
+
+    // 1. 手机端排版呼吸感 (0-100，对照 227 本热门网文与目标平台段长习惯)
+    const paras = cleanText.split(/\n+/).map((p) => p.trim()).filter((p) => countChars(p) >= 2);
+    const paraLens = paras.map((p) => countChars(p));
+    const paraMean = paraLens.length ? paraLens.reduce((a, b) => a + b, 0) / paraLens.length : 30;
+    const shortParaPct = paraLens.length ? (paraLens.filter((n) => n <= 35).length / paraLens.length) * 100 : 65;
+    const longTofuPct = paraLens.length ? (paraLens.filter((n) => n >= 100).length / paraLens.length) * 100 : 0;
+    let mobilePace = 85;
+    if (paraMean > editor.targetParaMax) {
+      mobilePace -= Math.min(38, (paraMean - editor.targetParaMax) * 1.4);
+    }
+    if (longTofuPct > 12) {
+      mobilePace -= Math.min(25, (longTofuPct - 12) * 1.0);
+    }
+    if (shortParaPct < 45 && editor.id !== "qidian_ed") {
+      mobilePace -= Math.min(18, (45 - shortParaPct) * 0.6);
+    }
+    if (analysisResult && analysisResult.styleIssues && analysisResult.styleIssues.counts.choppy_frag >= 5) {
+      mobilePace -= Math.min(22, analysisResult.styleIssues.counts.choppy_frag * 2);
+    }
+    mobilePace = Math.max(20, Math.min(95, Math.round(mobilePace)));
+
+    // 2. 对话与口语活人感 (0-100，对照 227 本对话占比与口语烟火气)
+    dlgRe.lastIndex = 0;
+    let dlgChars = 0;
+    let m;
+    while ((m = dlgRe.exec(cleanText)) !== null) dlgChars += countChars(m[0]);
+    const dlgRatio = totalChars > 0 ? (dlgChars / totalChars) * 100 : 0;
+    const colloquialPer1k =
+      totalChars > 0 ? (((cleanText.match(/[啊呢吧嘛呗啥咋嘿哎哟哦卧槽靠屁滚玩意儿]/g) || []).length * 1000) / totalChars) : 0;
+    const benchDlg = stats && stats.dialogue_ratio ? stats.dialogue_ratio.p50 : 19.66;
+    const benchColloq = stats && stats.colloquial_per1k ? stats.colloquial_per1k.p50 : 5.45;
+    let characterVivid = 48;
+    characterVivid += Math.min(24, (dlgRatio / Math.max(10, benchDlg)) * 20);
+    characterVivid += Math.min(20, (colloquialPer1k / Math.max(3, benchColloq)) * 16);
+    if (dlgRatio < 8) characterVivid -= 16;
+    if (dlgRatio > 65) characterVivid -= 12;
+    characterVivid = Math.max(18, Math.min(92, Math.round(characterVivid)));
+
+    // 3. 情绪标点与节奏起伏 (0-100，对照 227 本感叹问号密度)
+    const exclamQuestPer1k =
+      totalChars > 0 ? (((cleanText.match(/[！!？?]/g) || []).length * 1000) / totalChars) : 0;
+    const benchEQ = stats && stats.exclam_quest_per1k ? stats.exclam_quest_per1k.p50 : 8.2;
+    let emotionRhythm = Math.round(45 + Math.min(42, (exclamQuestPer1k / Math.max(4, benchEQ)) * 34));
+    if (exclamQuestPer1k < 2.5) emotionRhythm -= 18;
+    if (infodumpHits >= 1) emotionRhythm -= infodumpHits * 12;
+    emotionRhythm = Math.max(18, Math.min(92, emotionRhythm));
+
+    // 4. 平台 AI 文本指纹安全度 (0-100)
+    const aiScore = analysisResult && typeof analysisResult.overallScore === "number" ? analysisResult.overallScore : 25;
+    const modelProb =
+      analysisResult &&
+      analysisResult.trainedModel &&
+      typeof analysisResult.trainedModel.probability === "number"
+        ? analysisResult.trainedModel.probability
+        : aiScore;
+    const blendedAi = aiScore * 0.65 + modelProb * 0.35;
+    const commercialPurity = Math.max(10, Math.min(96, Math.round(100 - blendedAi * 0.95)));
+
+    // 基础格式/机审初筛综合分（仅衡量可量化的排版与AI红线，不代替剧情审稿）
+    const signingScore = Math.round(
+      mobilePace * 0.25 + characterVivid * 0.22 + emotionRhythm * 0.18 + commercialPurity * 0.35
+    );
+
+    // 自动匹配高危格式/机审拒签雷区
+    const triggeredRejections = [];
+    if (infodumpHits >= 1) {
+      triggeredRejections.push({
+        ...REJECTION_RULES.find((r) => r.id === "rej_infodump"),
+        evidence: `前1500字检测到 ${infodumpHits} 处明显设定说明/背景灌输句式`
+      });
+    }
+    if (commercialPurity < 62) {
+      triggeredRejections.push({
+        ...REJECTION_RULES.find((r) => r.id === "rej_ai_fingerprint"),
+        evidence: `离线综合 AI 味 ${aiScore} 分、偏离基准概率 ${modelProb}%（平台机审红线预警）`
+      });
+    }
+    if (dlgRatio < 11 || colloquialPer1k < 2.8) {
+      triggeredRejections.push({
+        ...REJECTION_RULES.find((r) => r.id === "rej_weak_dialogue"),
+        evidence: `对话占比 ${dlgRatio.toFixed(1)}%（爆款中位 ${benchDlg.toFixed(1)}%）、口语烟火气 ${colloquialPer1k.toFixed(1)}/千字`
+      });
+    }
+    if (paraMean > editor.targetParaMax + 4 || longTofuPct > 15) {
+      triggeredRejections.push({
+        ...REJECTION_RULES.find((r) => r.id === "rej_tofu_blocks"),
+        evidence: `平均段长 ${paraMean.toFixed(1)} 字（${editor.platform}建议 ≤${editor.targetParaMax} 字），百字长段占 ${longTofuPct.toFixed(0)}%`
+      });
+    }
+    if (exclamQuestPer1k < 3.2) {
+      triggeredRejections.push({
+        ...REJECTION_RULES.find((r) => r.id === "rej_flat_emotion"),
+        evidence: `情绪标点仅 ${exclamQuestPer1k.toFixed(1)}/千字（爆款中位 ${benchEQ.toFixed(1)}），行文偏冷静扁平`
+      });
+    }
+
+    let verdict = "基础格式达标 · 待 AI 责编精读剧情判定";
+    let verdictLevel = "mid";
+    if (commercialPurity < 45 || signingScore < 52) {
+      verdict = "触发机审红线（AI味/格式硬伤高危）";
+      verdictLevel = "high";
+    } else if (triggeredRejections.length >= 2 || signingScore < 68) {
+      verdict = "存在基础格式/节奏短板（建议精修）";
+      verdictLevel = "mid";
+    } else if (triggeredRejections.length === 0 && commercialPurity >= 75) {
+      verdict = "基础格式通过 · 能否签约请发起责编精读";
+      verdictLevel = "low";
+    }
+
+    return {
+      editor,
+      signingScore,
+      verdict,
+      verdictLevel,
+      totalChars,
+      chapterCount: chList.length,
+      metrics: {
+        paraMean: Number(paraMean.toFixed(1)),
+        shortParaPct: Number(shortParaPct.toFixed(1)),
+        dlgRatio: Number(dlgRatio.toFixed(1)),
+        exclamQuestPer1k: Number(exclamQuestPer1k.toFixed(1)),
+        colloquialPer1k: Number(colloquialPer1k.toFixed(1)),
+        aiScore,
+        modelProb
+      },
+      dimensions: [
+        { key: "mobilePace", label: "平台排版呼吸感", score: mobilePace, desc: `对照爆款基准及${editor.platform}段长习惯` },
+        { key: "characterVivid", label: "对话与口语活人感", score: characterVivid, desc: "对话交锋比例与自然口语烟火气" },
+        { key: "emotionRhythm", label: "情绪标点与起伏", score: emotionRhythm, desc: "感叹/问号情绪波动与是否堆砌设定说明" },
+        { key: "commercialPurity", label: "AI 文本指纹安全度", score: commercialPurity, desc: "规避平台机审 AI 味与模板化一票否决红线" }
+      ],
+      triggeredRejections
+    };
+  }
+
+  /**
+   * 构造 AI 责编多轮对话的系统提示词（注入真实拒签标准 + 227 本离线预审数据 + 稿件上下文）
+   */
+  function buildEditorSystemPrompt(editorId, manuscriptTitle, scopeLabel, preCheck, scopeText) {
+    const editor = EDITOR_PERSONAS.find((e) => e.id === editorId) || EDITOR_PERSONAS[0];
+    const maxChars = 35000;
+    const excerpt =
+      scopeText.length > maxChars
+        ? scopeText.slice(0, maxChars) + `\n\n[注：稿件较长，已截取前 ${maxChars} 字供责编审阅，全文共 ${scopeText.length} 字]`
+        : scopeText;
+
+    const rejSummary = preCheck.triggeredRejections.length
+      ? preCheck.triggeredRejections.map((r) => `- ${r.title}：${r.evidence}`).join("\n")
+      : "- 离线结构预审暂未触发明显硬伤，请重点深挖剧情卖点、逻辑、人设与商业竞争力。";
+
+    const dimSummary = preCheck.dimensions.map((d) => `${d.label} ${d.score}/100`).join(" | ");
+
+    return [
+      `你现在是【${editor.name}】（所属平台：${editor.platform}，审稿标签：${editor.badge}）。`,
+      `你的性格与沟通风格：${editor.style}`,
+      "",
+      "【你的核心审稿准则】",
+      ...editor.systemRules.map((r, i) => `${i + 1}. ${r}`),
+      "",
+      "【行业真实拒签黑话与审稿维度参考】",
+      "- 期待感：读者读完这章有没有迫切想点下一章的钩子；",
+      "- 代入感：主角动机是否合情合理、是否憋屈窝囊、情绪能否共鸣；",
+      "- 切入点：开篇第一屏是否直接切入矛盾/卖点，还是在写无关日常/设定说明书；",
+      "- 商业红线：严查 AI 机械味、车轱辘水话、同质化老套路。",
+      "",
+      `【当前稿件信息】`,
+      `- 稿件名：《${manuscriptTitle || "未命名稿件"}》（审阅范围：${scopeLabel}，约 ${preCheck.totalChars} 字）`,
+      `- 热门网文基准离线初筛：基础格式分 ${preCheck.signingScore}/100（${preCheck.verdict}）`,
+      `- 五维预审分：${dimSummary}`,
+      `- 离线捕捉到的潜在拒签雷区：\n${rejSummary}`,
+      "",
+      "【待审稿件正文】",
+      "```",
+      excerpt,
+      "```",
+      "",
+      "【对话改稿要求】",
+      "1. 你是在和作者一对一沟通改稿的真实责编：先讲实话不客套，指出问题时必须引用原文具体句段或情节；",
+      "2. 每次作者追问（如要求重写开头300字、删减拖沓段落、升级金手指/卖点、立住人设、出修改大纲），都必须给出**可直接复制替换或落地执行的改稿示例**，不要只给空泛大道理；",
+      "3. 禁止使用 AI 腔套话（如「总而言之」「不可否认」「值得注意的是」「稳稳」「骤然」），说话要像真正天天看内投的网文责编。"
+    ].join("\n");
+  }
+
+  /**
+   * 构造首次正式内投评估指令（同样用于免 API 复制提示词）
+   */
+  function buildInitialEvalUserPrompt(editorId) {
+    const editor = EDITOR_PERSONAS.find((e) => e.id === editorId) || EDITOR_PERSONAS[0];
+    return [
+      `责编你好，这是我的内投稿件，请按【${editor.platform}】真实签约审稿标准，给我一份正式的《内投签约评估与改稿意见》：`,
+      "1. **模拟签约结论盖章**：明确给出【直接签约 / 修改重投 / 建议切书】三选一，并用一句真实责编退稿/过稿原话说明核心理由；",
+      "2. **三大生死线深挖**（引用原文具体桥段）：",
+      "   - 开篇前 300~1500 字切入点与核心卖点是否够亮；",
+      "   - 黄金三章的期待感、爽点闭环与章末钩子是否成立；",
+      "   - 主角人设代入感、节奏密度与 AI 机械味风险；",
+      "3. **为什么会拒签（Top 3 致命硬伤）**：逐条点出最容易让责编点叉退稿的硬伤及所在位置；",
+      "4. **外科手术级修改方案**：给出 3 条今天就能动手改的具体步骤，并顺手帮我把最需要改的一处开头/关键段给出【改写示范】。",
+      "（后面我还会继续就具体段落和剧情走向跟你多轮讨论修改。）"
+    ].join("\n");
+  }
+
+  global.AItoNovelEditorKB = {
+    EDITOR_PERSONAS,
+    REJECTION_RULES,
+    evaluateSigningReadiness,
+    buildEditorSystemPrompt,
+    buildInitialEvalUserPrompt
+  };
+})(window);

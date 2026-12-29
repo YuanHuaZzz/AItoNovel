@@ -1,0 +1,1762 @@
+[
+  {
+    "id": "fanqie_7682836637625093182",
+    "platform": "番茄小说",
+    "title": "探花郎，她是女儿身！",
+    "genre": "古风世情",
+    "charCount": 3600,
+    "hasPua": true,
+    "features": {
+      "para_mean": 31.8584,
+      "short_para_ratio": 69.0265,
+      "sent_mean": 20.6747,
+      "emdash_per1k": 0,
+      "exclam_quest_per1k": 2.7778,
+      "dialogue_ratio": 13.0833
+    }
+  },
+  {
+    "id": "fanqie_7231424472606051384",
+    "platform": "番茄小说",
+    "title": "惹金枝",
+    "genre": "古风世情",
+    "charCount": 2075,
+    "hasPua": true,
+    "features": {
+      "para_mean": 35.1695,
+      "short_para_ratio": 62.7119,
+      "sent_mean": 23.3529,
+      "emdash_per1k": 0,
+      "exclam_quest_per1k": 6.2651,
+      "dialogue_ratio": 35.7108
+    }
+  },
+  {
+    "id": "fanqie_7676486220452482072",
+    "platform": "番茄小说",
+    "title": "伪人作者穿古代，满朝文武皆素材",
+    "genre": "古风世情",
+    "charCount": 2360,
+    "hasPua": true,
+    "features": {
+      "para_mean": 36.3077,
+      "short_para_ratio": 49.2308,
+      "sent_mean": 45.2941,
+      "emdash_per1k": 2.1186,
+      "exclam_quest_per1k": 2.1186,
+      "dialogue_ratio": 12.2458
+    }
+  },
+  {
+    "id": "fanqie_7402200659753176126",
+    "platform": "番茄小说",
+    "title": "攀高枝",
+    "genre": "古风世情",
+    "charCount": 2147,
+    "hasPua": true,
+    "features": {
+      "para_mean": 26.8375,
+      "short_para_ratio": 72.5,
+      "sent_mean": 21.2917,
+      "emdash_per1k": 1.8631,
+      "exclam_quest_per1k": 12.1099,
+      "dialogue_ratio": 53.6097
+    }
+  },
+  {
+    "id": "fanqie_7289383132648705082",
+    "platform": "番茄小说",
+    "title": "何不同舟渡",
+    "genre": "古风世情",
+    "charCount": 2410,
+    "hasPua": true,
+    "features": {
+      "para_mean": 38.871,
+      "short_para_ratio": 50,
+      "sent_mean": 27.3059,
+      "emdash_per1k": 0.8299,
+      "exclam_quest_per1k": 4.9793,
+      "dialogue_ratio": 7.5519
+    }
+  },
+  {
+    "id": "fanqie_7626575114431122494",
+    "platform": "番茄小说",
+    "title": "重回清冷权臣年少时，被亲哭！",
+    "genre": "古风世情",
+    "charCount": 2330,
+    "hasPua": true,
+    "features": {
+      "para_mean": 25.3261,
+      "short_para_ratio": 82.6087,
+      "sent_mean": 22.9794,
+      "emdash_per1k": 0,
+      "exclam_quest_per1k": 6.867,
+      "dialogue_ratio": 19.6567
+    }
+  },
+  {
+    "id": "fanqie_7606218183921372185",
+    "platform": "番茄小说",
+    "title": "救救！如何阻止男主黑化！",
+    "genre": "现言脑洞",
+    "charCount": 2286,
+    "hasPua": true,
+    "features": {
+      "para_mean": 27.2143,
+      "short_para_ratio": 69.0476,
+      "sent_mean": 21.81,
+      "emdash_per1k": 0.8749,
+      "exclam_quest_per1k": 14.4357,
+      "dialogue_ratio": 10.105
+    }
+  },
+  {
+    "id": "fanqie_7705779004388690968",
+    "platform": "番茄小说",
+    "title": "心机勾引，抢了财阀男主后被强制",
+    "genre": "现言脑洞",
+    "charCount": 2110,
+    "hasPua": true,
+    "features": {
+      "para_mean": 23.1868,
+      "short_para_ratio": 91.2088,
+      "sent_mean": 19.2404,
+      "emdash_per1k": 0,
+      "exclam_quest_per1k": 4.7393,
+      "dialogue_ratio": 20
+    }
+  },
+  {
+    "id": "fanqie_7684152494443727934",
+    "platform": "番茄小说",
+    "title": "招惹的哨兵怎么都是疯批反派",
+    "genre": "现言脑洞",
+    "charCount": 3600,
+    "hasPua": true,
+    "features": {
+      "para_mean": 20.8092,
+      "short_para_ratio": 84.3931,
+      "sent_mean": 19.9181,
+      "emdash_per1k": 0.5556,
+      "exclam_quest_per1k": 9.4444,
+      "dialogue_ratio": 12.9444
+    }
+  },
+  {
+    "id": "fanqie_7694869945712135193",
+    "platform": "番茄小说",
+    "title": "装纯，每晚都有人发狠想她",
+    "genre": "现言脑洞",
+    "charCount": 2212,
+    "hasPua": true,
+    "features": {
+      "para_mean": 39.5,
+      "short_para_ratio": 44.6429,
+      "sent_mean": 37.1379,
+      "emdash_per1k": 0,
+      "exclam_quest_per1k": 3.6166,
+      "dialogue_ratio": 11.9801
+    }
+  },
+  {
+    "id": "fanqie_7682458000279227416",
+    "platform": "番茄小说",
+    "title": "男团内部消化，可我是女扮男装啊",
+    "genre": "现言脑洞",
+    "charCount": 2160,
+    "hasPua": true,
+    "features": {
+      "para_mean": 25.4,
+      "short_para_ratio": 80,
+      "sent_mean": 20.9184,
+      "emdash_per1k": 0,
+      "exclam_quest_per1k": 17.5926,
+      "dialogue_ratio": 4.6296
+    }
+  },
+  {
+    "id": "fanqie_7367259250789190681",
+    "platform": "番茄小说",
+    "title": "我不过作作妖，怎么就成了白月光",
+    "genre": "现言脑洞",
+    "charCount": 2080,
+    "hasPua": true,
+    "features": {
+      "para_mean": 35.8276,
+      "short_para_ratio": 60.3448,
+      "sent_mean": 27.7778,
+      "emdash_per1k": 0.4808,
+      "exclam_quest_per1k": 8.6538,
+      "dialogue_ratio": 34.2788
+    }
+  },
+  {
+    "id": "fanqie_6911937135796816909",
+    "platform": "番茄小说",
+    "title": "逆天萌兽：绝世妖女倾天下",
+    "genre": "玄幻言情",
+    "charCount": 2593,
+    "hasPua": true,
+    "features": {
+      "para_mean": 31.622,
+      "short_para_ratio": 67.0732,
+      "sent_mean": 21.0769,
+      "emdash_per1k": 0,
+      "exclam_quest_per1k": 18.1257,
+      "dialogue_ratio": 41.2649
+    }
+  },
+  {
+    "id": "fanqie_7678244803783429144",
+    "platform": "番茄小说",
+    "title": "我那柔弱可欺的夫君竟是大魔头？",
+    "genre": "玄幻言情",
+    "charCount": 3600,
+    "hasPua": true,
+    "features": {
+      "para_mean": 31.0345,
+      "short_para_ratio": 65.5172,
+      "sent_mean": 29.4492,
+      "emdash_per1k": 0,
+      "exclam_quest_per1k": 4.7222,
+      "dialogue_ratio": 35.1667
+    }
+  },
+  {
+    "id": "fanqie_7617726744354638872",
+    "platform": "番茄小说",
+    "title": "高冷剑尊我不要，反手睡了他的剑",
+    "genre": "玄幻言情",
+    "charCount": 2220,
+    "hasPua": true,
+    "features": {
+      "para_mean": 20.367,
+      "short_para_ratio": 85.3211,
+      "sent_mean": 18.3421,
+      "emdash_per1k": 0.4505,
+      "exclam_quest_per1k": 16.6667,
+      "dialogue_ratio": 21.036
+    }
+  },
+  {
+    "id": "fanqie_7181755373928320033",
+    "platform": "番茄小说",
+    "title": "全宗门都是恋爱脑，唯我是真疯批",
+    "genre": "玄幻言情",
+    "charCount": 2708,
+    "hasPua": true,
+    "features": {
+      "para_mean": 34.7179,
+      "short_para_ratio": 56.4103,
+      "sent_mean": 30.3605,
+      "emdash_per1k": 1.8464,
+      "exclam_quest_per1k": 5.9084,
+      "dialogue_ratio": 19.387
+    }
+  },
+  {
+    "id": "fanqie_7587644291774696510",
+    "platform": "番茄小说",
+    "title": "男主都是恋爱脑，只有我是真修仙",
+    "genre": "玄幻言情",
+    "charCount": 2449,
+    "hasPua": true,
+    "features": {
+      "para_mean": 26.3333,
+      "short_para_ratio": 74.1935,
+      "sent_mean": 21.1818,
+      "emdash_per1k": 0.4083,
+      "exclam_quest_per1k": 16.3332,
+      "dialogue_ratio": 29.9714
+    }
+  },
+  {
+    "id": "fanqie_7134523177480227854",
+    "platform": "番茄小说",
+    "title": "满门反派疯批，唯有师妹逗比",
+    "genre": "玄幻言情",
+    "charCount": 2399,
+    "hasPua": true,
+    "features": {
+      "para_mean": 45.2642,
+      "short_para_ratio": 45.283,
+      "sent_mean": 33.6812,
+      "emdash_per1k": 0,
+      "exclam_quest_per1k": 12.9221,
+      "dialogue_ratio": 22.9679
+    }
+  },
+  {
+    "id": "fanqie_7663398914296384536",
+    "platform": "番茄小说",
+    "title": "社恐乖女网恋禁欲教授！撩爆他！",
+    "genre": "青春甜宠",
+    "charCount": 1998,
+    "hasPua": true,
+    "features": {
+      "para_mean": 20.8125,
+      "short_para_ratio": 93.75,
+      "sent_mean": 19.8316,
+      "emdash_per1k": 0,
+      "exclam_quest_per1k": 7.007,
+      "dialogue_ratio": 7.8078
+    }
+  },
+  {
+    "id": "fanqie_7676933388837604376",
+    "platform": "番茄小说",
+    "title": "KPL第一野王，你怎么还有副业",
+    "genre": "青春甜宠",
+    "charCount": 1963,
+    "hasPua": true,
+    "features": {
+      "para_mean": 27.6479,
+      "short_para_ratio": 71.831,
+      "sent_mean": 22.9146,
+      "emdash_per1k": 1.5283,
+      "exclam_quest_per1k": 3.566,
+      "dialogue_ratio": 6.6225
+    }
+  },
+  {
+    "id": "fanqie_7687427923246074904",
+    "platform": "番茄小说",
+    "title": "喂不熟",
+    "genre": "青春甜宠",
+    "charCount": 2160,
+    "hasPua": true,
+    "features": {
+      "para_mean": 29.1892,
+      "short_para_ratio": 66.2162,
+      "sent_mean": 27.3947,
+      "emdash_per1k": 0.9259,
+      "exclam_quest_per1k": 9.2593,
+      "dialogue_ratio": 46.9907
+    }
+  },
+  {
+    "id": "fanqie_7710797238292728857",
+    "platform": "番茄小说",
+    "title": "雪花酥【重生被高冷学神缠上了】",
+    "genre": "青春甜宠",
+    "charCount": 2031,
+    "hasPua": true,
+    "features": {
+      "para_mean": 23.3448,
+      "short_para_ratio": 85.0575,
+      "sent_mean": 23.4096,
+      "emdash_per1k": 0.9847,
+      "exclam_quest_per1k": 1.9695,
+      "dialogue_ratio": 15.3127
+    }
+  },
+  {
+    "id": "fanqie_7691507245661572120",
+    "platform": "番茄小说",
+    "title": "网恋跑路被逮，重欲反派亲上瘾了",
+    "genre": "青春甜宠",
+    "charCount": 2181,
+    "hasPua": true,
+    "features": {
+      "para_mean": 19.4643,
+      "short_para_ratio": 91.0714,
+      "sent_mean": 18.2832,
+      "emdash_per1k": 0,
+      "exclam_quest_per1k": 5.0436,
+      "dialogue_ratio": 13.7093
+    }
+  },
+  {
+    "id": "fanqie_7680867223820323865",
+    "platform": "番茄小说",
+    "title": "无妄迷航",
+    "genre": "青春甜宠",
+    "charCount": 2388,
+    "hasPua": true,
+    "features": {
+      "para_mean": 26.5222,
+      "short_para_ratio": 72.2222,
+      "sent_mean": 22.86,
+      "emdash_per1k": 0.8375,
+      "exclam_quest_per1k": 5.4439,
+      "dialogue_ratio": 18.4673
+    }
+  },
+  {
+    "id": "fanqie_7702043487805393982",
+    "platform": "番茄小说",
+    "title": "拜金假名媛也要被财阀太子强夺吗",
+    "genre": "豪门总裁",
+    "charCount": 2150,
+    "hasPua": true,
+    "features": {
+      "para_mean": 29.4521,
+      "short_para_ratio": 64.3836,
+      "sent_mean": 28.8333,
+      "emdash_per1k": 0,
+      "exclam_quest_per1k": 12.093,
+      "dialogue_ratio": 9.3488
+    }
+  },
+  {
+    "id": "fanqie_7705011768887610393",
+    "platform": "番茄小说",
+    "title": "至死靡婚",
+    "genre": "豪门总裁",
+    "charCount": 2144,
+    "hasPua": true,
+    "features": {
+      "para_mean": 18.807,
+      "short_para_ratio": 94.7368,
+      "sent_mean": 17.7632,
+      "emdash_per1k": 0,
+      "exclam_quest_per1k": 5.1306,
+      "dialogue_ratio": 30.084
+    }
+  },
+  {
+    "id": "fanqie_7678746037451770905",
+    "platform": "番茄小说",
+    "title": "穿成强取豪夺哑巴男主的作精女友",
+    "genre": "豪门总裁",
+    "charCount": 2179,
+    "hasPua": true,
+    "features": {
+      "para_mean": 24.2111,
+      "short_para_ratio": 85.5556,
+      "sent_mean": 23.427,
+      "emdash_per1k": 1.3768,
+      "exclam_quest_per1k": 5.5071,
+      "dialogue_ratio": 11.0601
+    }
+  },
+  {
+    "id": "fanqie_7697932150301002776",
+    "platform": "番茄小说",
+    "title": "新婚备孕！阴湿财阀老公是我替身",
+    "genre": "豪门总裁",
+    "charCount": 2376,
+    "hasPua": true,
+    "features": {
+      "para_mean": 27.6163,
+      "short_para_ratio": 73.2558,
+      "sent_mean": 27.6265,
+      "emdash_per1k": 1.2626,
+      "exclam_quest_per1k": 5.8923,
+      "dialogue_ratio": 17.9714
+    }
+  },
+  {
+    "id": "fanqie_7712407735286909976",
+    "platform": "番茄小说",
+    "title": "认错干爹，被变态财阀带回家",
+    "genre": "豪门总裁",
+    "charCount": 1933,
+    "hasPua": true,
+    "features": {
+      "para_mean": 23.8642,
+      "short_para_ratio": 82.716,
+      "sent_mean": 20.3,
+      "emdash_per1k": 1.552,
+      "exclam_quest_per1k": 17.0719,
+      "dialogue_ratio": 22.6591
+    }
+  },
+  {
+    "id": "fanqie_7695270363604732952",
+    "platform": "番茄小说",
+    "title": "入职后，发现老板是一夜对象",
+    "genre": "豪门总裁",
+    "charCount": 2484,
+    "hasPua": true,
+    "features": {
+      "para_mean": 24.5941,
+      "short_para_ratio": 79.2079,
+      "sent_mean": 21.963,
+      "emdash_per1k": 0,
+      "exclam_quest_per1k": 8.8567,
+      "dialogue_ratio": 15.781
+    }
+  },
+  {
+    "id": "fanqie_7501902210347830334",
+    "platform": "番茄小说",
+    "title": "公考逆袭：从面试开始一路攀登",
+    "genre": "都市日常",
+    "charCount": 2490,
+    "hasPua": true,
+    "features": {
+      "para_mean": 55.3333,
+      "short_para_ratio": 22.2222,
+      "sent_mean": 41.8448,
+      "emdash_per1k": 0,
+      "exclam_quest_per1k": 8.4337,
+      "dialogue_ratio": 30.6426
+    }
+  },
+  {
+    "id": "fanqie_7646327973087300670",
+    "platform": "番茄小说",
+    "title": "公安局长之扫黑风暴",
+    "genre": "都市日常",
+    "charCount": 2057,
+    "hasPua": true,
+    "features": {
+      "para_mean": 55.5946,
+      "short_para_ratio": 32.4324,
+      "sent_mean": 28.5797,
+      "emdash_per1k": 0,
+      "exclam_quest_per1k": 17.5012,
+      "dialogue_ratio": 40.6903
+    }
+  },
+  {
+    "id": "fanqie_7685699071922687001",
+    "platform": "番茄小说",
+    "title": "病娇姐姐？那是我给自己养的老婆",
+    "genre": "都市日常",
+    "charCount": 3282,
+    "hasPua": true,
+    "features": {
+      "para_mean": 25.6406,
+      "short_para_ratio": 83.5938,
+      "sent_mean": 28.4595,
+      "emdash_per1k": 0.6094,
+      "exclam_quest_per1k": 11.5783,
+      "dialogue_ratio": 7.9829
+    }
+  },
+  {
+    "id": "fanqie_7259957689197792297",
+    "platform": "番茄小说",
+    "title": "开局停职？我转投纪委调查组",
+    "genre": "都市日常",
+    "charCount": 2390,
+    "hasPua": true,
+    "features": {
+      "para_mean": 20.4188,
+      "short_para_ratio": 92.3077,
+      "sent_mean": 17.0909,
+      "emdash_per1k": 0,
+      "exclam_quest_per1k": 15.8996,
+      "dialogue_ratio": 23.5983
+    }
+  },
+  {
+    "id": "fanqie_7670623561408597016",
+    "platform": "番茄小说",
+    "title": "放弃顶级选调，你说想要去乡镇？",
+    "genre": "都市日常",
+    "charCount": 1510,
+    "hasPua": true,
+    "features": {
+      "para_mean": 20.4054,
+      "short_para_ratio": 81.0811,
+      "sent_mean": 19.3108,
+      "emdash_per1k": 0,
+      "exclam_quest_per1k": 17.8808,
+      "dialogue_ratio": 20.7285
+    }
+  },
+  {
+    "id": "fanqie_7326876174989134910",
+    "platform": "番茄小说",
+    "title": "天眼风水师",
+    "genre": "都市日常",
+    "charCount": 2271,
+    "hasPua": true,
+    "features": {
+      "para_mean": 21.8365,
+      "short_para_ratio": 81.7308,
+      "sent_mean": 19.8796,
+      "emdash_per1k": 1.321,
+      "exclam_quest_per1k": 13.6504,
+      "dialogue_ratio": 15.1035
+    }
+  },
+  {
+    "id": "fanqie_7665193065501445145",
+    "platform": "番茄小说",
+    "title": "神通者",
+    "genre": "传统玄幻",
+    "charCount": 1112,
+    "hasPua": true,
+    "features": {
+      "para_mean": 29.2632,
+      "short_para_ratio": 71.0526,
+      "sent_mean": 29,
+      "emdash_per1k": 0,
+      "exclam_quest_per1k": 4.4964,
+      "dialogue_ratio": 1.7086
+    }
+  },
+  {
+    "id": "fanqie_7138249318909086727",
+    "platform": "番茄小说",
+    "title": "天渊",
+    "genre": "传统玄幻",
+    "charCount": 2698,
+    "hasPua": true,
+    "features": {
+      "para_mean": 24.7523,
+      "short_para_ratio": 83.4862,
+      "sent_mean": 21.4833,
+      "emdash_per1k": 0,
+      "exclam_quest_per1k": 4.8184,
+      "dialogue_ratio": 16.7161
+    }
+  },
+  {
+    "id": "fanqie_6883748331202284558",
+    "platform": "番茄小说",
+    "title": "惊鸿",
+    "genre": "传统玄幻",
+    "charCount": 3160,
+    "hasPua": true,
+    "features": {
+      "para_mean": 31.6,
+      "short_para_ratio": 63,
+      "sent_mean": 28.7642,
+      "emdash_per1k": 0,
+      "exclam_quest_per1k": 6.0127,
+      "dialogue_ratio": 40.443
+    }
+  },
+  {
+    "id": "fanqie_7143134984532921382",
+    "platform": "番茄小说",
+    "title": "万古第一废材",
+    "genre": "传统玄幻",
+    "charCount": 2457,
+    "hasPua": true,
+    "features": {
+      "para_mean": 34.125,
+      "short_para_ratio": 56.9444,
+      "sent_mean": 31.7333,
+      "emdash_per1k": 0,
+      "exclam_quest_per1k": 10.989,
+      "dialogue_ratio": 29.4668
+    }
+  },
+  {
+    "id": "fanqie_7309742129457138738",
+    "platform": "番茄小说",
+    "title": "武道长生，不死的我终将无敌",
+    "genre": "传统玄幻",
+    "charCount": 2060,
+    "hasPua": true,
+    "features": {
+      "para_mean": 44.7826,
+      "short_para_ratio": 45.6522,
+      "sent_mean": 23.2118,
+      "emdash_per1k": 0,
+      "exclam_quest_per1k": 2.9126,
+      "dialogue_ratio": 2.5728
+    }
+  },
+  {
+    "id": "fanqie_7158752613117201419",
+    "platform": "番茄小说",
+    "title": "灵墟，剑棺，瞎剑客",
+    "genre": "传统玄幻",
+    "charCount": 3001,
+    "hasPua": true,
+    "features": {
+      "para_mean": 22.5639,
+      "short_para_ratio": 90.2256,
+      "sent_mean": 20.1206,
+      "emdash_per1k": 0,
+      "exclam_quest_per1k": 15.6614,
+      "dialogue_ratio": 16.9277
+    }
+  },
+  {
+    "id": "fanqie_7616151491132279832",
+    "platform": "番茄小说",
+    "title": "持械入宋",
+    "genre": "历史古代",
+    "charCount": 3600,
+    "hasPua": true,
+    "features": {
+      "para_mean": 33.0275,
+      "short_para_ratio": 64.2202,
+      "sent_mean": 18.9,
+      "emdash_per1k": 1.6667,
+      "exclam_quest_per1k": 15.8333,
+      "dialogue_ratio": 23.6389
+    }
+  },
+  {
+    "id": "fanqie_7612158980839722046",
+    "platform": "番茄小说",
+    "title": "魏家孽种成首辅，全族跪求我认祖",
+    "genre": "历史古代",
+    "charCount": 2458,
+    "hasPua": true,
+    "features": {
+      "para_mean": 19.8226,
+      "short_para_ratio": 97.5806,
+      "sent_mean": 22.6154,
+      "emdash_per1k": 0,
+      "exclam_quest_per1k": 5.2889,
+      "dialogue_ratio": 11.5134
+    }
+  },
+  {
+    "id": "fanqie_7414011485757639704",
+    "platform": "番茄小说",
+    "title": "冒姓琅琊",
+    "genre": "历史古代",
+    "charCount": 3600,
+    "hasPua": true,
+    "features": {
+      "para_mean": 36.3636,
+      "short_para_ratio": 59.596,
+      "sent_mean": 21.1914,
+      "emdash_per1k": 0.5556,
+      "exclam_quest_per1k": 27.7778,
+      "dialogue_ratio": 40.8611
+    }
+  },
+  {
+    "id": "fanqie_7714532845057756222",
+    "platform": "番茄小说",
+    "title": "大明：进京赶考，朱元璋竟是我哥",
+    "genre": "历史古代",
+    "charCount": 3600,
+    "hasPua": true,
+    "features": {
+      "para_mean": 21.1765,
+      "short_para_ratio": 85.2941,
+      "sent_mean": 18.5489,
+      "emdash_per1k": 0,
+      "exclam_quest_per1k": 15.2778,
+      "dialogue_ratio": 52.4722
+    }
+  },
+  {
+    "id": "fanqie_7363901972950305854",
+    "platform": "番茄小说",
+    "title": "我，最强毒士，女帝直呼活阎王",
+    "genre": "历史古代",
+    "charCount": 2479,
+    "hasPua": true,
+    "features": {
+      "para_mean": 24.068,
+      "short_para_ratio": 80.5825,
+      "sent_mean": 22.581,
+      "emdash_per1k": 0,
+      "exclam_quest_per1k": 18.1525,
+      "dialogue_ratio": 30.3348
+    }
+  },
+  {
+    "id": "fanqie_7694181965406161982",
+    "platform": "番茄小说",
+    "title": "撞见黑白无常后，我成了走阴人",
+    "genre": "悬疑灵异",
+    "charCount": 2254,
+    "hasPua": true,
+    "features": {
+      "para_mean": 26.5059,
+      "short_para_ratio": 83.5294,
+      "sent_mean": 27.5063,
+      "emdash_per1k": 0,
+      "exclam_quest_per1k": 9.7604,
+      "dialogue_ratio": 25.3771
+    }
+  },
+  {
+    "id": "fanqie_7087872099557051400",
+    "platform": "番茄小说",
+    "title": "我以狐仙镇百鬼",
+    "genre": "悬疑灵异",
+    "charCount": 2233,
+    "hasPua": true,
+    "features": {
+      "para_mean": 51.9302,
+      "short_para_ratio": 41.8605,
+      "sent_mean": 47.5435,
+      "emdash_per1k": 0,
+      "exclam_quest_per1k": 1.3435,
+      "dialogue_ratio": 21.4062
+    }
+  },
+  {
+    "id": "fanqie_7710825694372039704",
+    "platform": "番茄小说",
+    "title": "让你读高三，你把悬案全破了",
+    "genre": "悬疑灵异",
+    "charCount": 2409,
+    "hasPua": true,
+    "features": {
+      "para_mean": 15.2468,
+      "short_para_ratio": 100,
+      "sent_mean": 14.0563,
+      "emdash_per1k": 0,
+      "exclam_quest_per1k": 25.3217,
+      "dialogue_ratio": 12.0382
+    }
+  },
+  {
+    "id": "fanqie_7698098514349280280",
+    "platform": "番茄小说",
+    "title": "法医开局，验尸发现女明星男儿身",
+    "genre": "悬疑灵异",
+    "charCount": 3003,
+    "hasPua": true,
+    "features": {
+      "para_mean": 24.8182,
+      "short_para_ratio": 76.8595,
+      "sent_mean": 21.4887,
+      "emdash_per1k": 0.666,
+      "exclam_quest_per1k": 6.993,
+      "dialogue_ratio": 22.7772
+    }
+  },
+  {
+    "id": "fanqie_7637415246868515902",
+    "platform": "番茄小说",
+    "title": "完美犯罪？在我的眼里全是破绽！",
+    "genre": "悬疑灵异",
+    "charCount": 2351,
+    "hasPua": true,
+    "features": {
+      "para_mean": 25.8352,
+      "short_para_ratio": 75.8242,
+      "sent_mean": 22.7273,
+      "emdash_per1k": 0,
+      "exclam_quest_per1k": 11.0591,
+      "dialogue_ratio": 25.5636
+    }
+  },
+  {
+    "id": "fanqie_7543933469701721112",
+    "platform": "番茄小说",
+    "title": "校花尸变咋办？不怕！我专业对口",
+    "genre": "悬疑灵异",
+    "charCount": 2271,
+    "hasPua": true,
+    "features": {
+      "para_mean": 16.2214,
+      "short_para_ratio": 97.8571,
+      "sent_mean": 14.9507,
+      "emdash_per1k": 0,
+      "exclam_quest_per1k": 18.4941,
+      "dialogue_ratio": 24.2624
+    }
+  },
+  {
+    "id": "fanqie_7711372107904470078",
+    "platform": "番茄小说",
+    "title": "鹊起，豹变，三尺天！",
+    "genre": "东方仙侠",
+    "charCount": 2478,
+    "hasPua": true,
+    "features": {
+      "para_mean": 20.1463,
+      "short_para_ratio": 88.6179,
+      "sent_mean": 20.8407,
+      "emdash_per1k": 0,
+      "exclam_quest_per1k": 6.4568,
+      "dialogue_ratio": 39.2252
+    }
+  },
+  {
+    "id": "fanqie_7701970238081879064",
+    "platform": "番茄小说",
+    "title": "洪荒：底层小巫？证大宇宙之主",
+    "genre": "东方仙侠",
+    "charCount": 1638,
+    "hasPua": true,
+    "features": {
+      "para_mean": 28.7368,
+      "short_para_ratio": 77.193,
+      "sent_mean": 33.8723,
+      "emdash_per1k": 0,
+      "exclam_quest_per1k": 2.442,
+      "dialogue_ratio": 20.1465
+    }
+  },
+  {
+    "id": "fanqie_7710319907816082494",
+    "platform": "番茄小说",
+    "title": "开局地摊卖灵偶，女长老绷不住了",
+    "genre": "东方仙侠",
+    "charCount": 1771,
+    "hasPua": true,
+    "features": {
+      "para_mean": 22.7051,
+      "short_para_ratio": 85.8974,
+      "sent_mean": 18.3626,
+      "emdash_per1k": 0,
+      "exclam_quest_per1k": 19.1982,
+      "dialogue_ratio": 40.2597
+    }
+  },
+  {
+    "id": "fanqie_7701375755824942105",
+    "platform": "番茄小说",
+    "title": "开局最弱大帝，但我能每世保送！",
+    "genre": "东方仙侠",
+    "charCount": 2856,
+    "hasPua": true,
+    "features": {
+      "para_mean": 27.4615,
+      "short_para_ratio": 69.2308,
+      "sent_mean": 26.2885,
+      "emdash_per1k": 0.7003,
+      "exclam_quest_per1k": 14.3557,
+      "dialogue_ratio": 12.0798
+    }
+  },
+  {
+    "id": "fanqie_7704929910019591192",
+    "platform": "番茄小说",
+    "title": "我在病娇重女修仙界杀出重围",
+    "genre": "东方仙侠",
+    "charCount": 1940,
+    "hasPua": true,
+    "features": {
+      "para_mean": 24.8718,
+      "short_para_ratio": 80.7692,
+      "sent_mean": 22.5732,
+      "emdash_per1k": 0,
+      "exclam_quest_per1k": 19.0722,
+      "dialogue_ratio": 44.7938
+    }
+  },
+  {
+    "id": "fanqie_7706181882047630398",
+    "platform": "番茄小说",
+    "title": "洪荒：三清法则证道，鸿钧他慌了",
+    "genre": "东方仙侠",
+    "charCount": 2098,
+    "hasPua": true,
+    "features": {
+      "para_mean": 29.5493,
+      "short_para_ratio": 70.4225,
+      "sent_mean": 29.3478,
+      "emdash_per1k": 0,
+      "exclam_quest_per1k": 6.1964,
+      "dialogue_ratio": 15.348
+    }
+  },
+  {
+    "id": "fanqie_7707339999452089369",
+    "platform": "番茄小说",
+    "title": "我适应一切，什么叫遍地是外挂？",
+    "genre": "都市高武",
+    "charCount": 1913,
+    "hasPua": true,
+    "features": {
+      "para_mean": 19.13,
+      "short_para_ratio": 94,
+      "sent_mean": 18.1,
+      "emdash_per1k": 0,
+      "exclam_quest_per1k": 23.0005,
+      "dialogue_ratio": 17.4072
+    }
+  },
+  {
+    "id": "fanqie_7650499837250522137",
+    "platform": "番茄小说",
+    "title": "系统想害我，我选择上交国家",
+    "genre": "都市脑洞",
+    "charCount": 2286,
+    "hasPua": true,
+    "features": {
+      "para_mean": 23.1,
+      "short_para_ratio": 82.8,
+      "sent_mean": 25.9,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 17.1,
+      "dialogue_ratio": 18.2
+    }
+  },
+  {
+    "id": "fanqie_7702696450165050392",
+    "platform": "番茄小说",
+    "title": "开局雪中死谏，我，世界清理师！",
+    "genre": "历史脑洞",
+    "charCount": 2359,
+    "hasPua": true,
+    "features": {
+      "para_mean": 20.3,
+      "short_para_ratio": 85.3,
+      "sent_mean": 24.1,
+      "emdash_per1k": 5.5,
+      "exclam_quest_per1k": 22.5,
+      "dialogue_ratio": 33.8
+    }
+  },
+  {
+    "id": "fanqie_7681239069396831294",
+    "platform": "番茄小说",
+    "title": "废土黑作坊：从造一级弹开始",
+    "genre": "科幻末世",
+    "charCount": 1833,
+    "hasPua": true,
+    "features": {
+      "para_mean": 23.5,
+      "short_para_ratio": 76.9,
+      "sent_mean": 21.1,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 9.3,
+      "dialogue_ratio": 20.5
+    }
+  },
+  {
+    "id": "fanqie_7648671848443431960",
+    "platform": "番茄小说",
+    "title": "秦始皇：朕有华夏全明星阵容",
+    "genre": "历史脑洞",
+    "charCount": 1300,
+    "hasPua": true,
+    "features": {
+      "para_mean": 19.4,
+      "short_para_ratio": 92.5,
+      "sent_mean": 13.5,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 17.7,
+      "dialogue_ratio": 35.3
+    }
+  },
+  {
+    "id": "fanqie_7706821572236938302",
+    "platform": "番茄小说",
+    "title": "有丧尸请保持安静",
+    "genre": "科幻末世",
+    "charCount": 2294,
+    "hasPua": true,
+    "features": {
+      "para_mean": 27.3,
+      "short_para_ratio": 71.4,
+      "sent_mean": 24.4,
+      "emdash_per1k": 0.4,
+      "exclam_quest_per1k": 17.0,
+      "dialogue_ratio": 22.2
+    }
+  },
+  {
+    "id": "fanqie_7663700682670623768",
+    "platform": "番茄小说",
+    "title": "末世选择：开局一亿只美洲大蠊",
+    "genre": "科幻末世",
+    "charCount": 2166,
+    "hasPua": true,
+    "features": {
+      "para_mean": 18.5,
+      "short_para_ratio": 90.6,
+      "sent_mean": 16.4,
+      "emdash_per1k": 0.5,
+      "exclam_quest_per1k": 17.1,
+      "dialogue_ratio": 23.2
+    }
+  },
+  {
+    "id": "fanqie_7697291286692252697",
+    "platform": "番茄小说",
+    "title": "中奖一个亿，我回县城享受人生！",
+    "genre": "都市脑洞",
+    "charCount": 2508,
+    "hasPua": true,
+    "features": {
+      "para_mean": 20.2,
+      "short_para_ratio": 90.3,
+      "sent_mean": 18.6,
+      "emdash_per1k": 0.4,
+      "exclam_quest_per1k": 17.9,
+      "dialogue_ratio": 34.4
+    }
+  },
+  {
+    "id": "fanqie_7708283912853654590",
+    "platform": "番茄小说",
+    "title": "大唐：报告陛下，太子爷杀疯了",
+    "genre": "历史脑洞",
+    "charCount": 2237,
+    "hasPua": true,
+    "features": {
+      "para_mean": 18.3,
+      "short_para_ratio": 92.6,
+      "sent_mean": 16.7,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 13.0,
+      "dialogue_ratio": 27.0
+    }
+  },
+  {
+    "id": "fanqie_7573616392256097305",
+    "platform": "番茄小说",
+    "title": "改运奇书",
+    "genre": "都市脑洞",
+    "charCount": 2292,
+    "hasPua": true,
+    "features": {
+      "para_mean": 15.3,
+      "short_para_ratio": 97.3,
+      "sent_mean": 13.3,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 5.7,
+      "dialogue_ratio": 9.4
+    }
+  },
+  {
+    "id": "fanqie_7699783570830674969",
+    "platform": "番茄小说",
+    "title": "穿越当皇帝五年突然又能回现代了",
+    "genre": "历史脑洞",
+    "charCount": 2476,
+    "hasPua": true,
+    "features": {
+      "para_mean": 42.0,
+      "short_para_ratio": 49.2,
+      "sent_mean": 39.6,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 2.8,
+      "dialogue_ratio": 9.5
+    }
+  },
+  {
+    "id": "fanqie_7624202089656241177",
+    "platform": "番茄小说",
+    "title": "顶级大医：从羊水栓塞到国医圣手",
+    "genre": "都市脑洞",
+    "charCount": 2516,
+    "hasPua": true,
+    "features": {
+      "para_mean": 18.6,
+      "short_para_ratio": 87.4,
+      "sent_mean": 20.6,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 9.5,
+      "dialogue_ratio": 20.5
+    }
+  },
+  {
+    "id": "fanqie_7697667630110362686",
+    "platform": "番茄小说",
+    "title": "穿越乱世，每天刷新十精兵！",
+    "genre": "历史脑洞",
+    "charCount": 2004,
+    "hasPua": true,
+    "features": {
+      "para_mean": 21.8,
+      "short_para_ratio": 88.0,
+      "sent_mean": 21.0,
+      "emdash_per1k": 2.0,
+      "exclam_quest_per1k": 6.0,
+      "dialogue_ratio": 5.1
+    }
+  },
+  {
+    "id": "fanqie_7684517695760387097",
+    "platform": "番茄小说",
+    "title": "序列车队：我能无限升级奇物",
+    "genre": "科幻末世",
+    "charCount": 2500,
+    "hasPua": true,
+    "features": {
+      "para_mean": 25.5,
+      "short_para_ratio": 76.5,
+      "sent_mean": 24.2,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 5.6,
+      "dialogue_ratio": 9.4
+    }
+  },
+  {
+    "id": "fanqie_7675435935353293848",
+    "platform": "番茄小说",
+    "title": "我的防御好像没有上限",
+    "genre": "都市脑洞",
+    "charCount": 2091,
+    "hasPua": true,
+    "features": {
+      "para_mean": 17.6,
+      "short_para_ratio": 93.3,
+      "sent_mean": 17.2,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 7.7,
+      "dialogue_ratio": 6.3
+    }
+  },
+  {
+    "id": "fanqie_7496026299845053465",
+    "platform": "番茄小说",
+    "title": "末日生存方案供应商",
+    "genre": "科幻末世",
+    "charCount": 2192,
+    "hasPua": true,
+    "features": {
+      "para_mean": 27.1,
+      "short_para_ratio": 74.1,
+      "sent_mean": 22.0,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 16.4,
+      "dialogue_ratio": 22.4
+    }
+  },
+  {
+    "id": "fanqie_7694476687941061694",
+    "platform": "番茄小说",
+    "title": "穿越李元霸：大唐最强皇叔",
+    "genre": "历史脑洞",
+    "charCount": 2317,
+    "hasPua": true,
+    "features": {
+      "para_mean": 25.7,
+      "short_para_ratio": 75.6,
+      "sent_mean": 22.4,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 26.8,
+      "dialogue_ratio": 15.6
+    }
+  },
+  {
+    "id": "fanqie_7180279419959774247",
+    "platform": "番茄小说",
+    "title": "冰河末世，我囤积了百亿物资",
+    "genre": "科幻末世",
+    "charCount": 2502,
+    "hasPua": true,
+    "features": {
+      "para_mean": 25.8,
+      "short_para_ratio": 85.6,
+      "sent_mean": 24.0,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 5.6,
+      "dialogue_ratio": 8.5
+    }
+  },
+  {
+    "id": "fanqie_7077546460056652803",
+    "platform": "番茄小说",
+    "title": "一剑霸天",
+    "genre": "传统玄幻",
+    "charCount": 2515,
+    "hasPua": true,
+    "features": {
+      "para_mean": 29.6,
+      "short_para_ratio": 70.6,
+      "sent_mean": 25.3,
+      "emdash_per1k": 0.4,
+      "exclam_quest_per1k": 6.8,
+      "dialogue_ratio": 13.2
+    }
+  },
+  {
+    "id": "fanqie_7612500996417145880",
+    "platform": "番茄小说",
+    "title": "点星九藏",
+    "genre": "传统玄幻",
+    "charCount": 2198,
+    "hasPua": true,
+    "features": {
+      "para_mean": 33.3,
+      "short_para_ratio": 60.6,
+      "sent_mean": 29.1,
+      "emdash_per1k": 0.5,
+      "exclam_quest_per1k": 3.2,
+      "dialogue_ratio": 30.8
+    }
+  },
+  {
+    "id": "fanqie_7456805139584650302",
+    "platform": "番茄小说",
+    "title": "被赶出王府后，我成了最强锦衣卫",
+    "genre": "传统玄幻",
+    "charCount": 2127,
+    "hasPua": true,
+    "features": {
+      "para_mean": 22.6,
+      "short_para_ratio": 90.4,
+      "sent_mean": 17.6,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 19.3,
+      "dialogue_ratio": 39.9
+    }
+  },
+  {
+    "id": "fanqie_7715731324572535832",
+    "platform": "番茄小说",
+    "title": "官府发十妻，我靠娶妻成武圣",
+    "genre": "传统玄幻",
+    "charCount": 2347,
+    "hasPua": true,
+    "features": {
+      "para_mean": 29.3,
+      "short_para_ratio": 63.8,
+      "sent_mean": 24.5,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 9.4,
+      "dialogue_ratio": 54.1
+    }
+  },
+  {
+    "id": "fanqie_7708114408697777177",
+    "platform": "番茄小说",
+    "title": "开局架空班主任，你管这叫八岁？",
+    "genre": "都市脑洞",
+    "charCount": 2504,
+    "hasPua": true,
+    "features": {
+      "para_mean": 18.5,
+      "short_para_ratio": 96.3,
+      "sent_mean": 17.7,
+      "emdash_per1k": 2.0,
+      "exclam_quest_per1k": 16.4,
+      "dialogue_ratio": 23.0
+    }
+  },
+  {
+    "id": "fanqie_7702049232160558142",
+    "platform": "番茄小说",
+    "title": "你一个厨子怎么混到恋综去了？",
+    "genre": "都市脑洞",
+    "charCount": 2151,
+    "hasPua": true,
+    "features": {
+      "para_mean": 23.9,
+      "short_para_ratio": 86.7,
+      "sent_mean": 18.9,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 19.5,
+      "dialogue_ratio": 20.2
+    }
+  },
+  {
+    "id": "fanqie_7459800653439716414",
+    "platform": "番茄小说",
+    "title": "你一个武夫，谁让你炼剑的？",
+    "genre": "传统玄幻",
+    "charCount": 2523,
+    "hasPua": true,
+    "features": {
+      "para_mean": 27.4,
+      "short_para_ratio": 68.5,
+      "sent_mean": 26.4,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 12.7,
+      "dialogue_ratio": 27.7
+    }
+  },
+  {
+    "id": "fanqie_7261895220290128908",
+    "platform": "番茄小说",
+    "title": "我的法宝都是规则系",
+    "genre": "传统玄幻",
+    "charCount": 2233,
+    "hasPua": true,
+    "features": {
+      "para_mean": 26.9,
+      "short_para_ratio": 75.9,
+      "sent_mean": 25.9,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 3.1,
+      "dialogue_ratio": 1.8
+    }
+  },
+  {
+    "id": "fanqie_7682352528746368025",
+    "platform": "番茄小说",
+    "title": "我成了兽耳娘们的小巫？",
+    "genre": "传统玄幻",
+    "charCount": 2502,
+    "hasPua": true,
+    "features": {
+      "para_mean": 33.4,
+      "short_para_ratio": 57.3,
+      "sent_mean": 32.3,
+      "emdash_per1k": 1.6,
+      "exclam_quest_per1k": 4.8,
+      "dialogue_ratio": 8.2
+    }
+  },
+  {
+    "id": "fanqie_7617740782291651646",
+    "platform": "番茄小说",
+    "title": "骇夜：我在恐怖游戏里暴富",
+    "genre": "悬疑脑洞",
+    "charCount": 2501,
+    "hasPua": true,
+    "features": {
+      "para_mean": 21.6,
+      "short_para_ratio": 86.2,
+      "sent_mean": 20.1,
+      "emdash_per1k": 2.0,
+      "exclam_quest_per1k": 4.0,
+      "dialogue_ratio": 6.1
+    }
+  },
+  {
+    "id": "fanqie_7692412234982493208",
+    "platform": "番茄小说",
+    "title": "恐怖游戏：开局皮嫁骨吓哭全球！",
+    "genre": "悬疑脑洞",
+    "charCount": 2521,
+    "hasPua": true,
+    "features": {
+      "para_mean": 26.8,
+      "short_para_ratio": 74.5,
+      "sent_mean": 18.5,
+      "emdash_per1k": 0.4,
+      "exclam_quest_per1k": 19.4,
+      "dialogue_ratio": 37.2
+    }
+  },
+  {
+    "id": "fanqie_7701032132272999449",
+    "platform": "番茄小说",
+    "title": "让你文旅宣传，你拍盗笔长白之约",
+    "genre": "都市脑洞",
+    "charCount": 2508,
+    "hasPua": true,
+    "features": {
+      "para_mean": 23.2,
+      "short_para_ratio": 81.5,
+      "sent_mean": 32.4,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 10.0,
+      "dialogue_ratio": 32.8
+    }
+  },
+  {
+    "id": "fanqie_7623686597409508376",
+    "platform": "番茄小说",
+    "title": "全球死考：刚下刑场你让我去考试",
+    "genre": "悬疑脑洞",
+    "charCount": 2534,
+    "hasPua": true,
+    "features": {
+      "para_mean": 24.6,
+      "short_para_ratio": 77.7,
+      "sent_mean": 20.9,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 19.7,
+      "dialogue_ratio": 52.1
+    }
+  },
+  {
+    "id": "fanqie_7711358840805002302",
+    "platform": "番茄小说",
+    "title": "炼天炉：双修就变强，我横推无敌",
+    "genre": "传统玄幻",
+    "charCount": 2464,
+    "hasPua": true,
+    "features": {
+      "para_mean": 26.8,
+      "short_para_ratio": 79.3,
+      "sent_mean": 24.1,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 6.9,
+      "dialogue_ratio": 32.8
+    }
+  },
+  {
+    "id": "fanqie_7708249134469221401",
+    "platform": "番茄小说",
+    "title": "开局报警抓自己，国家包圆我盲盒",
+    "genre": "都市脑洞",
+    "charCount": 2519,
+    "hasPua": true,
+    "features": {
+      "para_mean": 31.5,
+      "short_para_ratio": 63.8,
+      "sent_mean": 20.2,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 12.7,
+      "dialogue_ratio": 36.1
+    }
+  },
+  {
+    "id": "fanqie_7143038691944959011",
+    "platform": "番茄小说",
+    "title": "十日终焉",
+    "genre": "悬疑脑洞",
+    "charCount": 2345,
+    "hasPua": true,
+    "features": {
+      "para_mean": 35.5,
+      "short_para_ratio": 62.1,
+      "sent_mean": 31.1,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 5.1,
+      "dialogue_ratio": 19.0
+    }
+  },
+  {
+    "id": "fanqie_7704292393465433150",
+    "platform": "番茄小说",
+    "title": "高武：我死后，掀起诡异复苏",
+    "genre": "悬疑脑洞",
+    "charCount": 2504,
+    "hasPua": true,
+    "features": {
+      "para_mean": 20.5,
+      "short_para_ratio": 86.9,
+      "sent_mean": 19.2,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 3.2,
+      "dialogue_ratio": 3.7
+    }
+  },
+  {
+    "id": "fanqie_7212512693792541734",
+    "platform": "番茄小说",
+    "title": "宦海官途",
+    "genre": "都市日常",
+    "charCount": 1449,
+    "hasPua": true,
+    "features": {
+      "para_mean": 38.1,
+      "short_para_ratio": 47.4,
+      "sent_mean": 32.7,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 6.2,
+      "dialogue_ratio": 3.9
+    }
+  },
+  {
+    "id": "fanqie_7020290000730197029",
+    "platform": "番茄小说",
+    "title": "我做老千的那些年",
+    "genre": "都市日常",
+    "charCount": 1800,
+    "hasPua": true,
+    "features": {
+      "para_mean": 18.6,
+      "short_para_ratio": 93.8,
+      "sent_mean": 16.5,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 10.6,
+      "dialogue_ratio": 17.3
+    }
+  },
+  {
+    "id": "fanqie_7490373272979115070",
+    "platform": "番茄小说",
+    "title": "青梅暗恋我十年，还好我重生了",
+    "genre": "都市日常",
+    "charCount": 2574,
+    "hasPua": true,
+    "features": {
+      "para_mean": 28.0,
+      "short_para_ratio": 66.3,
+      "sent_mean": 22.0,
+      "emdash_per1k": 0.8,
+      "exclam_quest_per1k": 9.3,
+      "dialogue_ratio": 18.9
+    }
+  },
+  {
+    "id": "fanqie_7632978161973595161",
+    "platform": "番茄小说",
+    "title": "宿舍求生：从刷广告开始变强",
+    "genre": "女频悬疑",
+    "charCount": 1621,
+    "hasPua": true,
+    "features": {
+      "para_mean": 23.2,
+      "short_para_ratio": 77.1,
+      "sent_mean": 22.8,
+      "emdash_per1k": 1.2,
+      "exclam_quest_per1k": 16.7,
+      "dialogue_ratio": 10.5
+    }
+  },
+  {
+    "id": "fanqie_7660195128207739929",
+    "platform": "番茄小说",
+    "title": "糟糕！她怎么成无限流BOSS了",
+    "genre": "女频悬疑",
+    "charCount": 2227,
+    "hasPua": true,
+    "features": {
+      "para_mean": 21.0,
+      "short_para_ratio": 86.8,
+      "sent_mean": 19.5,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 21.1,
+      "dialogue_ratio": 7.0
+    }
+  },
+  {
+    "id": "fanqie_7680581182005726233",
+    "platform": "番茄小说",
+    "title": "长触手了还能当路人甲吗？",
+    "genre": "女频悬疑",
+    "charCount": 2510,
+    "hasPua": true,
+    "features": {
+      "para_mean": 26.7,
+      "short_para_ratio": 73.4,
+      "sent_mean": 21.4,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 12.0,
+      "dialogue_ratio": 23.7
+    }
+  },
+  {
+    "id": "fanqie_7153918048745819172",
+    "platform": "番茄小说",
+    "title": "我靠摆烂拯救了全宗门",
+    "genre": "玄幻言情",
+    "charCount": 2512,
+    "hasPua": true,
+    "features": {
+      "para_mean": 29.2,
+      "short_para_ratio": 66.3,
+      "sent_mean": 25.4,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 4.4,
+      "dialogue_ratio": 17.5
+    }
+  },
+  {
+    "id": "fanqie_7650314635018521625",
+    "platform": "番茄小说",
+    "title": "狐狸精下山，顶级万人迷训狗守则",
+    "genre": "现言脑洞",
+    "charCount": 2091,
+    "hasPua": true,
+    "features": {
+      "para_mean": 27.9,
+      "short_para_ratio": 68.0,
+      "sent_mean": 25.4,
+      "emdash_per1k": 0.5,
+      "exclam_quest_per1k": 1.0,
+      "dialogue_ratio": 5.6
+    }
+  },
+  {
+    "id": "fanqie_7251115758850149436",
+    "platform": "番茄小说",
+    "title": "我法师加奶妈，用七把剑不过分吧",
+    "genre": "玄幻言情",
+    "charCount": 2511,
+    "hasPua": true,
+    "features": {
+      "para_mean": 25.1,
+      "short_para_ratio": 83.0,
+      "sent_mean": 21.4,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 13.1,
+      "dialogue_ratio": 21.9
+    }
+  },
+  {
+    "id": "fanqie_7658899236926262297",
+    "platform": "番茄小说",
+    "title": "全班穿越洪荒，唯有我登阶成圣",
+    "genre": "玄幻言情",
+    "charCount": 2185,
+    "hasPua": true,
+    "features": {
+      "para_mean": 28.0,
+      "short_para_ratio": 73.1,
+      "sent_mean": 26.3,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 5.9,
+      "dialogue_ratio": 27.7
+    }
+  },
+  {
+    "id": "fanqie_7694322557184379929",
+    "platform": "番茄小说",
+    "title": "笑我华夏无神？我族神明诸天禁诵",
+    "genre": "现言脑洞",
+    "charCount": 1927,
+    "hasPua": true,
+    "features": {
+      "para_mean": 21.9,
+      "short_para_ratio": 86.4,
+      "sent_mean": 21.1,
+      "emdash_per1k": 1.0,
+      "exclam_quest_per1k": 6.2,
+      "dialogue_ratio": 22.5
+    }
+  },
+  {
+    "id": "fanqie_7626251176194886680",
+    "platform": "番茄小说",
+    "title": "错把变态反派当成男主后",
+    "genre": "现言脑洞",
+    "charCount": 2246,
+    "hasPua": true,
+    "features": {
+      "para_mean": 20.6,
+      "short_para_ratio": 88.1,
+      "sent_mean": 19.2,
+      "emdash_per1k": 3.6,
+      "exclam_quest_per1k": 13.8,
+      "dialogue_ratio": 12.3
+    }
+  },
+  {
+    "id": "fanqie_7657068699194510398",
+    "platform": "番茄小说",
+    "title": "贵女她只想躺平",
+    "genre": "古风世情",
+    "charCount": 2174,
+    "hasPua": true,
+    "features": {
+      "para_mean": 31.1,
+      "short_para_ratio": 65.7,
+      "sent_mean": 28.0,
+      "emdash_per1k": 0.5,
+      "exclam_quest_per1k": 6.0,
+      "dialogue_ratio": 11.1
+    }
+  },
+  {
+    "id": "fanqie_7642249708353621017",
+    "platform": "番茄小说",
+    "title": "侯府庶女黑莲花，满京权贵争着宠",
+    "genre": "古风世情",
+    "charCount": 2520,
+    "hasPua": true,
+    "features": {
+      "para_mean": 45.8,
+      "short_para_ratio": 41.8,
+      "sent_mean": 24.4,
+      "emdash_per1k": 0.4,
+      "exclam_quest_per1k": 7.1,
+      "dialogue_ratio": 29.3
+    }
+  },
+  {
+    "id": "fanqie_7674518021515267134",
+    "platform": "番茄小说",
+    "title": "穿越春秋：公子夺我为姬",
+    "genre": "古风世情",
+    "charCount": 1961,
+    "hasPua": true,
+    "features": {
+      "para_mean": 28.4,
+      "short_para_ratio": 78.3,
+      "sent_mean": 24.1,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 9.2,
+      "dialogue_ratio": 10.5
+    }
+  },
+  {
+    "id": "fanqie_7621820329278573593",
+    "platform": "番茄小说",
+    "title": "在二凤身边当伴读的日子",
+    "genre": "古风世情",
+    "charCount": 1976,
+    "hasPua": true,
+    "features": {
+      "para_mean": 30.4,
+      "short_para_ratio": 58.5,
+      "sent_mean": 29.3,
+      "emdash_per1k": 1.5,
+      "exclam_quest_per1k": 9.1,
+      "dialogue_ratio": 4.7
+    }
+  }
+]

@@ -1,0 +1,2502 @@
+[
+  {
+    "id": "seed_00",
+    "platform": "起点中文网",
+    "title": "玄鉴仙族",
+    "genre": "仙侠",
+    "bucket": "fast_male_action",
+    "charCount": 779,
+    "features": {
+      "para_mean": 33.8696,
+      "sent_mean": 32.7826,
+      "short_para_ratio": 52.1739,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 5.1348,
+      "colloquial_per1k": 1.2837,
+      "dialogue_ratio": 12.7086,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 1.2837,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "seed_01",
+    "platform": "起点中文网",
+    "title": "请勿高考时渡劫",
+    "genre": "都市异能",
+    "bucket": "fast_male_action",
+    "charCount": 762,
+    "features": {
+      "para_mean": 30.48,
+      "sent_mean": 26.1786,
+      "short_para_ratio": 60.0,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 11.811,
+      "colloquial_per1k": 3.937,
+      "dialogue_ratio": 33.5958,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 0.0,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "seed_02",
+    "platform": "起点中文网",
+    "title": "剑烛大荒",
+    "genre": "东方玄幻",
+    "bucket": "fast_male_action",
+    "charCount": 692,
+    "features": {
+      "para_mean": 36.4211,
+      "sent_mean": 33.05,
+      "short_para_ratio": 68.4211,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 11.5607,
+      "colloquial_per1k": 5.7803,
+      "dialogue_ratio": 3.3237,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 1.4451,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "seed_03",
+    "platform": "起点中文网",
+    "title": "道诡异仙",
+    "genre": "仙侠诡异",
+    "bucket": "fast_male_action",
+    "charCount": 867,
+    "features": {
+      "para_mean": 39.4091,
+      "sent_mean": 29.9286,
+      "short_para_ratio": 36.3636,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 6.9204,
+      "colloquial_per1k": 8.0738,
+      "dialogue_ratio": 18.9158,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 1.1534,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "seed_04",
+    "platform": "番茄小说",
+    "title": "我在精神病院学斩神",
+    "genre": "都市高武",
+    "bucket": "fast_male_action",
+    "charCount": 961,
+    "features": {
+      "para_mean": 31.0,
+      "sent_mean": 27.1765,
+      "short_para_ratio": 64.5161,
+      "emdash_per1k": 2.0812,
+      "exclam_quest_per1k": 13.5276,
+      "colloquial_per1k": 7.2841,
+      "dialogue_ratio": 32.7784,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 1.0406,
+      "emotion_tpl_per1k": 2.0812
+    }
+  },
+  {
+    "id": "seed_05",
+    "platform": "番茄小说",
+    "title": "探花郎，她是女儿身！",
+    "genre": "古风世情",
+    "bucket": "calm_romance_mystery",
+    "charCount": 522,
+    "features": {
+      "para_mean": 32.625,
+      "sent_mean": 22.6818,
+      "short_para_ratio": 68.75,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 0.0,
+      "colloquial_per1k": 5.7471,
+      "dialogue_ratio": 1.5326,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 0.0,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "seed_06",
+    "platform": "番茄小说",
+    "title": "惹金枝",
+    "genre": "古言权谋",
+    "bucket": "fast_male_action",
+    "charCount": 751,
+    "features": {
+      "para_mean": 39.5263,
+      "sent_mean": 26.7778,
+      "short_para_ratio": 52.6316,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 3.9947,
+      "colloquial_per1k": 3.9947,
+      "dialogue_ratio": 23.036,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 0.0,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "seed_07",
+    "platform": "番茄小说",
+    "title": "伪人作者穿古代，满朝文武皆素材",
+    "genre": "脑洞古言",
+    "bucket": "fast_male_action",
+    "charCount": 632,
+    "features": {
+      "para_mean": 35.1111,
+      "sent_mean": 38.4375,
+      "short_para_ratio": 55.5556,
+      "emdash_per1k": 3.1646,
+      "exclam_quest_per1k": 3.1646,
+      "colloquial_per1k": 7.9114,
+      "dialogue_ratio": 13.9241,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 3.1646,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "seed_08",
+    "platform": "七猫中文网",
+    "title": "盖世神医",
+    "genre": "都市爽文",
+    "bucket": "fast_male_action",
+    "charCount": 771,
+    "features": {
+      "para_mean": 23.3636,
+      "sent_mean": 20.3056,
+      "short_para_ratio": 75.7576,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 14.2672,
+      "colloquial_per1k": 6.4851,
+      "dialogue_ratio": 35.0195,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 0.0,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "seed_09",
+    "platform": "七猫中文网",
+    "title": "警报！真龙出狱！",
+    "genre": "都市高手",
+    "bucket": "fast_male_action",
+    "charCount": 787,
+    "features": {
+      "para_mean": 21.8611,
+      "sent_mean": 18.575,
+      "short_para_ratio": 86.1111,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 3.8119,
+      "colloquial_per1k": 7.6239,
+      "dialogue_ratio": 32.7827,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 0.0,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "seed_10",
+    "platform": "七猫中文网",
+    "title": "鸿蒙霸体诀",
+    "genre": "东方玄幻",
+    "bucket": "fast_male_action",
+    "charCount": 800,
+    "features": {
+      "para_mean": 26.6667,
+      "sent_mean": 22.4412,
+      "short_para_ratio": 66.6667,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 12.5,
+      "colloquial_per1k": 6.25,
+      "dialogue_ratio": 25.75,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 0.0,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "qimao_1834789",
+    "platform": "七猫中文网",
+    "title": "警报！真龙出狱！",
+    "genre": "连载中",
+    "bucket": "fast_male_action",
+    "charCount": 1908,
+    "features": {
+      "para_mean": 20.967,
+      "sent_mean": 18.8125,
+      "short_para_ratio": 91.2088,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 6.2893,
+      "colloquial_per1k": 5.7652,
+      "dialogue_ratio": 29.5597,
+      "ai_connective_per1k": 1.0482,
+      "ai_cliche_per1k": 0.0,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "qimao_1655407",
+    "platform": "七猫中文网",
+    "title": "鸿蒙霸体诀",
+    "genre": "连载中",
+    "bucket": "fast_male_action",
+    "charCount": 3377,
+    "features": {
+      "para_mean": 27.4553,
+      "sent_mean": 22.9214,
+      "short_para_ratio": 73.1707,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 7.6991,
+      "colloquial_per1k": 5.9224,
+      "dialogue_ratio": 23.8081,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 0.5922,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "qimao_1809361",
+    "platform": "七猫中文网",
+    "title": "逍遥四公子",
+    "genre": "完结",
+    "bucket": "fast_male_action",
+    "charCount": 2161,
+    "features": {
+      "para_mean": 25.1279,
+      "sent_mean": 24.1047,
+      "short_para_ratio": 79.0698,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 8.7922,
+      "colloquial_per1k": 5.553,
+      "dialogue_ratio": 19.3429,
+      "ai_connective_per1k": 0.4627,
+      "ai_cliche_per1k": 0.0,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "qimao_1880008",
+    "platform": "七猫中文网",
+    "title": "吞天神体",
+    "genre": "连载中",
+    "bucket": "fast_male_action",
+    "charCount": 2511,
+    "features": {
+      "para_mean": 20.582,
+      "sent_mean": 19.1613,
+      "short_para_ratio": 77.0492,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 5.9737,
+      "colloquial_per1k": 3.186,
+      "dialogue_ratio": 18.6778,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 0.0,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "qimao_219040",
+    "platform": "七猫中文网",
+    "title": "极道剑尊",
+    "genre": "完结",
+    "bucket": "fast_male_action",
+    "charCount": 3797,
+    "features": {
+      "para_mean": 18.6127,
+      "sent_mean": 15.3304,
+      "short_para_ratio": 82.8431,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 26.3366,
+      "colloquial_per1k": 3.1604,
+      "dialogue_ratio": 41.5065,
+      "ai_connective_per1k": 0.5267,
+      "ai_cliche_per1k": 1.3168,
+      "emotion_tpl_per1k": 0.5267
+    }
+  },
+  {
+    "id": "qimao_195958",
+    "platform": "七猫中文网",
+    "title": "盖世神医",
+    "genre": "连载中",
+    "bucket": "fast_male_action",
+    "charCount": 2098,
+    "features": {
+      "para_mean": 26.225,
+      "sent_mean": 19.6535,
+      "short_para_ratio": 72.5,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 16.2059,
+      "colloquial_per1k": 11.9161,
+      "dialogue_ratio": 46.6635,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 0.0,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "qimao_2028957",
+    "platform": "七猫中文网",
+    "title": "桃花劫",
+    "genre": "连载中",
+    "bucket": "fast_male_action",
+    "charCount": 3438,
+    "features": {
+      "para_mean": 22.4706,
+      "sent_mean": 18.4091,
+      "short_para_ratio": 84.9673,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 5.8173,
+      "colloquial_per1k": 8.726,
+      "dialogue_ratio": 17.5102,
+      "ai_connective_per1k": 0.2909,
+      "ai_cliche_per1k": 0.0,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "qimao_12647139",
+    "platform": "七猫中文网",
+    "title": "让你当个替身，你咋君临天下",
+    "genre": "连载中",
+    "bucket": "fast_male_action",
+    "charCount": 2493,
+    "features": {
+      "para_mean": 20.1048,
+      "sent_mean": 19.0484,
+      "short_para_ratio": 91.9355,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 15.2427,
+      "colloquial_per1k": 4.8135,
+      "dialogue_ratio": 13.7986,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 2.4067,
+      "emotion_tpl_per1k": 0.4011
+    }
+  },
+  {
+    "id": "qimao_1655967",
+    "platform": "七猫中文网",
+    "title": "吞噬九重天",
+    "genre": "连载中",
+    "bucket": "fast_male_action",
+    "charCount": 2442,
+    "features": {
+      "para_mean": 21.0517,
+      "sent_mean": 19.8966,
+      "short_para_ratio": 87.069,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 6.552,
+      "colloquial_per1k": 4.5045,
+      "dialogue_ratio": 37.3464,
+      "ai_connective_per1k": 0.4095,
+      "ai_cliche_per1k": 2.0475,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "qimao_2074426",
+    "platform": "七猫中文网",
+    "title": "大周第一武夫",
+    "genre": "连载中",
+    "bucket": "fast_male_action",
+    "charCount": 2230,
+    "features": {
+      "para_mean": 31.8571,
+      "sent_mean": 25.2118,
+      "short_para_ratio": 68.5714,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 16.1435,
+      "colloquial_per1k": 3.5874,
+      "dialogue_ratio": 19.8206,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 2.2422,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "qimao_1761978",
+    "platform": "七猫中文网",
+    "title": "葬神棺",
+    "genre": "连载中",
+    "bucket": "fast_male_action",
+    "charCount": 2220,
+    "features": {
+      "para_mean": 26.747,
+      "sent_mean": 24.2045,
+      "short_para_ratio": 75.9036,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 16.6667,
+      "colloquial_per1k": 4.5045,
+      "dialogue_ratio": 41.6667,
+      "ai_connective_per1k": 0.4505,
+      "ai_cliche_per1k": 2.2523,
+      "emotion_tpl_per1k": 0.4505
+    }
+  },
+  {
+    "id": "qimao_213697",
+    "platform": "七猫中文网",
+    "title": "葬天神帝",
+    "genre": "完结",
+    "bucket": "fast_male_action",
+    "charCount": 2271,
+    "features": {
+      "para_mean": 28.037,
+      "sent_mean": 24.2111,
+      "short_para_ratio": 66.6667,
+      "emdash_per1k": 0.8807,
+      "exclam_quest_per1k": 18.4941,
+      "colloquial_per1k": 2.642,
+      "dialogue_ratio": 33.9498,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 0.4403,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "qimao_12452187",
+    "platform": "七猫中文网",
+    "title": "聚宝仙炉",
+    "genre": "连载中",
+    "bucket": "fast_male_action",
+    "charCount": 2262,
+    "features": {
+      "para_mean": 32.7826,
+      "sent_mean": 29.1067,
+      "short_para_ratio": 55.0725,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 9.7259,
+      "colloquial_per1k": 5.305,
+      "dialogue_ratio": 20.6897,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 0.8842,
+      "emotion_tpl_per1k": 0.4421
+    }
+  },
+  {
+    "id": "qimao_1882754",
+    "platform": "七猫中文网",
+    "title": "边军悍卒",
+    "genre": "连载中",
+    "bucket": "fast_male_action",
+    "charCount": 2328,
+    "features": {
+      "para_mean": 23.5152,
+      "sent_mean": 22.7449,
+      "short_para_ratio": 87.8788,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 3.866,
+      "colloquial_per1k": 8.5911,
+      "dialogue_ratio": 6.4863,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 0.0,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "qimao_13734438",
+    "platform": "七猫中文网",
+    "title": "诡异降临：离婚后无我镇命，她全家慌了",
+    "genre": "连载中",
+    "bucket": "fast_male_action",
+    "charCount": 2307,
+    "features": {
+      "para_mean": 22.6176,
+      "sent_mean": 22.7216,
+      "short_para_ratio": 73.5294,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 10.8366,
+      "colloquial_per1k": 6.9354,
+      "dialogue_ratio": 29.4755,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 0.8669,
+      "emotion_tpl_per1k": 0.8669
+    }
+  },
+  {
+    "id": "qimao_12465015",
+    "platform": "七猫中文网",
+    "title": "夫人在上！",
+    "genre": "连载中",
+    "bucket": "fast_male_action",
+    "charCount": 2121,
+    "features": {
+      "para_mean": 22.0938,
+      "sent_mean": 17.3217,
+      "short_para_ratio": 80.2083,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 16.9731,
+      "colloquial_per1k": 4.7148,
+      "dialogue_ratio": 25.6483,
+      "ai_connective_per1k": 0.4715,
+      "ai_cliche_per1k": 1.8859,
+      "emotion_tpl_per1k": 0.4715
+    }
+  },
+  {
+    "id": "qimao_2063605",
+    "platform": "七猫中文网",
+    "title": "九阴九阳",
+    "genre": "连载中",
+    "bucket": "fast_male_action",
+    "charCount": 2621,
+    "features": {
+      "para_mean": 24.4953,
+      "sent_mean": 24.0962,
+      "short_para_ratio": 76.6355,
+      "emdash_per1k": 5.723,
+      "exclam_quest_per1k": 17.169,
+      "colloquial_per1k": 4.1969,
+      "dialogue_ratio": 10.6448,
+      "ai_connective_per1k": 0.7631,
+      "ai_cliche_per1k": 1.5261,
+      "emotion_tpl_per1k": 0.3815
+    }
+  },
+  {
+    "id": "qimao_207105",
+    "platform": "七猫中文网",
+    "title": "傲世潜龙",
+    "genre": "连载中",
+    "bucket": "fast_male_action",
+    "charCount": 2129,
+    "features": {
+      "para_mean": 43.449,
+      "sent_mean": 31.7077,
+      "short_para_ratio": 46.9388,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 25.8337,
+      "colloquial_per1k": 6.5759,
+      "dialogue_ratio": 28.9338,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 0.4697,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "qimao_13938639",
+    "platform": "七猫中文网",
+    "title": "高高在上不给碰，我换亲你哭什么",
+    "genre": "连载中",
+    "bucket": "fast_male_action",
+    "charCount": 2628,
+    "features": {
+      "para_mean": 28.8791,
+      "sent_mean": 23.6981,
+      "short_para_ratio": 69.2308,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 21.309,
+      "colloquial_per1k": 7.6104,
+      "dialogue_ratio": 28.8052,
+      "ai_connective_per1k": 0.3805,
+      "ai_cliche_per1k": 0.761,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "17k_3597196",
+    "platform": "17K小说网",
+    "title": "太上无情",
+    "genre": "17K热门榜",
+    "charCount": 1098,
+    "features": {
+      "para_mean": 156.8571,
+      "short_para_ratio": 0.0,
+      "sent_mean": 136.125,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 0.0,
+      "colloquial_per1k": 7.286,
+      "dialogue_ratio": 0.0,
+      "ai_connective_per1k": 0.9107,
+      "ai_cliche_per1k": 0.0,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "zh_1671464",
+    "platform": "纵横中文网",
+    "title": "废脉被废，我靠挨揍证道",
+    "genre": "纵横热门",
+    "charCount": 2196,
+    "features": {
+      "para_mean": 42.2308,
+      "short_para_ratio": 36.5385,
+      "sent_mean": 17.5932,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 10.929,
+      "colloquial_per1k": 7.7413,
+      "dialogue_ratio": 39.7541,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 0.0,
+      "emotion_tpl_per1k": 0.4554
+    }
+  },
+  {
+    "id": "zh_1671470",
+    "platform": "纵横中文网",
+    "title": "大明：开局给朱元璋写话本",
+    "genre": "纵横热门",
+    "charCount": 3489,
+    "features": {
+      "para_mean": 31.4234,
+      "short_para_ratio": 60.3604,
+      "sent_mean": 19.0402,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 2.5795,
+      "colloquial_per1k": 2.5795,
+      "dialogue_ratio": 46.2883,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 0.0,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "17k_3660517",
+    "platform": "17K小说网",
+    "title": "脑子里长了个电视机",
+    "genre": "17K热门榜",
+    "charCount": 3206,
+    "features": {
+      "para_mean": 33.0515,
+      "short_para_ratio": 64.9485,
+      "sent_mean": 17.7368,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 14.3481,
+      "colloquial_per1k": 10.2932,
+      "dialogue_ratio": 46.7873,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 0.6238,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "zh_1670636",
+    "platform": "纵横中文网",
+    "title": "什班英烈传",
+    "genre": "纵横热门",
+    "charCount": 3311,
+    "features": {
+      "para_mean": 67.5714,
+      "short_para_ratio": 12.2449,
+      "sent_mean": 29.6481,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 6.6445,
+      "colloquial_per1k": 5.4364,
+      "dialogue_ratio": 21.8967,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 2.4162,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "17k_3676776",
+    "platform": "17K小说网",
+    "title": "我和兄弟们的燃情岁月",
+    "genre": "17K热门榜",
+    "charCount": 2385,
+    "features": {
+      "para_mean": 41.8421,
+      "short_para_ratio": 28.0702,
+      "sent_mean": 29.1772,
+      "emdash_per1k": 2.0964,
+      "exclam_quest_per1k": 3.7736,
+      "colloquial_per1k": 7.9665,
+      "dialogue_ratio": 15.8071,
+      "ai_connective_per1k": 0.4193,
+      "ai_cliche_per1k": 0.0,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "zh_1671159",
+    "platform": "纵横中文网",
+    "title": "万界守夜人",
+    "genre": "纵横热门",
+    "charCount": 2145,
+    "features": {
+      "para_mean": 36.3559,
+      "short_para_ratio": 64.4068,
+      "sent_mean": 21.1237,
+      "emdash_per1k": 1.3986,
+      "exclam_quest_per1k": 0.9324,
+      "colloquial_per1k": 2.331,
+      "dialogue_ratio": 17.4825,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 0.9324,
+      "emotion_tpl_per1k": 0.4662
+    }
+  },
+  {
+    "id": "17k_3686557",
+    "platform": "17K小说网",
+    "title": "诸天：创生界主孙悟空",
+    "genre": "17K热门榜",
+    "charCount": 3485,
+    "features": {
+      "para_mean": 30.0431,
+      "short_para_ratio": 63.7931,
+      "sent_mean": 19.8976,
+      "emdash_per1k": 4.3042,
+      "exclam_quest_per1k": 5.4519,
+      "colloquial_per1k": 4.5911,
+      "dialogue_ratio": 8.7518,
+      "ai_connective_per1k": 0.8608,
+      "ai_cliche_per1k": 1.7217,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "zh_1671275",
+    "platform": "纵横中文网",
+    "title": "雪中：少年李淳罡",
+    "genre": "纵横热门",
+    "charCount": 2021,
+    "features": {
+      "para_mean": 19.4327,
+      "short_para_ratio": 84.6154,
+      "sent_mean": 14.9134,
+      "emdash_per1k": 0.9896,
+      "exclam_quest_per1k": 11.3805,
+      "colloquial_per1k": 5.4429,
+      "dialogue_ratio": 44.285,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 0.4948,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "zh_1670534",
+    "platform": "纵横中文网",
+    "title": "欢乐家长群之桂巷旧约",
+    "genre": "纵横热门",
+    "charCount": 2125,
+    "features": {
+      "para_mean": 141.6667,
+      "short_para_ratio": 0.0,
+      "sent_mean": 41.4,
+      "emdash_per1k": 1.4118,
+      "exclam_quest_per1k": 5.1765,
+      "colloquial_per1k": 4.7059,
+      "dialogue_ratio": 21.9765,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 0.0,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "17k_3382094",
+    "platform": "17K小说网",
+    "title": "灵道纪",
+    "genre": "17K热门榜",
+    "charCount": 1185,
+    "features": {
+      "para_mean": 28.2143,
+      "short_para_ratio": 61.9048,
+      "sent_mean": 16.4265,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 32.9114,
+      "colloquial_per1k": 7.5949,
+      "dialogue_ratio": 52.9114,
+      "ai_connective_per1k": 0.8439,
+      "ai_cliche_per1k": 0.8439,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "17k_3669552",
+    "platform": "17K小说网",
+    "title": "娘子，我真不想考状元",
+    "genre": "17K热门榜",
+    "charCount": 3405,
+    "features": {
+      "para_mean": 20.3892,
+      "short_para_ratio": 89.8204,
+      "sent_mean": 17.5191,
+      "emdash_per1k": 1.7621,
+      "exclam_quest_per1k": 6.1674,
+      "colloquial_per1k": 3.8179,
+      "dialogue_ratio": 9.8091,
+      "ai_connective_per1k": 0.2937,
+      "ai_cliche_per1k": 1.1747,
+      "emotion_tpl_per1k": 1.1747
+    }
+  },
+  {
+    "id": "zh_1671476",
+    "platform": "纵横中文网",
+    "title": "灵眼",
+    "genre": "纵横热门",
+    "charCount": 3172,
+    "features": {
+      "para_mean": 27.1111,
+      "short_para_ratio": 74.359,
+      "sent_mean": 23.9449,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 4.7289,
+      "colloquial_per1k": 3.4678,
+      "dialogue_ratio": 26.6078,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 0.0,
+      "emotion_tpl_per1k": 0.3153
+    }
+  },
+  {
+    "id": "17k_3675355",
+    "platform": "17K小说网",
+    "title": "姐夫，我姐叫你当皇帝",
+    "genre": "17K热门榜",
+    "charCount": 2497,
+    "features": {
+      "para_mean": 34.6806,
+      "short_para_ratio": 61.1111,
+      "sent_mean": 19.75,
+      "emdash_per1k": 1.6019,
+      "exclam_quest_per1k": 25.2303,
+      "colloquial_per1k": 10.4125,
+      "dialogue_ratio": 27.3929,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 0.0,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "zh_1657927",
+    "platform": "纵横中文网",
+    "title": "全民：炼药师弱？我的药剂永久持续！",
+    "genre": "纵横热门",
+    "charCount": 2437,
+    "features": {
+      "para_mean": 19.496,
+      "short_para_ratio": 92.8,
+      "sent_mean": 17.7984,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 28.3135,
+      "colloquial_per1k": 5.7448,
+      "dialogue_ratio": 35.6586,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 0.4103,
+      "emotion_tpl_per1k": 0.4103
+    }
+  },
+  {
+    "id": "zh_1665206",
+    "platform": "纵横中文网",
+    "title": "巡海夜叉",
+    "genre": "纵横热门",
+    "charCount": 2062,
+    "features": {
+      "para_mean": 30.3235,
+      "short_para_ratio": 76.4706,
+      "sent_mean": 20.8617,
+      "emdash_per1k": 0.485,
+      "exclam_quest_per1k": 9.2144,
+      "colloquial_per1k": 2.9098,
+      "dialogue_ratio": 23.2299,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 0.0,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "17k_3685952",
+    "platform": "17K小说网",
+    "title": "穿越霜年，我变豹子养全家",
+    "genre": "17K热门榜",
+    "charCount": 2181,
+    "features": {
+      "para_mean": 29.8767,
+      "short_para_ratio": 71.2329,
+      "sent_mean": 18.4107,
+      "emdash_per1k": 1.3755,
+      "exclam_quest_per1k": 20.6327,
+      "colloquial_per1k": 8.2531,
+      "dialogue_ratio": 24.4842,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 0.917,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "zh_1666775",
+    "platform": "纵横中文网",
+    "title": "时空倒爷：工地杂工赚翻历朝历代",
+    "genre": "纵横热门",
+    "charCount": 3533,
+    "features": {
+      "para_mean": 51.9559,
+      "short_para_ratio": 41.1765,
+      "sent_mean": 27.959,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 4.2457,
+      "colloquial_per1k": 5.0948,
+      "dialogue_ratio": 17.3224,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 1.4152,
+      "emotion_tpl_per1k": 0.5661
+    }
+  },
+  {
+    "id": "17k_3417123",
+    "platform": "17K小说网",
+    "title": "天赋异禀的少女之无相神宗",
+    "genre": "17K热门榜",
+    "charCount": 2002,
+    "features": {
+      "para_mean": 39.2549,
+      "short_para_ratio": 45.098,
+      "sent_mean": 36.0741,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 6.4935,
+      "colloquial_per1k": 1.998,
+      "dialogue_ratio": 1.998,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 0.999,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "17k_1398783",
+    "platform": "17K小说网",
+    "title": "九星霸体诀",
+    "genre": "17K热门榜",
+    "charCount": 2487,
+    "features": {
+      "para_mean": 54.0652,
+      "short_para_ratio": 8.6957,
+      "sent_mean": 51.8298,
+      "emdash_per1k": 0.4021,
+      "exclam_quest_per1k": 0.4021,
+      "colloquial_per1k": 1.2063,
+      "dialogue_ratio": 0.1206,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 0.0,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "zh_1671340",
+    "platform": "纵横中文网",
+    "title": "远古穿越",
+    "genre": "纵横热门",
+    "charCount": 1054,
+    "features": {
+      "para_mean": 50.1905,
+      "short_para_ratio": 33.3333,
+      "sent_mean": 31.9375,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 0.9488,
+      "colloquial_per1k": 5.6926,
+      "dialogue_ratio": 18.2163,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 1.8975,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "zh_1671474",
+    "platform": "纵横中文网",
+    "title": "押仙入狱",
+    "genre": "纵横热门",
+    "charCount": 3048,
+    "features": {
+      "para_mean": 30.7879,
+      "short_para_ratio": 57.5758,
+      "sent_mean": 25.5702,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 28.2152,
+      "colloquial_per1k": 6.2336,
+      "dialogue_ratio": 17.6181,
+      "ai_connective_per1k": 0.3281,
+      "ai_cliche_per1k": 0.3281,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "zh_1671472",
+    "platform": "纵横中文网",
+    "title": "剑起寒砧",
+    "genre": "纵横热门",
+    "charCount": 3544,
+    "features": {
+      "para_mean": 62.1754,
+      "short_para_ratio": 35.0877,
+      "sent_mean": 23.4414,
+      "emdash_per1k": 0.5643,
+      "exclam_quest_per1k": 0.8465,
+      "colloquial_per1k": 2.8217,
+      "dialogue_ratio": 0.0,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 0.0,
+      "emotion_tpl_per1k": 0.2822
+    }
+  },
+  {
+    "id": "17k_3685751",
+    "platform": "17K小说网",
+    "title": "晚风信筏",
+    "genre": "17K热门榜",
+    "charCount": 1576,
+    "features": {
+      "para_mean": 105.0667,
+      "short_para_ratio": 0.0,
+      "sent_mean": 30.52,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 11.4213,
+      "colloquial_per1k": 10.1523,
+      "dialogue_ratio": 18.4645,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 2.5381,
+      "emotion_tpl_per1k": 1.269
+    }
+  },
+  {
+    "id": "17k_3677129",
+    "platform": "17K小说网",
+    "title": "重生之竹马和天降我全都要",
+    "genre": "17K热门榜",
+    "charCount": 2719,
+    "features": {
+      "para_mean": 56.6458,
+      "short_para_ratio": 8.3333,
+      "sent_mean": 31.3452,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 12.1368,
+      "colloquial_per1k": 8.0912,
+      "dialogue_ratio": 21.0004,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 1.1033,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "zh_1664533",
+    "platform": "纵横中文网",
+    "title": "黑雨末日正气凛然",
+    "genre": "纵横热门",
+    "charCount": 2048,
+    "features": {
+      "para_mean": 75.8519,
+      "short_para_ratio": 14.8148,
+      "sent_mean": 42.5745,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 6.3477,
+      "colloquial_per1k": 8.7891,
+      "dialogue_ratio": 34.4238,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 0.0,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "zh_1671463",
+    "platform": "纵横中文网",
+    "title": "我留级二十年，全班没人记得我",
+    "genre": "纵横热门",
+    "charCount": 2247,
+    "features": {
+      "para_mean": 19.5391,
+      "short_para_ratio": 87.8261,
+      "sent_mean": 12.8272,
+      "emdash_per1k": 1.3351,
+      "exclam_quest_per1k": 5.7855,
+      "colloquial_per1k": 6.2305,
+      "dialogue_ratio": 29.2835,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 0.0,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "zh_1661779",
+    "platform": "纵横中文网",
+    "title": "1955：从机械厂外科医生开始",
+    "genre": "纵横热门",
+    "charCount": 2276,
+    "features": {
+      "para_mean": 39.2414,
+      "short_para_ratio": 50.0,
+      "sent_mean": 23.1915,
+      "emdash_per1k": 0.4394,
+      "exclam_quest_per1k": 8.7873,
+      "colloquial_per1k": 4.833,
+      "dialogue_ratio": 30.1406,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 0.0,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "17k_3634103",
+    "platform": "17K小说网",
+    "title": "重生后我靠空间门玩遍世界",
+    "genre": "17K热门榜",
+    "charCount": 2778,
+    "features": {
+      "para_mean": 26.7115,
+      "short_para_ratio": 77.8846,
+      "sent_mean": 34.1139,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 4.6796,
+      "colloquial_per1k": 24.1181,
+      "dialogue_ratio": 11.879,
+      "ai_connective_per1k": 0.36,
+      "ai_cliche_per1k": 0.36,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "zh_1671372",
+    "platform": "纵横中文网",
+    "title": "我医武双绝，体内有尊九龙鼎",
+    "genre": "纵横热门",
+    "charCount": 2357,
+    "features": {
+      "para_mean": 27.7294,
+      "short_para_ratio": 71.7647,
+      "sent_mean": 22.098,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 20.7891,
+      "colloquial_per1k": 3.8184,
+      "dialogue_ratio": 30.7594,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 0.0,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "17k_3675286",
+    "platform": "17K小说网",
+    "title": "两百万牵出个意外恋人",
+    "genre": "17K热门榜",
+    "charCount": 2350,
+    "features": {
+      "para_mean": 24.7368,
+      "short_para_ratio": 78.9474,
+      "sent_mean": 21.8058,
+      "emdash_per1k": 0.4255,
+      "exclam_quest_per1k": 7.6596,
+      "colloquial_per1k": 4.6809,
+      "dialogue_ratio": 13.7021,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 3.8298,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "17k_3478363",
+    "platform": "17K小说网",
+    "title": "天枭麒麟之惊天凌云",
+    "genre": "17K热门榜",
+    "charCount": 3526,
+    "features": {
+      "para_mean": 47.6486,
+      "short_para_ratio": 33.7838,
+      "sent_mean": 32.4381,
+      "emdash_per1k": 0.8508,
+      "exclam_quest_per1k": 5.3885,
+      "colloquial_per1k": 5.1049,
+      "dialogue_ratio": 9.3874,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 0.8508,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "zh_1644528",
+    "platform": "纵横中文网",
+    "title": "真龙觉醒后，美女总裁赖上我",
+    "genre": "纵横热门",
+    "charCount": 2256,
+    "features": {
+      "para_mean": 21.0841,
+      "short_para_ratio": 88.785,
+      "sent_mean": 18.9115,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 14.1844,
+      "colloquial_per1k": 11.9681,
+      "dialogue_ratio": 27.3493,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 0.8865,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "17k_3242901",
+    "platform": "17K小说网",
+    "title": "风三娘",
+    "genre": "17K热门榜",
+    "charCount": 2509,
+    "features": {
+      "para_mean": 62.725,
+      "short_para_ratio": 2.5,
+      "sent_mean": 34.338,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 4.3842,
+      "colloquial_per1k": 1.9928,
+      "dialogue_ratio": 8.8481,
+      "ai_connective_per1k": 0.7971,
+      "ai_cliche_per1k": 0.3986,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "zh_1671384",
+    "platform": "纵横中文网",
+    "title": "家有仙帝心不慌",
+    "genre": "纵横热门",
+    "charCount": 3308,
+    "features": {
+      "para_mean": 54.2295,
+      "short_para_ratio": 24.5902,
+      "sent_mean": 27.5172,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 1.2092,
+      "colloquial_per1k": 3.023,
+      "dialogue_ratio": 3.5369,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 0.9069,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "zh_1671456",
+    "platform": "纵横中文网",
+    "title": "万古帝神",
+    "genre": "纵横热门",
+    "charCount": 3503,
+    "features": {
+      "para_mean": 38.0761,
+      "short_para_ratio": 48.913,
+      "sent_mean": 28.0833,
+      "emdash_per1k": 0.2855,
+      "exclam_quest_per1k": 7.4222,
+      "colloquial_per1k": 4.282,
+      "dialogue_ratio": 25.4924,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 0.0,
+      "emotion_tpl_per1k": 0.2855
+    }
+  },
+  {
+    "id": "17k_3660623",
+    "platform": "17K小说网",
+    "title": "东北风云：黑血漫过松花江",
+    "genre": "17K热门榜",
+    "charCount": 2494,
+    "features": {
+      "para_mean": 36.1449,
+      "short_para_ratio": 56.5217,
+      "sent_mean": 28.6548,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 12.8308,
+      "colloquial_per1k": 5.2125,
+      "dialogue_ratio": 30.9944,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 0.401,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "zh_1671465",
+    "platform": "纵横中文网",
+    "title": "我是凡人可逆仙",
+    "genre": "纵横热门",
+    "charCount": 2365,
+    "features": {
+      "para_mean": 25.1596,
+      "short_para_ratio": 74.4681,
+      "sent_mean": 15.7589,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 15.222,
+      "colloquial_per1k": 4.6512,
+      "dialogue_ratio": 44.5243,
+      "ai_connective_per1k": 0.8457,
+      "ai_cliche_per1k": 0.4228,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "17k_3677833",
+    "platform": "17K小说网",
+    "title": "总裁夫人来自农村",
+    "genre": "17K热门榜",
+    "charCount": 2077,
+    "features": {
+      "para_mean": 27.3289,
+      "short_para_ratio": 68.4211,
+      "sent_mean": 22.6136,
+      "emdash_per1k": 1.4444,
+      "exclam_quest_per1k": 8.6663,
+      "colloquial_per1k": 5.7776,
+      "dialogue_ratio": 0.0,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 1.4444,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "zh_1653189",
+    "platform": "纵横中文网",
+    "title": "重生98：暴富从识破仙人跳开始",
+    "genre": "纵横热门",
+    "charCount": 2144,
+    "features": {
+      "para_mean": 31.5294,
+      "short_para_ratio": 64.7059,
+      "sent_mean": 25.1098,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 7.9291,
+      "colloquial_per1k": 5.1306,
+      "dialogue_ratio": 33.069,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 1.3993,
+      "emotion_tpl_per1k": 0.4664
+    }
+  },
+  {
+    "id": "17k_3671698",
+    "platform": "17K小说网",
+    "title": "乱世负红颜",
+    "genre": "17K热门榜",
+    "charCount": 598,
+    "features": {
+      "para_mean": 85.4286,
+      "short_para_ratio": 14.2857,
+      "sent_mean": 45.0,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 0.0,
+      "colloquial_per1k": 3.3445,
+      "dialogue_ratio": 0.0,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 0.0,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "zh_1669119",
+    "platform": "纵横中文网",
+    "title": "规则怪谈：菜就多练少开挂",
+    "genre": "纵横热门",
+    "charCount": 2851,
+    "features": {
+      "para_mean": 28.2277,
+      "short_para_ratio": 70.297,
+      "sent_mean": 20.7634,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 14.0302,
+      "colloquial_per1k": 5.9628,
+      "dialogue_ratio": 45.2473,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 0.3508,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "zh_1663992",
+    "platform": "纵横中文网",
+    "title": "夜课",
+    "genre": "纵横热门",
+    "charCount": 3180,
+    "features": {
+      "para_mean": 39.2593,
+      "short_para_ratio": 65.4321,
+      "sent_mean": 19.8487,
+      "emdash_per1k": 3.4591,
+      "exclam_quest_per1k": 8.4906,
+      "colloquial_per1k": 3.1447,
+      "dialogue_ratio": 9.717,
+      "ai_connective_per1k": 0.3145,
+      "ai_cliche_per1k": 1.2579,
+      "emotion_tpl_per1k": 0.3145
+    }
+  },
+  {
+    "id": "17k_492248",
+    "platform": "17K小说网",
+    "title": "匹夫的逆袭",
+    "genre": "17K热门榜",
+    "charCount": 1541,
+    "features": {
+      "para_mean": 140.0909,
+      "short_para_ratio": 18.1818,
+      "sent_mean": 139.0909,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 0.6489,
+      "colloquial_per1k": 0.0,
+      "dialogue_ratio": 0.0,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 0.0,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "zh_1671281",
+    "platform": "纵横中文网",
+    "title": "青冥篆骨",
+    "genre": "纵横热门",
+    "charCount": 2426,
+    "features": {
+      "para_mean": 36.7576,
+      "short_para_ratio": 56.0606,
+      "sent_mean": 19.3529,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 6.5952,
+      "colloquial_per1k": 5.3586,
+      "dialogue_ratio": 18.8788,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 0.0,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "zh_1504736",
+    "platform": "纵横中文网",
+    "title": "通天官路：从副镇长开始",
+    "genre": "纵横热门",
+    "charCount": 2780,
+    "features": {
+      "para_mean": 22.7869,
+      "short_para_ratio": 86.0656,
+      "sent_mean": 19.4118,
+      "emdash_per1k": 0.3597,
+      "exclam_quest_per1k": 10.4317,
+      "colloquial_per1k": 7.9137,
+      "dialogue_ratio": 22.9496,
+      "ai_connective_per1k": 0.7194,
+      "ai_cliche_per1k": 1.7986,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "zh_1671017",
+    "platform": "纵横中文网",
+    "title": "死了一万次，我成了剑道天命",
+    "genre": "纵横热门",
+    "charCount": 2447,
+    "features": {
+      "para_mean": 25.4896,
+      "short_para_ratio": 72.9167,
+      "sent_mean": 16.0979,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 11.4426,
+      "colloquial_per1k": 3.2693,
+      "dialogue_ratio": 26.5631,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 0.4087,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "17k_2849619",
+    "platform": "17K小说网",
+    "title": "归一",
+    "genre": "17K热门榜",
+    "charCount": 1077,
+    "features": {
+      "para_mean": 97.9091,
+      "short_para_ratio": 18.1818,
+      "sent_mean": 81.8462,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 1.857,
+      "colloquial_per1k": 3.714,
+      "dialogue_ratio": 0.0,
+      "ai_connective_per1k": 0.9285,
+      "ai_cliche_per1k": 0.0,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "zh_1661862",
+    "platform": "纵横中文网",
+    "title": "说好的御兽，你赛博机器狗无人机出动？",
+    "genre": "纵横热门",
+    "charCount": 2377,
+    "features": {
+      "para_mean": 23.0777,
+      "short_para_ratio": 87.3786,
+      "sent_mean": 22.4653,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 16.4072,
+      "colloquial_per1k": 4.207,
+      "dialogue_ratio": 10.3912,
+      "ai_connective_per1k": 0.4207,
+      "ai_cliche_per1k": 0.8414,
+      "emotion_tpl_per1k": 0.4207
+    }
+  },
+  {
+    "id": "17k_3381946",
+    "platform": "17K小说网",
+    "title": "风起龙城",
+    "genre": "17K热门榜",
+    "charCount": 920,
+    "features": {
+      "para_mean": 46.0,
+      "short_para_ratio": 55.0,
+      "sent_mean": 30.4828,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 20.6522,
+      "colloquial_per1k": 8.6957,
+      "dialogue_ratio": 0.0,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 0.0,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "zh_1653562",
+    "platform": "纵横中文网",
+    "title": "我医武双绝，冰山总裁非要来纠缠",
+    "genre": "纵横热门",
+    "charCount": 2100,
+    "features": {
+      "para_mean": 20.1923,
+      "short_para_ratio": 92.3077,
+      "sent_mean": 19.6832,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 6.1905,
+      "colloquial_per1k": 7.1429,
+      "dialogue_ratio": 31.619,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 0.4762,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "zh_1669011",
+    "platform": "纵横中文网",
+    "title": "离婚后诡异降临，我无敌你哭什么？",
+    "genre": "纵横热门",
+    "charCount": 2770,
+    "features": {
+      "para_mean": 22.7049,
+      "short_para_ratio": 90.1639,
+      "sent_mean": 18.069,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 6.1372,
+      "colloquial_per1k": 5.7762,
+      "dialogue_ratio": 21.0108,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 2.5271,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "17k_493239",
+    "platform": "17K小说网",
+    "title": "修罗武神",
+    "genre": "17K热门榜",
+    "charCount": 1078,
+    "features": {
+      "para_mean": 31.7059,
+      "short_para_ratio": 73.5294,
+      "sent_mean": 30.6765,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 0.0,
+      "colloquial_per1k": 1.8553,
+      "dialogue_ratio": 0.0,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 0.0,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "zh_1671048",
+    "platform": "纵横中文网",
+    "title": "回收废功法：我合成出神级功法",
+    "genre": "纵横热门",
+    "charCount": 2117,
+    "features": {
+      "para_mean": 12.0284,
+      "short_para_ratio": 100.0,
+      "sent_mean": 10.0,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 13.2263,
+      "colloquial_per1k": 1.8895,
+      "dialogue_ratio": 37.1752,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 0.4724,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "zh_1656403",
+    "platform": "纵横中文网",
+    "title": "火红年代1977：穷知青开局穿越两界",
+    "genre": "纵横热门",
+    "charCount": 2191,
+    "features": {
+      "para_mean": 18.7265,
+      "short_para_ratio": 96.5812,
+      "sent_mean": 16.7398,
+      "emdash_per1k": 0.9128,
+      "exclam_quest_per1k": 23.277,
+      "colloquial_per1k": 7.759,
+      "dialogue_ratio": 15.1073,
+      "ai_connective_per1k": 0.4564,
+      "ai_cliche_per1k": 0.0,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "17k_1788875",
+    "platform": "17K小说网",
+    "title": "染指河山",
+    "genre": "17K热门榜",
+    "charCount": 3527,
+    "features": {
+      "para_mean": 47.6622,
+      "short_para_ratio": 50.0,
+      "sent_mean": 31.972,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 0.2835,
+      "colloquial_per1k": 0.5671,
+      "dialogue_ratio": 1.0207,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 0.2835,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "zh_1654256",
+    "platform": "纵横中文网",
+    "title": "耳光",
+    "genre": "纵横热门",
+    "charCount": 3517,
+    "features": {
+      "para_mean": 41.869,
+      "short_para_ratio": 64.2857,
+      "sent_mean": 5.9328,
+      "emdash_per1k": 1.4217,
+      "exclam_quest_per1k": 5.4023,
+      "colloquial_per1k": 4.8337,
+      "dialogue_ratio": 13.449,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 0.0,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "17k_3320894",
+    "platform": "17K小说网",
+    "title": "重生六零团宠小福宝",
+    "genre": "17K热门榜",
+    "charCount": 2016,
+    "features": {
+      "para_mean": 39.5294,
+      "short_para_ratio": 37.2549,
+      "sent_mean": 34.3684,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 0.496,
+      "colloquial_per1k": 12.4008,
+      "dialogue_ratio": 14.5337,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 0.0,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "17k_3247201",
+    "platform": "17K小说网",
+    "title": "穿书后，我娇养了反派摄政王",
+    "genre": "17K热门榜",
+    "charCount": 2091,
+    "features": {
+      "para_mean": 27.88,
+      "short_para_ratio": 77.3333,
+      "sent_mean": 19.233,
+      "emdash_per1k": 0.4782,
+      "exclam_quest_per1k": 23.912,
+      "colloquial_per1k": 6.2171,
+      "dialogue_ratio": 12.7212,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 0.9565,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "zh_1652230",
+    "platform": "纵横中文网",
+    "title": "出狱捡个美女总裁，我无敌了",
+    "genre": "纵横热门",
+    "charCount": 2588,
+    "features": {
+      "para_mean": 38.0588,
+      "short_para_ratio": 39.7059,
+      "sent_mean": 28.0449,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 21.2519,
+      "colloquial_per1k": 13.9104,
+      "dialogue_ratio": 50.3478,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 1.1592,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "zh_1640816",
+    "platform": "纵横中文网",
+    "title": "宁国府绝嗣",
+    "genre": "纵横热门",
+    "charCount": 3557,
+    "features": {
+      "para_mean": 80.8409,
+      "short_para_ratio": 29.5455,
+      "sent_mean": 24.9416,
+      "emdash_per1k": 5.6227,
+      "exclam_quest_per1k": 2.5302,
+      "colloquial_per1k": 4.4982,
+      "dialogue_ratio": 24.8805,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 0.0,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "17k_2999132",
+    "platform": "17K小说网",
+    "title": "重生农家小娘子",
+    "genre": "17K热门榜",
+    "charCount": 2064,
+    "features": {
+      "para_mean": 32.7619,
+      "short_para_ratio": 68.254,
+      "sent_mean": 23.5783,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 16.4729,
+      "colloquial_per1k": 18.8953,
+      "dialogue_ratio": 35.5136,
+      "ai_connective_per1k": 0.4845,
+      "ai_cliche_per1k": 0.969,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "zh_1671460",
+    "platform": "纵横中文网",
+    "title": "全球能力觉醒，我是管理员",
+    "genre": "纵横热门",
+    "charCount": 3358,
+    "features": {
+      "para_mean": 13.8189,
+      "short_para_ratio": 96.2963,
+      "sent_mean": 12.8066,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 14.2942,
+      "colloquial_per1k": 8.3383,
+      "dialogue_ratio": 26.5932,
+      "ai_connective_per1k": 0.8934,
+      "ai_cliche_per1k": 0.0,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "17k_1096654",
+    "platform": "17K小说网",
+    "title": "盛世华族",
+    "genre": "17K热门榜",
+    "charCount": 3508,
+    "features": {
+      "para_mean": 38.1304,
+      "short_para_ratio": 53.2609,
+      "sent_mean": 19.1552,
+      "emdash_per1k": 0.2851,
+      "exclam_quest_per1k": 14.5382,
+      "colloquial_per1k": 4.8461,
+      "dialogue_ratio": 30.7868,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 0.0,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "zh_1671423",
+    "platform": "纵横中文网",
+    "title": "荒道一袋银子",
+    "genre": "纵横热门",
+    "charCount": 2982,
+    "features": {
+      "para_mean": 45.8769,
+      "short_para_ratio": 41.5385,
+      "sent_mean": 24.4103,
+      "emdash_per1k": 1.3414,
+      "exclam_quest_per1k": 8.3836,
+      "colloquial_per1k": 10.7311,
+      "dialogue_ratio": 25.1844,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 0.0,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "17k_3412256",
+    "platform": "17K小说网",
+    "title": "福宝三岁半，她被八个舅舅团宠了",
+    "genre": "17K热门榜",
+    "charCount": 2257,
+    "features": {
+      "para_mean": 25.6477,
+      "short_para_ratio": 71.5909,
+      "sent_mean": 20.8333,
+      "emdash_per1k": 0.4431,
+      "exclam_quest_per1k": 15.9504,
+      "colloquial_per1k": 7.5321,
+      "dialogue_ratio": 18.6088,
+      "ai_connective_per1k": 0.4431,
+      "ai_cliche_per1k": 2.6584,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "zh_1647481",
+    "platform": "纵横中文网",
+    "title": "女人缘，从鉴宝金瞳开始",
+    "genre": "纵横热门",
+    "charCount": 2644,
+    "features": {
+      "para_mean": 20.1832,
+      "short_para_ratio": 88.5496,
+      "sent_mean": 17.6809,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 27.6097,
+      "colloquial_per1k": 9.8336,
+      "dialogue_ratio": 39.0318,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 0.3782,
+      "emotion_tpl_per1k": 0.3782
+    }
+  },
+  {
+    "id": "zh_1671469",
+    "platform": "纵横中文网",
+    "title": "完美口供",
+    "genre": "纵横热门",
+    "charCount": 2573,
+    "features": {
+      "para_mean": 48.5472,
+      "short_para_ratio": 43.3962,
+      "sent_mean": 20.9915,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 2.7206,
+      "colloquial_per1k": 1.9433,
+      "dialogue_ratio": 20.5985,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 0.3887,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "17k_3389829",
+    "platform": "17K小说网",
+    "title": "和离后，禁欲残王每天都想破戒",
+    "genre": "17K热门榜",
+    "charCount": 2026,
+    "features": {
+      "para_mean": 29.3623,
+      "short_para_ratio": 68.1159,
+      "sent_mean": 27.0694,
+      "emdash_per1k": 0.4936,
+      "exclam_quest_per1k": 12.8332,
+      "colloquial_per1k": 4.4423,
+      "dialogue_ratio": 11.3524,
+      "ai_connective_per1k": 0.9872,
+      "ai_cliche_per1k": 1.9743,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "zh_1643316",
+    "platform": "纵横中文网",
+    "title": "边军：从戍边小卒到天下共主",
+    "genre": "纵横热门",
+    "charCount": 2724,
+    "features": {
+      "para_mean": 31.6744,
+      "short_para_ratio": 62.7907,
+      "sent_mean": 27.6316,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 18.3554,
+      "colloquial_per1k": 4.7724,
+      "dialogue_ratio": 18.8326,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 0.7342,
+      "emotion_tpl_per1k": 0.3671
+    }
+  },
+  {
+    "id": "17k_3394065",
+    "platform": "17K小说网",
+    "title": "驭兽狂妃：绝色帝尊心尖宠",
+    "genre": "17K热门榜",
+    "charCount": 2062,
+    "features": {
+      "para_mean": 27.1316,
+      "short_para_ratio": 72.3684,
+      "sent_mean": 21.8778,
+      "emdash_per1k": 0.485,
+      "exclam_quest_per1k": 24.2483,
+      "colloquial_per1k": 5.3346,
+      "dialogue_ratio": 26.7216,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 1.9399,
+      "emotion_tpl_per1k": 0.9699
+    }
+  },
+  {
+    "id": "17k_3400673",
+    "platform": "17K小说网",
+    "title": "穿成农家小福宝，逃荒路上开挂了",
+    "genre": "17K热门榜",
+    "charCount": 2236,
+    "features": {
+      "para_mean": 25.4091,
+      "short_para_ratio": 86.3636,
+      "sent_mean": 22.0,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 12.5224,
+      "colloquial_per1k": 15.2057,
+      "dialogue_ratio": 22.4955,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 0.0,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "17k_2746837",
+    "platform": "17K小说网",
+    "title": "嫡女狂妃：拐个王爷乱天下",
+    "genre": "17K热门榜",
+    "charCount": 2491,
+    "features": {
+      "para_mean": 32.3506,
+      "short_para_ratio": 67.5325,
+      "sent_mean": 34.3429,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 14.8535,
+      "colloquial_per1k": 8.4303,
+      "dialogue_ratio": 29.4259,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 1.2043,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "17k_3608748",
+    "platform": "17K小说网",
+    "title": "缠春意：咬定娇娇不放松",
+    "genre": "17K热门榜",
+    "charCount": 1694,
+    "features": {
+      "para_mean": 22.5867,
+      "short_para_ratio": 86.6667,
+      "sent_mean": 20.443,
+      "emdash_per1k": 1.1806,
+      "exclam_quest_per1k": 7.6741,
+      "colloquial_per1k": 14.758,
+      "dialogue_ratio": 26.6824,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 1.1806,
+      "emotion_tpl_per1k": 0.5903
+    }
+  },
+  {
+    "id": "17k_3626799",
+    "platform": "17K小说网",
+    "title": "惊喜吗？开局送五个兽夫受不了",
+    "genre": "17K热门榜",
+    "charCount": 2861,
+    "features": {
+      "para_mean": 35.321,
+      "short_para_ratio": 60.4938,
+      "sent_mean": 32.5412,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 6.9906,
+      "colloquial_per1k": 3.1458,
+      "dialogue_ratio": 4.6487,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 0.0,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "17k_3677653",
+    "platform": "17K小说网",
+    "title": "依依的新生",
+    "genre": "17K热门榜",
+    "charCount": 2340,
+    "features": {
+      "para_mean": 42.5455,
+      "short_para_ratio": 43.6364,
+      "sent_mean": 29.0,
+      "emdash_per1k": 0.4274,
+      "exclam_quest_per1k": 4.7009,
+      "colloquial_per1k": 5.9829,
+      "dialogue_ratio": 28.1197,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 0.0,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "17k_3252003",
+    "platform": "17K小说网",
+    "title": "快穿女配专抢女主剧本",
+    "genre": "17K热门榜",
+    "charCount": 2065,
+    "features": {
+      "para_mean": 46.9318,
+      "short_para_ratio": 36.3636,
+      "sent_mean": 45.9091,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 6.2954,
+      "colloquial_per1k": 4.3584,
+      "dialogue_ratio": 54.2857,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 0.0,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "17k_3421807",
+    "platform": "17K小说网",
+    "title": "孕吐后，满朝文武找孩子他爹！",
+    "genre": "17K热门榜",
+    "charCount": 2033,
+    "features": {
+      "para_mean": 27.8493,
+      "short_para_ratio": 69.863,
+      "sent_mean": 22.6824,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 24.5942,
+      "colloquial_per1k": 15.2484,
+      "dialogue_ratio": 26.2174,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 0.4919,
+      "emotion_tpl_per1k": 0.4919
+    }
+  },
+  {
+    "id": "17k_3343583",
+    "platform": "17K小说网",
+    "title": "穿成恶妇后异能大佬忙赚钱",
+    "genre": "17K热门榜",
+    "charCount": 2148,
+    "features": {
+      "para_mean": 44.75,
+      "short_para_ratio": 39.5833,
+      "sent_mean": 28.7639,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 5.5866,
+      "colloquial_per1k": 11.6387,
+      "dialogue_ratio": 38.0354,
+      "ai_connective_per1k": 0.4655,
+      "ai_cliche_per1k": 0.0,
+      "emotion_tpl_per1k": 0.4655
+    }
+  },
+  {
+    "id": "17k_3630118",
+    "platform": "17K小说网",
+    "title": "全体起立！真龙归来！",
+    "genre": "17K热门榜",
+    "charCount": 3485,
+    "features": {
+      "para_mean": 30.0431,
+      "short_para_ratio": 69.8276,
+      "sent_mean": 26.744,
+      "emdash_per1k": 0.8608,
+      "exclam_quest_per1k": 9.7561,
+      "colloquial_per1k": 8.3214,
+      "dialogue_ratio": 32.4821,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 2.8694,
+      "emotion_tpl_per1k": 0.2869
+    }
+  },
+  {
+    "id": "17k_3570498",
+    "platform": "17K小说网",
+    "title": "全家偷听我心声杀疯了，我负责吃奶",
+    "genre": "17K热门榜",
+    "charCount": 2553,
+    "features": {
+      "para_mean": 23.2091,
+      "short_para_ratio": 80.9091,
+      "sent_mean": 15.6447,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 16.8429,
+      "colloquial_per1k": 10.5758,
+      "dialogue_ratio": 19.3498,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 0.3917,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "17k_3595597",
+    "platform": "17K小说网",
+    "title": "主母为妾？你癫了，还是她疯了",
+    "genre": "17K热门榜",
+    "charCount": 2148,
+    "features": {
+      "para_mean": 25.8795,
+      "short_para_ratio": 75.9036,
+      "sent_mean": 19.028,
+      "emdash_per1k": 0.4655,
+      "exclam_quest_per1k": 8.3799,
+      "colloquial_per1k": 1.8622,
+      "dialogue_ratio": 44.1341,
+      "ai_connective_per1k": 0.9311,
+      "ai_cliche_per1k": 0.4655,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "17k_3236159",
+    "platform": "17K小说网",
+    "title": "浪淘沙",
+    "genre": "17K热门榜",
+    "charCount": 3557,
+    "features": {
+      "para_mean": 80.8409,
+      "short_para_ratio": 22.7273,
+      "sent_mean": 67.3462,
+      "emdash_per1k": 0.2811,
+      "exclam_quest_per1k": 1.6868,
+      "colloquial_per1k": 4.217,
+      "dialogue_ratio": 12.6511,
+      "ai_connective_per1k": 0.2811,
+      "ai_cliche_per1k": 0.2811,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "17k_3601033",
+    "platform": "17K小说网",
+    "title": "惊！捡来的傻子居然是京圈大佬",
+    "genre": "17K热门榜",
+    "charCount": 2054,
+    "features": {
+      "para_mean": 32.0938,
+      "short_para_ratio": 67.1875,
+      "sent_mean": 25.6104,
+      "emdash_per1k": 0.4869,
+      "exclam_quest_per1k": 12.1714,
+      "colloquial_per1k": 6.3291,
+      "dialogue_ratio": 26.777,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 0.4869,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "17k_3542603",
+    "platform": "17K小说网",
+    "title": "重生归来，真千金团灭户口本",
+    "genre": "17K热门榜",
+    "charCount": 2698,
+    "features": {
+      "para_mean": 25.6952,
+      "short_para_ratio": 76.1905,
+      "sent_mean": 23.787,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 13.7139,
+      "colloquial_per1k": 1.8532,
+      "dialogue_ratio": 23.4618,
+      "ai_connective_per1k": 1.4826,
+      "ai_cliche_per1k": 0.3706,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "17k_391013",
+    "platform": "17K小说网",
+    "title": "龙血战神",
+    "genre": "17K热门榜",
+    "charCount": 2050,
+    "features": {
+      "para_mean": 60.2941,
+      "short_para_ratio": 26.4706,
+      "sent_mean": 43.587,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 0.9756,
+      "colloquial_per1k": 4.878,
+      "dialogue_ratio": 0.0,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 0.0,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "17k_2686894",
+    "platform": "17K小说网",
+    "title": "战少别宠了，夫人想上房揭瓦了",
+    "genre": "17K热门榜",
+    "charCount": 3504,
+    "features": {
+      "para_mean": 37.6774,
+      "short_para_ratio": 51.6129,
+      "sent_mean": 27.4672,
+      "emdash_per1k": 0.5708,
+      "exclam_quest_per1k": 10.8447,
+      "colloquial_per1k": 8.847,
+      "dialogue_ratio": 28.4817,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 0.5708,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "17k_650846",
+    "platform": "17K小说网",
+    "title": "前任劈腿，她转身闪婚男神",
+    "genre": "17K热门榜",
+    "charCount": 693,
+    "features": {
+      "para_mean": 38.5,
+      "short_para_ratio": 50.0,
+      "sent_mean": 28.8261,
+      "emdash_per1k": 5.772,
+      "exclam_quest_per1k": 15.873,
+      "colloquial_per1k": 25.974,
+      "dialogue_ratio": 0.0,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 0.0,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "17k_2412013",
+    "platform": "17K小说网",
+    "title": "艳客劫",
+    "genre": "17K热门榜",
+    "charCount": 2235,
+    "features": {
+      "para_mean": 55.875,
+      "short_para_ratio": 25.0,
+      "sent_mean": 27.2532,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 4.0268,
+      "colloquial_per1k": 4.9217,
+      "dialogue_ratio": 3.1767,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 2.2371,
+      "emotion_tpl_per1k": 0.4474
+    }
+  },
+  {
+    "id": "17k_3647120",
+    "platform": "17K小说网",
+    "title": "白衣天子",
+    "genre": "17K热门榜",
+    "charCount": 3246,
+    "features": {
+      "para_mean": 33.1224,
+      "short_para_ratio": 59.1837,
+      "sent_mean": 27.4474,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 15.4036,
+      "colloquial_per1k": 2.4646,
+      "dialogue_ratio": 18.2378,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 1.8484,
+      "emotion_tpl_per1k": 0.3081
+    }
+  },
+  {
+    "id": "17k_3396933",
+    "platform": "17K小说网",
+    "title": "三丫头，顾小敏",
+    "genre": "17K热门榜",
+    "charCount": 3564,
+    "features": {
+      "para_mean": 96.3243,
+      "short_para_ratio": 24.3243,
+      "sent_mean": 54.6719,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 3.0864,
+      "colloquial_per1k": 8.4175,
+      "dialogue_ratio": 3.1987,
+      "ai_connective_per1k": 0.2806,
+      "ai_cliche_per1k": 0.2806,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "17k_3535645",
+    "platform": "17K小说网",
+    "title": "大明极品假太监",
+    "genre": "17K热门榜",
+    "charCount": 2118,
+    "features": {
+      "para_mean": 27.5065,
+      "short_para_ratio": 75.3247,
+      "sent_mean": 22.6404,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 11.8036,
+      "colloquial_per1k": 8.0264,
+      "dialogue_ratio": 23.1822,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 0.9443,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "17k_3670690",
+    "platform": "17K小说网",
+    "title": "西行纪之除魔卫道",
+    "genre": "17K热门榜",
+    "charCount": 3561,
+    "features": {
+      "para_mean": 89.025,
+      "short_para_ratio": 35.0,
+      "sent_mean": 28.438,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 4.2123,
+      "colloquial_per1k": 2.8082,
+      "dialogue_ratio": 23.5608,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 0.2808,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "17k_3673682",
+    "platform": "17K小说网",
+    "title": "床底下的算命先生",
+    "genre": "17K热门榜",
+    "charCount": 2336,
+    "features": {
+      "para_mean": 44.9231,
+      "short_para_ratio": 61.5385,
+      "sent_mean": 16.1618,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 24.4007,
+      "colloquial_per1k": 5.9932,
+      "dialogue_ratio": 37.6284,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 1.2842,
+      "emotion_tpl_per1k": 0.4281
+    }
+  },
+  {
+    "id": "17k_3661094",
+    "platform": "17K小说网",
+    "title": "分身三地十年约",
+    "genre": "17K热门榜",
+    "charCount": 3127,
+    "features": {
+      "para_mean": 52.1167,
+      "short_para_ratio": 26.6667,
+      "sent_mean": 21.6232,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 18.5481,
+      "colloquial_per1k": 7.9949,
+      "dialogue_ratio": 39.2069,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 0.3198,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "17k_3690129",
+    "platform": "17K小说网",
+    "title": "闪婚后，他蓄谋已久",
+    "genre": "17K热门榜",
+    "charCount": 3428,
+    "features": {
+      "para_mean": 43.9487,
+      "short_para_ratio": 48.7179,
+      "sent_mean": 27.525,
+      "emdash_per1k": 0.2917,
+      "exclam_quest_per1k": 3.7923,
+      "colloquial_per1k": 12.252,
+      "dialogue_ratio": 25.4667,
+      "ai_connective_per1k": 0.2917,
+      "ai_cliche_per1k": 1.4586,
+      "emotion_tpl_per1k": 0.2917
+    }
+  },
+  {
+    "id": "17k_3689963",
+    "platform": "17K小说网",
+    "title": "退婚后我嫁了残疾万元户",
+    "genre": "17K热门榜",
+    "charCount": 3538,
+    "features": {
+      "para_mean": 56.1587,
+      "short_para_ratio": 41.2698,
+      "sent_mean": 23.3034,
+      "emdash_per1k": 1.6959,
+      "exclam_quest_per1k": 11.0232,
+      "colloquial_per1k": 16.1108,
+      "dialogue_ratio": 42.2272,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 0.0,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "17k_3685329",
+    "platform": "17K小说网",
+    "title": "重生后我手撕了万人嫌剧本",
+    "genre": "17K热门榜",
+    "charCount": 3068,
+    "features": {
+      "para_mean": 38.8354,
+      "short_para_ratio": 53.1646,
+      "sent_mean": 22.0301,
+      "emdash_per1k": 2.2816,
+      "exclam_quest_per1k": 5.2151,
+      "colloquial_per1k": 3.2595,
+      "dialogue_ratio": 14.309,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 1.3038,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "17k_3686029",
+    "platform": "17K小说网",
+    "title": "桃花颂之降魔神功",
+    "genre": "17K热门榜",
+    "charCount": 3545,
+    "features": {
+      "para_mean": 63.3036,
+      "short_para_ratio": 16.0714,
+      "sent_mean": 26.0,
+      "emdash_per1k": 0.0,
+      "exclam_quest_per1k": 5.3597,
+      "colloquial_per1k": 8.1805,
+      "dialogue_ratio": 10.1551,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 0.5642,
+      "emotion_tpl_per1k": 0.0
+    }
+  },
+  {
+    "id": "17k_3682625",
+    "platform": "17K小说网",
+    "title": "宸墟世界，墟宸世界",
+    "genre": "17K热门榜",
+    "charCount": 2633,
+    "features": {
+      "para_mean": 49.6792,
+      "short_para_ratio": 35.8491,
+      "sent_mean": 25.0297,
+      "emdash_per1k": 0.3798,
+      "exclam_quest_per1k": 3.0384,
+      "colloquial_per1k": 8.7353,
+      "dialogue_ratio": 19.1796,
+      "ai_connective_per1k": 0.0,
+      "ai_cliche_per1k": 1.899,
+      "emotion_tpl_per1k": 1.1394
+    }
+  }
+]
