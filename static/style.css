@@ -838,6 +838,14 @@ body {
   background: rgba(13, 148, 136, 0.055);
   border-left-color: #0d9488;
 }
+.reader-para.style-para-step_choreography {
+  background: rgba(234, 88, 12, 0.06);
+  border-left-color: #ea580c;
+}
+.reader-para.style-para-script_card {
+  background: rgba(79, 70, 229, 0.055);
+  border-left-color: #4f46e5;
+}
 
 .para-meta-tag.style-tag-long_complex {
   background: #eff6ff;
@@ -863,6 +871,16 @@ body {
   background: #f0fdfa;
   color: #0f766e;
   border-color: #99f6e4;
+}
+.para-meta-tag.style-tag-step_choreography {
+  background: #fff7ed;
+  color: #c2410c;
+  border-color: #fed7aa;
+}
+.para-meta-tag.style-tag-script_card {
+  background: #eef2ff;
+  color: #4338ca;
+  border-color: #c7d2fe;
 }
 
 .para-meta-tag {

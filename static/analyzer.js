@@ -24,7 +24,7 @@
         .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
         .replace(/\\([\\`*_{}\[\]()#+\-.!>~])/g, "$1");
 
-    const lines = (rawText || "").replace(/\r\n/g, "\n").replace(/\r/g, "\n").split("\n");
+    const lines = (rawText || "").replace(/^\uFEFF/, "").replace(/\r\n/g, "\n").replace(/\r/g, "\n").split("\n");
     const out = [];
     for (const ln of lines) {
       const s = ln.trim();
@@ -49,7 +49,7 @@
 
     const lines = normalized.split("\n");
     const chapterHeadingRe =
-      /^(?:#{1,3}\s+.+|(?:第[零一二三四五六七八九十百千万两0-9]{1,8}[章节回卷集部]|[序楔引尾]章|楔子|引子|尾声|番外|Chapter\s+\d+)(?:[\s：:·\-—._].*)?)$/i;
+      /^(?:#{1,3}\s+.+|[【\[（(]?\s*(?:第\s*[零一二三四五六七八九十百千万两0-9０-９]{1,8}\s*[章节回卷集部]|[序楔引尾]章|楔子|引子|尾声|番外(?:\s*[零一二三四五六七八九十0-9]+)?|Chapter\s*\d+)\s*[】\]）)]?(?:[\s：:·\-—._、].*)?)$/i;
 
     const chapters = [];
     let currentTitle = null;
@@ -229,6 +229,36 @@
           detail: `集中使用抽象概念词（${[...new Set(absHits)].slice(0, 4).join("、")}）直接“告知”读者，建议改为具体感官与物理动作白描`
         });
       }
+    }
+
+    // 6. 步进式微动作链 / 多定语道具特写（实测极易触发机审高危标红）
+    if (!isDialogue && len >= 38) {
+      const hasMultiModProp = /一(?:张|只|枚|把|本|个)[^，。！？\n]{5,14}的[^，。！？\n]{2,8}的[^，。！？\n]{1,6}/.test(clean);
+      const hasStepChoreo =
+        /先是[^。！？\n]{2,20}[，,]随后/.test(clean) ||
+        /(?:伸手|扯出|掏出|放进|数出|装进|压在|抽出|横起|震得|弹开|崩成)/.test(clean) &&
+          (clean.match(/(?:伸手|扯出|掏出|放进|数出|装进|压在|抽出|横起|震得|弹开|崩成|顺手|紧接着|随后)/g) || []).length >= 3;
+      if (hasMultiModProp || hasStepChoreo) {
+        issues.push({
+          type: "step_choreography",
+          label: "步进式微动作/道具特写",
+          detail: "单段连续堆砌步进式微动作或多重定语道具特写（实测最易触发 AI 机审标红），建议跳过机械步骤，用结果与对话推进"
+        });
+      }
+    }
+
+    // 7. 短剧分镜切场 / 人物名片断句 / 冒号播报体
+    if (
+      !isDialogue &&
+      (/(?:^|[。！？\n])[\u4e00-\u9fa5]{2,4}[。][\u4e00-\u9fa5]{3,12}[。]$/.test(clean) ||
+        /(?:画面|镜头)(?:切到|一转|拉近)|次日(?:上午|下午|清晨)[零一二三四五六七八九十0-9]{1,3}点/.test(clean) ||
+        /(?:手机|屏幕|红墨|弹幕|门牌)[^。！？\n]{0,6}[：:](?!“|")/.test(clean))
+    ) {
+      issues.push({
+        type: "script_card",
+        label: "短剧分镜/名片播报体",
+        detail: "出现短剧式分镜切场、人物名片断句或冒号播报体，建议改为自然流畅的网文顺叙"
+      });
     }
 
     return issues;
@@ -458,7 +488,9 @@
       choppy_short: 0,
       parallel_aphorism: 0,
       resume_list: 0,
-      abstract_desc: 0
+      abstract_desc: 0,
+      step_choreography: 0,
+      script_card: 0
     };
     paragraphs.forEach((p) => {
       (p.styleIssues || []).forEach((iss) => {
@@ -805,6 +837,30 @@
     if (styleIssueCounts.abstract_desc >= 2) {
       suggestions.push(
         `检测到 ${styleIssueCounts.abstract_desc} 处「抽象概念描写」：直接用“气息/压迫感/复杂/伪善”等词贴标签，建议改用听觉、触觉、微动作等物理白描。`
+      );
+    }
+    if (styleIssueCounts.step_choreography >= 1) {
+      suggestions.push(
+        `检测到 ${styleIssueCounts.step_choreography} 处「步进式微动作链 / 道具特写」（实测防机审高危红区）：避免逐帧写“伸手→扯出→放进→沉下→数钱→装袋”或逐帧特效打斗，直接跳到关键结果并用对话带过。`
+      );
+    }
+    if (styleIssueCounts.script_card >= 1) {
+      suggestions.push(
+        `检测到 ${styleIssueCounts.script_card} 处「短剧分镜 / 名片播报体」：删掉“画面切到/次日上午X点/人物名。身份。/手机响了一声：”等剧本式写法，改用自然场景衔接。`
+      );
+    }
+    const commaCountAll = (normalized.match(/，/g) || []).length;
+    const periodCountAll = (normalized.match(/。/g) || []).length;
+    const commaPerPeriod = periodCountAll > 0 ? commaCountAll / periodCountAll : 0;
+    const exclamQuestPer1kAll = totalChars > 0 ? (((normalized.match(/[！!？?]/g) || []).length * 1000) / totalChars) : 0;
+    if (periodCountAll >= 12 && commaPerPeriod < 1.9) {
+      suggestions.push(
+        `句号偏密（逗号/句号比仅 ${commaPerPeriod.toFixed(2)}，实测易拉高 AI 检测值）：叙述段可适当改用“3~4 个逗号连缀的松散流水长句”，并穿插 2~4 句无动作标签的纯对话与少量生活流闲笔，打破 AI 均匀短句和零水分大纲感。`
+      );
+    }
+    if (exclamQuestPer1kAll > 14.5) {
+      suggestions.push(
+        `感叹号/问号偏密（${exclamQuestPer1kAll.toFixed(1)} 次/千字）：实测过度廉价嘶吼与高频感叹号易推高 AI 概率，建议把非情绪爆点的感叹号改回平实句号，留出真实情绪落差。`
       );
     }
     if (suggestions.length === 0) {

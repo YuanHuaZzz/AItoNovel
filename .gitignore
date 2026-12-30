@@ -22,3 +22,6 @@ AItoNovel_error.log
 
 # 发布压缩包（通过 GitHub Releases 上传，不提交进 Git）
 *.zip
+
+# 本地小说测试稿（切勿提交到远程仓库）
+*.docx
