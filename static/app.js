@@ -34,7 +34,7 @@
     lastAnalysis: null,
     lastDeepCheck: null, // { status, content, error, scopeTitle }
     lastReviews: [], // [{ persona, status, content, error }]
-    selectedEditorId: "fanqie_ed", // "fanqie_ed" | "qidian_ed"
+    selectedEditorId: "fanqie_male_ed", // "fanqie_male_ed" | "fanqie_female_ed" | "qidian_male_ed" | "qidian_female_ed"
     hasRunEditorPrecheck: false,
     editorPrecheck: null,
     editorMessages: [], // [{ role: "user"|"assistant", content, status?, error?, ts }]
@@ -224,7 +224,10 @@
     refreshReviewView();
     renderApiReviewCards();
     if (opts.editorChat && Array.isArray(opts.editorChat.messages)) {
-      if (opts.editorChat.editorId) state.selectedEditorId = opts.editorChat.editorId;
+      if (opts.editorChat.editorId) {
+        const resolved = EditorKB.resolveEditorPersona ? EditorKB.resolveEditorPersona(opts.editorChat.editorId) : null;
+        state.selectedEditorId = resolved ? resolved.id : opts.editorChat.editorId;
+      }
       state.editorMessages = opts.editorChat.messages;
       renderEditorPersonaGrid();
     } else if (!opts.historyId || opts.historyId !== state.currentHistoryId) {
@@ -2005,9 +2008,9 @@ ${novelText}
         showToast("请先载入稿件或与责编对话后再导出");
         return;
       }
-      const ed =
-        EditorKB.EDITOR_PERSONAS.find((e) => e.id === state.selectedEditorId) ||
-        EditorKB.EDITOR_PERSONAS[0];
+      const ed = EditorKB.resolveEditorPersona
+        ? EditorKB.resolveEditorPersona(state.selectedEditorId)
+        : EditorKB.EDITOR_PERSONAS.find((e) => e.id === state.selectedEditorId) || EditorKB.EDITOR_PERSONAS[0];
       const scoped = getScopedData();
       const lines = [
         `# AI 责编签约评估与改稿记录`,
@@ -2084,11 +2087,12 @@ ${novelText}
     if (!grid || !EditorKB) return;
     grid.innerHTML = EditorKB.EDITOR_PERSONAS.map((ed) => {
       const sel = state.selectedEditorId === ed.id;
+      const chCls = ed.channel === "女频" ? "channel-female" : "channel-male";
       return `
         <div class="editor-persona-card ${sel ? "selected" : ""}" data-editor-id="${ed.id}">
           <div class="editor-persona-top">
             <span class="editor-persona-name">${escapeHtml(ed.name)}</span>
-            <span class="editor-persona-badge">${escapeHtml(ed.badge)}</span>
+            <span class="editor-persona-badge ${chCls}">${escapeHtml(ed.badge)}</span>
           </div>
           <p class="editor-persona-summary">${escapeHtml(ed.summary)}</p>
         </div>

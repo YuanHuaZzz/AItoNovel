@@ -1479,6 +1479,16 @@ mark.hl-emotion_template {
   font-weight: 600;
 }
 
+.editor-persona-badge.channel-male {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.editor-persona-badge.channel-female {
+  background: #fce7f3;
+  color: #9d174d;
+}
+
 .editor-persona-summary {
   font-size: 12.5px;
   color: var(--muted);
