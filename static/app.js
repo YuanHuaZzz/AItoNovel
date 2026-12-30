@@ -35,6 +35,7 @@
     lastDeepCheck: null, // { status, content, error, scopeTitle }
     lastReviews: [], // [{ persona, status, content, error }]
     selectedEditorId: "fanqie_ed", // "fanqie_ed" | "qidian_ed"
+    hasRunEditorPrecheck: false,
     editorPrecheck: null,
     editorMessages: [], // [{ role: "user"|"assistant", content, status?, error?, ts }]
     editorLoading: false,
@@ -155,9 +156,11 @@
     state.lastAnalysis = null;
     state.lastDeepCheck = null;
     state.lastReviews = [];
+    state.hasRunEditorPrecheck = false;
     state.editorPrecheck = null;
     state.editorMessages = [];
     state.editorLoading = false;
+    if ($("btnRunApiReview")) $("btnRunApiReview").textContent = "开始多读者并行审稿";
     state.editorDocs = { outlineText: "", outlineName: "", settingText: "", settingName: "" };
     if ($("outlineTextarea")) {
       $("outlineTextarea").value = "";
@@ -1240,7 +1243,7 @@ ${novelText}
     );
 
     btn.disabled = false;
-    btn.textContent = "开始多读者并行审稿";
+    btn.textContent = "🔄 重新发起多读者审稿";
     saveCurrentToHistory();
     showToast("读者视角审稿已完成并保存到历史记录");
   }
@@ -1332,11 +1335,79 @@ ${novelText}
       .join("\n\n");
   }
 
-  function appendToCurrentManuscript(addedText, addedCountLabel) {
-    const combined = `${state.rawText.trim()}\n\n${addedText.trim()}`;
-    const baseName = state.filename.replace(/（已追加.*?）$/, "");
-    const nextName = `${baseName}（已追加 ${addedCountLabel}）`;
-    loadManuscript(nextName, combined, { historyId: state.currentHistoryId });
+  function chineseNumToInt(raw) {
+    const s = String(raw || "").trim();
+    if (/^\d+$/.test(s)) return parseInt(s, 10);
+    const map = { 零: 0, 〇: 0, 一: 1, 二: 2, 两: 2, 三: 3, 四: 4, 五: 5, 六: 6, 七: 7, 八: 8, 九: 9 };
+    const unit = { 十: 10, 百: 100, 千: 1000, 万: 10000 };
+    let total = 0;
+    let cur = 0;
+    let hasDigit = false;
+    for (const ch of s) {
+      if (ch in map) {
+        cur = map[ch];
+        hasDigit = true;
+      } else if (ch in unit) {
+        const u = unit[ch];
+        total += (cur || (u === 10 && !hasDigit ? 1 : 0)) * u;
+        cur = 0;
+        hasDigit = true;
+      }
+    }
+    return hasDigit ? total + cur : null;
+  }
+
+  function normalizeChapterKey(title) {
+    const t = String(title || "").trim();
+    const mCn = t.match(/^第\s*([零〇一二两三四五六七八九十百千万0-9]{1,8})\s*[章节回集]/);
+    if (mCn) {
+      const n = chineseNumToInt(mCn[1]);
+      if (n !== null) return `num:${n}`;
+    }
+    const mEn = t.match(/^chapter\s*(\d+)/i);
+    if (mEn) return `num:${parseInt(mEn[1], 10)}`;
+    return `title:${t.replace(/[\s：:·\-—._]/g, "").toLowerCase()}`;
+  }
+
+  function mergeIntoCurrentManuscript(addedBlock) {
+    const incoming = Analyzer.splitChapters(addedBlock);
+    if (!incoming.length) return { updated: [], added: [] };
+
+    const merged = state.chapters.map((c) => ({ ...c }));
+    const keyToIdx = new Map();
+    merged.forEach((c, idx) => {
+      const k = normalizeChapterKey(c.title);
+      if (!keyToIdx.has(k)) keyToIdx.set(k, idx);
+    });
+
+    const updated = [];
+    const added = [];
+    for (const ch of incoming) {
+      const k = normalizeChapterKey(ch.title);
+      if (keyToIdx.has(k)) {
+        const idx = keyToIdx.get(k);
+        merged[idx] = { ...ch, index: idx };
+        updated.push(ch.title);
+      } else {
+        const idx = merged.length;
+        merged.push({ ...ch, index: idx });
+        keyToIdx.set(k, idx);
+        added.push(ch.title);
+      }
+    }
+
+    state.chapters = merged.map((c, idx) => ({ ...c, index: idx }));
+    state.rawText = state.chapters.map((c) => `# ${c.title}\n\n${c.content}`).join("\n\n");
+    state.lastAnalysis = null;
+    state.hasRunCheckup = false;
+    state.hasRunEditorPrecheck = false;
+    state.editorPrecheck = null;
+    renderChapterList();
+    renderCheckupStage();
+    refreshReviewView();
+    refreshEditorView();
+    saveCurrentToHistory();
+    return { updated, added };
   }
 
   async function handleFilesUpload(fileList) {
@@ -1367,17 +1438,18 @@ ${novelText}
 
       const hasExisting = Boolean(state.rawText && state.chapters.length > 0);
       if (hasExisting) {
-        // 如果当前已有稿件且未点击「新建检测」，默认追加合并到当前稿件
-        const existingFirstLine = (state.rawText.split(/\r?\n/)[0] || "").trim();
-        const chapterHeadingRe =
-          /^(?:#{1,3}\s+.+|(?:第[零一二三四五六七八九十百千万两0-9]{1,8}[章节回卷集部]|[序楔引尾]章|楔子|引子|尾声|番外|Chapter\s+\d+)(?:[\s：:·\-—._].*)?)$/i;
-        if (state.chapters.length === 1 && !chapterHeadingRe.test(existingFirstLine)) {
-          const existingStem = state.filename.replace(/\.[^.]+$/, "");
-          state.rawText = `# ${existingStem}\n\n${state.rawText}`;
-        }
+        // 智能合并：同章号/同标题自动原地覆盖更新，新章节自动追加到末尾（保留责编对话与大纲设定）
         const addedBlock = formatUploadedBlocks(parsedList);
-        appendToCurrentManuscript(addedBlock, `${parsedList.length}个文件`);
-        showToast(`已追加 ${parsedList.length} 个文件，当前共 ${state.chapters.length} 章`);
+        const { updated, added } = mergeIntoCurrentManuscript(addedBlock);
+        const msgs = [];
+        if (updated.length) {
+          const sample = updated.slice(0, 2).join("、") + (updated.length > 2 ? " 等" : "");
+          msgs.push(`已覆盖更新 ${updated.length} 章（${sample}）`);
+        }
+        if (added.length) {
+          msgs.push(`追加 ${added.length} 章`);
+        }
+        showToast(`${msgs.join("，") || "已更新稿件"}，当前共 ${state.chapters.length} 章`);
       } else if (parsedList.length === 1) {
         loadManuscript(parsedList[0].filename, parsedList[0].text);
       } else {
@@ -1831,6 +1903,20 @@ ${novelText}
     bindEditorDocSlot("outline");
     bindEditorDocSlot("setting");
 
+    // Tab 3: 离线格式初筛手动开始 / 重新初筛
+    const triggerEditorPrecheck = (isRerun) => {
+      const scoped = getScopedData();
+      if (!scoped.text) {
+        showToast("请先在左侧导入或粘贴小说正文");
+        return;
+      }
+      state.hasRunEditorPrecheck = true;
+      refreshEditorView();
+      showToast(isRerun ? "已重新完成离线格式初筛" : "已完成离线格式初筛");
+    };
+    on("btnStartEditorPrecheck", "click", () => triggerEditorPrecheck(false));
+    on("btnRerunEditorPrecheck", "click", () => triggerEditorPrecheck(true));
+
     // Tab 3: AI 责编事件绑定
     const hasAnyEditorMaterial = () =>
       Boolean(
@@ -2027,16 +2113,35 @@ ${novelText}
         : "当前范围：未载入";
     }
     const preBox = $("editorPrecheckBox");
+    const preReady = $("editorPrecheckReady");
+    const preReadyText = $("editorPrecheckReadyText");
     const emptyHint = $("editorEmptyHint");
+    const hasDocs = Boolean(
+      (state.editorDocs.outlineText || "").trim() || (state.editorDocs.settingText || "").trim()
+    );
     if (!scoped.text) {
       state.editorPrecheck = null;
       if (preBox) preBox.classList.add("hidden");
-      if (emptyHint) emptyHint.classList.remove("hidden");
+      if (preReady) preReady.classList.add("hidden");
+      if (emptyHint) emptyHint.classList.toggle("hidden", hasDocs);
       renderEditorChatBox();
       return;
     }
-    if (preBox) preBox.classList.remove("hidden");
     if (emptyHint) emptyHint.classList.add("hidden");
+
+    if (!state.hasRunEditorPrecheck) {
+      state.editorPrecheck = null;
+      if (preBox) preBox.classList.add("hidden");
+      if (preReady) preReady.classList.remove("hidden");
+      if (preReadyText) {
+        preReadyText.textContent = `已载入「${scoped.title}」（${scoped.charCount.toLocaleString()} 字），点击右侧按钮可免费进行离线格式与 AI 红线初筛`;
+      }
+      renderEditorChatBox();
+      return;
+    }
+
+    if (preReady) preReady.classList.add("hidden");
+    if (preBox) preBox.classList.remove("hidden");
 
     const analysisForEd =
       state.lastAnalysis || Analyzer.analyzeText(scoped.text, Lexicon.getActiveLexicon());

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AItoNovel — AI 味体检 · 读者审稿 · AI 责编</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231f242d'/><text x='16' y='22' text-anchor='middle' fill='%23f8f5ee' font-size='18' font-weight='bold'>文</text></svg>" />
-  <link rel="stylesheet" href="/style.css?v=20261229ah" />
+  <link rel="stylesheet" href="/style.css?v=20261230a" />
 </head>
 <body>
   <header class="topbar">
@@ -397,7 +397,13 @@
             </div>
           </div>
 
-          <!-- 离线格式初筛面板（载入正文后显示） -->
+          <!-- 离线格式初筛：待开始提示条 -->
+          <div id="editorPrecheckReady" class="editor-precheck-ready hidden">
+            <span id="editorPrecheckReadyText" class="muted-small">已载入正文，可点击右侧按钮进行离线格式与 AI 红线初筛</span>
+            <button type="button" id="btnStartEditorPrecheck" class="btn btn-outline btn-sm">🔍 开始格式初筛</button>
+          </div>
+
+          <!-- 离线格式初筛面板（点击开始初筛后显示） -->
           <div id="editorPrecheckBox" class="editor-precheck-box hidden">
             <div class="editor-precheck-top">
               <div class="editor-score-cluster">
@@ -413,6 +419,7 @@
                   <p id="editorPrecheckDesc" class="muted-small" style="margin-top:4px;"></p>
                 </div>
               </div>
+              <button type="button" id="btnRerunEditorPrecheck" class="btn btn-outline btn-sm">🔄 重新初筛</button>
             </div>
 
             <div id="editorDimBars" class="editor-dim-bars"></div>
@@ -518,11 +525,11 @@
   <!-- 轻提示 Toast -->
   <div id="toast" class="toast hidden"></div>
 
-  <script src="/lexicon.js?v=20261229ah"></script>
-  <script src="/trained_model.js?v=20261229ah"></script>
-  <script src="/analyzer.js?v=20261229ah"></script>
-  <script src="/personas.js?v=20261229ah"></script>
-  <script src="/editor_kb.js?v=20261229ah"></script>
-  <script src="/app.js?v=20261229ah"></script>
+  <script src="/lexicon.js?v=20261230a"></script>
+  <script src="/trained_model.js?v=20261230a"></script>
+  <script src="/analyzer.js?v=20261230a"></script>
+  <script src="/personas.js?v=20261230a"></script>
+  <script src="/editor_kb.js?v=20261230a"></script>
+  <script src="/app.js?v=20261230a"></script>
 </body>
 </html>

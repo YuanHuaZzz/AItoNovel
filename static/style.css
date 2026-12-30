@@ -2279,3 +2279,16 @@ textarea:focus {
   flex-wrap: wrap;
   gap: 10px;
 }
+
+.editor-precheck-ready {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #f8f7f3;
+  border: 1px dashed rgba(31, 36, 45, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
