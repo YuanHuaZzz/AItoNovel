@@ -209,12 +209,15 @@
       showToast("文本内容为空");
       return;
     }
+    const isHistoryRestore = Boolean(opts.historyId);
     state.currentHistoryId = opts.historyId || `rec_${Date.now()}`;
     state.filename = filename || "粘贴稿件";
     state.rawText = clean;
     state.chapters = Analyzer.splitChapters(clean);
     state.scope = state.chapters.length > 1 ? "all" : 0;
     state.hasRunCheckup = Boolean(opts.autoRunCheckup);
+    state.hasRunEditorPrecheck = false;
+    state.editorPrecheck = null;
     state.lastDeepCheck = null;
     state.lastReviews = Array.isArray(opts.reviews) ? opts.reviews : [];
 
@@ -230,7 +233,7 @@
       }
       state.editorMessages = opts.editorChat.messages;
       renderEditorPersonaGrid();
-    } else if (!opts.historyId || opts.historyId !== state.currentHistoryId) {
+    } else {
       state.editorMessages = [];
     }
     if (opts.editorDocs && typeof opts.editorDocs === "object") {
@@ -242,6 +245,17 @@
       };
       if ($("outlineTextarea")) $("outlineTextarea").value = state.editorDocs.outlineText;
       if ($("settingTextarea")) $("settingTextarea").value = state.editorDocs.settingText;
+      renderEditorDocsUI();
+    } else if (isHistoryRestore) {
+      state.editorDocs = { outlineText: "", outlineName: "", settingText: "", settingName: "" };
+      if ($("outlineTextarea")) {
+        $("outlineTextarea").value = "";
+        $("outlineTextarea").classList.add("hidden");
+      }
+      if ($("settingTextarea")) {
+        $("settingTextarea").value = "";
+        $("settingTextarea").classList.add("hidden");
+      }
       renderEditorDocsUI();
     }
     refreshEditorView();
