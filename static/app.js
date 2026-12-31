@@ -875,10 +875,13 @@ ${novelText}
 
     if (dc.status === "loading") {
       badge.className = "review-status status-loading";
-      badge.textContent = "深度精查中...";
+      badge.textContent = dc.progressText || "深度精查中...";
       btnCopy.classList.add("hidden");
       btnExp.classList.add("hidden");
-      body.innerHTML = `<div class="muted-small">正在调用已配置的 API，逐句扫描「${escapeHtml(dc.scopeTitle)}」中的别扭语序、伪人表达与翻译腔，请稍候...</div>`;
+      const progressLine = dc.progressDetail
+        ? `<div class="muted-small" style="margin-bottom:8px;">${escapeHtml(dc.progressDetail)}</div>`
+        : `<div class="muted-small">正在调用已配置的 API，逐句扫描「${escapeHtml(dc.scopeTitle)}」中的别扭语序、伪人表达与翻译腔，请稍候...</div>`;
+      body.innerHTML = dc.content ? progressLine + renderSimpleMarkdown(dc.content) : progressLine;
     } else if (dc.status === "error") {
       badge.className = "review-status status-error";
       badge.textContent = "请求失败";
@@ -894,6 +897,79 @@ ${novelText}
     }
   }
 
+  function buildDeepCheckBatches(scoped) {
+    const MAX_SINGLE_CHARS = 10000;
+    const TARGET_BATCH_CHARS = 8500;
+    const totalChars = Analyzer.countEffectiveChars(scoped.text);
+    if (totalChars <= MAX_SINGLE_CHARS) {
+      return [{ title: scoped.title, text: scoped.text }];
+    }
+
+    // 优先按当前选中范围内的章节自然分批，避免单次发给中转站字数过大触发 Cloudflare 524 超时
+    const selectedChs = [];
+    if (state.chapters.length > 1) {
+      if (state.scope === "all") {
+        selectedChs.push(...state.chapters);
+      } else if (state.scope === "first3") {
+        selectedChs.push(...state.chapters.slice(0, 3));
+      } else if (Array.isArray(state.scope)) {
+        state.scope
+          .filter((i) => typeof i === "number" && state.chapters[i])
+          .sort((a, b) => a - b)
+          .forEach((i) => selectedChs.push(state.chapters[i]));
+      }
+    }
+
+    if (selectedChs.length > 1) {
+      const batches = [];
+      let curChs = [];
+      let curChars = 0;
+      const flush = () => {
+        if (!curChs.length) return;
+        const t =
+          curChs.length === 1
+            ? curChs[0].title
+            : `${curChs[0].title} ~ ${curChs[curChs.length - 1].title}（共 ${curChs.length} 章）`;
+        batches.push({
+          title: t,
+          text: curChs.map((c) => `${c.title}\n\n${c.content}`).join("\n\n")
+        });
+        curChs = [];
+        curChars = 0;
+      };
+      for (const ch of selectedChs) {
+        const chLen = Analyzer.countEffectiveChars(ch.content);
+        if (curChs.length > 0 && curChars + chLen > TARGET_BATCH_CHARS) {
+          flush();
+        }
+        curChs.push(ch);
+        curChars += chLen;
+      }
+      flush();
+      if (batches.length > 1) return batches;
+    }
+
+    // 单章超长或未分章时，按段落切分为约 8500 字/批
+    const paras = scoped.text.split(/\n+/);
+    const batches = [];
+    let buf = [];
+    let bufChars = 0;
+    for (const p of paras) {
+      const pLen = Analyzer.countEffectiveChars(p);
+      if (buf.length > 0 && bufChars + pLen > TARGET_BATCH_CHARS) {
+        batches.push({ title: `${scoped.title} · 第 ${batches.length + 1} 段`, text: buf.join("\n\n") });
+        buf = [];
+        bufChars = 0;
+      }
+      buf.push(p);
+      bufChars += pLen;
+    }
+    if (buf.length) {
+      batches.push({ title: `${scoped.title} · 第 ${batches.length + 1} 段`, text: buf.join("\n\n") });
+    }
+    return batches;
+  }
+
   async function runDeepAiCheck() {
     const scoped = getScopedData();
     if (!scoped.text) {
@@ -907,44 +983,81 @@ ${novelText}
       if ($("apiKey")) $("apiKey").focus();
       return;
     }
+    const batches = buildDeepCheckBatches(scoped);
     const btn = $("btnDeepAiCheck");
     btn.disabled = true;
-    btn.textContent = "⚡ 深度精查中...";
+    btn.textContent = batches.length > 1 ? `⚡ 分批精查中 (1/${batches.length})...` : "⚡ 深度精查中...";
 
     state.lastDeepCheck = {
       status: "loading",
       content: "",
       error: "",
-      scopeTitle: scoped.title
+      scopeTitle: scoped.title,
+      progressText: batches.length > 1 ? `分批精查 1/${batches.length}...` : "深度精查中...",
+      progressDetail:
+        batches.length > 1
+          ? `当前文本较长（${Analyzer.countEffectiveChars(scoped.text).toLocaleString()} 字），已自动拆分为 ${batches.length} 批防超时。正在精查第 1/${batches.length} 批「${batches[0].title}」...`
+          : ""
     };
     renderDeepAiCheckCard();
 
-    const prompt = buildDeepAiFlavorPrompt(scoped.title, scoped.text);
+    const completedParts = [];
     try {
-      const resp = await fetch("/api/llm-proxy", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          provider: cfg.provider,
-          apiKey: cfg.apiKey,
-          baseUrl: cfg.baseUrl,
-          model: cfg.model,
-          systemPrompt: prompt.systemPrompt,
-          userPrompt: prompt.userPrompt,
-          temperature: 0.4
-        })
-      });
-      const data = await resp.json();
-      if (!resp.ok || !data.ok) {
-        throw new Error(data.error || `HTTP ${resp.status}`);
+      for (let i = 0; i < batches.length; i++) {
+        const b = batches[i];
+        if (batches.length > 1) {
+          btn.textContent = `⚡ 分批精查中 (${i + 1}/${batches.length})...`;
+          state.lastDeepCheck.progressText = `分批精查 ${i + 1}/${batches.length}...`;
+          state.lastDeepCheck.progressDetail = `正在精查第 ${i + 1}/${batches.length} 批「${b.title}」（已完成 ${i}/${batches.length} 批）...`;
+          state.lastDeepCheck.content = completedParts.join("\n\n---\n\n");
+          renderDeepAiCheckCard();
+        }
+        const prompt = buildDeepAiFlavorPrompt(b.title, b.text);
+        const resp = await fetch("/api/llm-proxy", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            provider: cfg.provider,
+            apiKey: cfg.apiKey,
+            baseUrl: cfg.baseUrl,
+            model: cfg.model,
+            systemPrompt: prompt.systemPrompt,
+            userPrompt: prompt.userPrompt,
+            temperature: 0.4
+          })
+        });
+        const data = await resp.json();
+        if (!resp.ok || !data.ok) {
+          throw new Error(data.error || `HTTP ${resp.status}`);
+        }
+        const partText = data.content || "(模型返回空内容)";
+        completedParts.push(
+          batches.length > 1 ? `## 批次 ${i + 1}/${batches.length}：${b.title}\n\n${partText}` : partText
+        );
       }
       state.lastDeepCheck.status = "done";
-      state.lastDeepCheck.content = data.content || "(模型返回空内容)";
-      showToast("AI 深度语序与伪人感精查完成");
+      state.lastDeepCheck.progressText = "";
+      state.lastDeepCheck.progressDetail = "";
+      state.lastDeepCheck.content = completedParts.join("\n\n---\n\n");
+      showToast(
+        batches.length > 1
+          ? `AI 深度语序精查完成（共 ${batches.length} 批已自动合并）`
+          : "AI 深度语序与伪人感精查完成"
+      );
     } catch (err) {
-      state.lastDeepCheck.status = "error";
-      state.lastDeepCheck.error = err.message || "网络或接口错误";
-      showToast("深度精查失败：" + state.lastDeepCheck.error);
+      if (completedParts.length > 0) {
+        state.lastDeepCheck.status = "done";
+        state.lastDeepCheck.progressText = "";
+        state.lastDeepCheck.progressDetail = "";
+        state.lastDeepCheck.content =
+          completedParts.join("\n\n---\n\n") +
+          `\n\n---\n\n> ⚠️ **第 ${completedParts.length + 1}/${batches.length} 批请求失败**：${err.message || "网络或接口错误"}（以上为已完成批次的精查结果）`;
+        showToast(`已完成 ${completedParts.length}/${batches.length} 批，后续批次失败：${err.message}`);
+      } else {
+        state.lastDeepCheck.status = "error";
+        state.lastDeepCheck.error = err.message || "网络或接口错误";
+        showToast("深度精查失败：" + state.lastDeepCheck.error);
+      }
     } finally {
       btn.disabled = false;
       btn.textContent = "⚡ AI 深度语序精查";

@@ -242,7 +242,6 @@ def call_llm_provider(payload: dict) -> dict:
 
     if provider == "gemini":
         endpoint_base = base_url or "https://generativelanguage.googleapis.com"
-        url = f"{endpoint_base}/v1beta/models/{model}:generateContent?key={api_key}"
         gemini_contents = [
             {
                 "role": "model" if m["role"] == "assistant" else "user",
@@ -261,16 +260,50 @@ def call_llm_provider(payload: dict) -> dict:
         }
         headers = {
             "Content-Type": "application/json",
-            "Accept": "application/json",
+            "Accept": "text/event-stream, application/json",
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
         }
-        req = urllib.request.Request(
-            url,
-            data=json.dumps(body, ensure_ascii=False).encode("utf-8"),
-            headers=headers,
-            method="POST",
-        )
-        with urllib.request.urlopen(req, timeout=120) as resp:
+        raw_gemini = json.dumps(body, ensure_ascii=False).encode("utf-8")
+        # 优先走 SSE 流式接口防止 Cloudflare 120s 524 超时，不支持时回退普通 generateContent
+        stream_url = f"{endpoint_base}/v1beta/models/{model}:streamGenerateContent?alt=sse&key={api_key}"
+        fallback_url = f"{endpoint_base}/v1beta/models/{model}:generateContent?key={api_key}"
+        text_chunks = []
+        try:
+            req = urllib.request.Request(stream_url, data=raw_gemini, headers=headers, method="POST")
+            with urllib.request.urlopen(req, timeout=300) as resp:
+                ctype = (resp.headers.get("Content-Type") or "").lower()
+                if "text/event-stream" in ctype:
+                    for raw_line in resp:
+                        line = raw_line.decode("utf-8", errors="replace").strip()
+                        if not line or not line.startswith("data:"):
+                            continue
+                        data_str = line[5:].strip()
+                        if not data_str or data_str == "[DONE]":
+                            continue
+                        try:
+                            evt = json.loads(data_str)
+                        except Exception:
+                            continue
+                        for cand in evt.get("candidates") or []:
+                            for p in (cand.get("content") or {}).get("parts") or []:
+                                if p.get("text"):
+                                    text_chunks.append(p["text"])
+                else:
+                    data = json.loads(resp.read().decode("utf-8", errors="replace"))
+                    items = data if isinstance(data, list) else [data]
+                    for it in items:
+                        for cand in it.get("candidates") or []:
+                            for p in (cand.get("content") or {}).get("parts") or []:
+                                if p.get("text"):
+                                    text_chunks.append(p["text"])
+            if text_chunks:
+                return {"content": "".join(text_chunks).strip(), "model": model}
+        except urllib.error.HTTPError as exc:
+            if exc.code not in (400, 404, 405):
+                raise
+
+        req = urllib.request.Request(fallback_url, data=raw_gemini, headers=headers, method="POST")
+        with urllib.request.urlopen(req, timeout=300) as resp:
             data = json.loads(resp.read().decode("utf-8"))
         candidates = data.get("candidates") or []
         if not candidates:
@@ -475,10 +508,14 @@ class AppHandler(SimpleHTTPRequestHandler):
                     err_body = exc.read().decode("utf-8", errors="replace")[:500]
                 except Exception:
                     pass
-                return self._send_json(
-                    502,
-                    {"ok": False, "error": f"上游 API 返回 HTTP {exc.code}：{err_body or exc.reason}"},
-                )
+                if exc.code in (524, 504):
+                    msg = (
+                        f"中转站响应超时（HTTP {exc.code}）：上游模型思考或等待首包超过 120 秒被网关断开。"
+                        "建议减少单次选择的章节数（如每次 1~3 章）或切换响应更快的模型后重试。"
+                    )
+                else:
+                    msg = f"上游 API 返回 HTTP {exc.code}：{err_body or exc.reason}"
+                return self._send_json(502, {"ok": False, "error": msg})
             except urllib.error.URLError as exc:
                 return self._send_json(502, {"ok": False, "error": f"无法连接 API 地址：{exc.reason}"})
             except Exception as exc:
